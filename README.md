@@ -4,7 +4,7 @@
 businesses, running end to end against faithful mocks of the real vendor APIs (GoHighLevel, ServiceM8,
 Twilio, HubSpot, Retell).
 
-> Status: under active development. The demo GIF, workflow canvases and quickstart land here shortly.
+> Status: under active development. A live interactive demo, the workflow canvases and a quickstart land here shortly.
 
 ## What it does
 
