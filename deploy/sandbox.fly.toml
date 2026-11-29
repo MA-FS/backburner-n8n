@@ -1,0 +1,40 @@
+# Vendor mocks + LLM gateway: private network only. No [services] and no IPs; n8n and the console reach it
+# at backburner-sandbox.internal:3000. Mock state is in memory, so this app runs exactly one machine.
+#   fly deploy . -c deploy/sandbox.fly.toml --ha=false
+app = "backburner-sandbox"
+primary_region = "syd"
+
+[build]
+  dockerfile = "../Dockerfile"
+
+[env]
+  ROLE = "sandbox"
+  PORT = "3000"
+  # Hosted mode: refuses to start without fresh OPS_WEBHOOK_TOKEN and LLM_GATEWAY_KEY secrets, switches the
+  # gateway's request-body debug log off, and lets the mocks call back only to n8n's webhook paths. Every
+  # admin route needs the ops token and the gateway needs LLM_GATEWAY_KEY, private network or not.
+  PUBLIC_DEMO = "true"
+  N8N_URL = "http://backburner-n8n.internal:5678"
+  N8N_PUBLIC_URL = "http://backburner-n8n.internal:5678"
+  # Scenario traffic is replay only, recorded or not. Only free chat (an unknown conversation) can go live,
+  # and only when an ANTHROPIC_API_KEY secret is set; without one the gateway refuses before any upstream
+  # call. Each live call reserves its worst-case cost against the daily cap before it starts.
+  LLM_MODE = "hybrid"
+  LLM_DAILY_USD_CAP = "2"
+  LLM_MAX_TOKENS_CAP = "1024"
+  SANDBOX_STRICT_GHL_VERSION = "1"
+  TZ = "Australia/Melbourne"
+  # Secrets: DATABASE_URL, OPS_WEBHOOK_TOKEN, LLM_GATEWAY_KEY; ANTHROPIC_API_KEY only when free chat is on
+
+[checks.health]
+  type = "http"
+  port = 3000
+  path = "/healthz"
+  interval = "15s"
+  timeout = "5s"
+  grace_period = "10s"
+
+[[vm]]
+  memory = "256mb"
+  cpu_kind = "shared"
+  cpus = 1

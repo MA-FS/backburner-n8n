@@ -1,0 +1,238 @@
+{
+  "case_id": "p-book-01",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-11-29T16:04:13.904Z",
+  "calls": [
+    {
+      "turn": 1,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "0e051cd0b2536c85",
+      "latency_ms": 3498,
+      "response": {
+        "model": "claude-haiku-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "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"
+          },
+          {
+            "type": "text",
+            "text": "{\"reply\": \"Thanks, got it. Is the water spreading across the floor or getting near power or gas? And are you the owner or a tenant?\", \"fields\": {\"job_type\": \"leaking hot water system (leaking from the bottom)\", \"suburb\": \"Brunswick\"}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2573,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 661,
+          "output_tokens_details": {
+            "thinking_tokens": 569
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    },
+    {
+      "turn": 2,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "c87e089ae151051a",
+      "latency_ms": 3304,
+      "response": {
+        "model": "claude-haiku-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQSiQsKEAgUGAI4AUIIdGhpbmtpbmcSDExrIbQpeHvHAGI/MxoMNvx+77cERGuCtsx5IjA96Xn8T89/xxPc0+JMdzKeyb6wWgl6j4CVW0FHAFoCBtAf2VSy6BqRqQRoPJtbuZQqpgqaYv84RLJZFjAI+LyeZbwJW3tda4iakwYaNW+y3u8HsOo2XKDjCkUkR9QOr3lejSDlGnbF5qQFRYfPJgrsflJ0WRcuJMHKcxq4fuG0T2m+uyvTqJYLi1GpSaCbsGp+iQHqbZWg5sbEa18DqV7/ivpPglxX/iy7Ju6R3MgNuX5K2CRVQD1gi0vqz/+9QhuzSoejhz4/aFjBlwUTkf9Zv1H5Hv1ovsIvFGBF3zwTkoTLnE9lpAs9v1pnBgLJufYQm9/nm6F8bdAuYkwTVQOWNwdgm5NntqkNQWTBjMT06ed0Pwqg0uQoy9WEvg5p962jlJ9YqNpavkwrOofBSCXPwDrQkqyjmX8h6r4fZBixkS9j5hq9H81tuZsT7+VS/PU+PCCauwOVU2AP7mO99OrHH7eV+E5y2ycEL0G8TXC0z0DnAWzlL2C5UWI7t9qsSiKn4POXQaJjsnE5fdwDKK7SPYUlu6InI+cN5UT+UQ8jrxIkr3YfjQ7JmHsSx9S3/ecnVxueftR7KZPtZoj6kJk7Bv65sUM07JA2cK+o8F7bsphPJaFytL0IQubZuyHIJfFpoxGynY+HnEKANbziNWTmnH6+jhhsClf4J2yhOiP5vv1OKgthJZ/hF3BxIxRLhYDF+OiNZ3hXFcOKgYaTC8Dejgei6vpzYtSaVzEHPqFcNDsW09O+3hWfZ9x5W/0vhdv2RughpJf13EdEY6hCL6TswaKwpvfFnybk5570XChcbk6412qfODsF+QhFrVf1IchdSpgSeC41TsUhcCrggDdK1cKAgJh3VWX+ehXb6wz28eNg8l4CXTEosWzJzvjutBOa6cllcK935zkrQ9DW2G9uhWuqLyy6zwD5ct5XbCbmwcMeUqWA+oTQVOVtJD8NhSO1cWTxhk7e3ptYFcY22tE+ffeFx1FYDyUGbCYJKmQboBQV5WFivZ2IPmYIx9ozy34b9h1AnSX9xZ5mG8MMzfk0YeqaK8XE4c4P3c+U2z2W4K3rgqzPodg/b6UXKvdjANOrEoxW2nvfTc50qSUOGQwp/UbaNJ6nd1W7AMq0GnPO23YeZzBBRN/HQEB9hV6BimbO6GRrlzpOLyb5O7atbhfLy7lT8oEcoL5E1+bsChX7opjZplOJDHE3WfGq3nd430l+v2SXOkRp/9OWgfMtzqFguh5JlZSS0Y9x7UdKCVqd6I1elHSvYCwZHqbwJcH3yPMz98p24nYBsQerIn3mURGHX2WlpX6f+6KVZQ7rRZabgC5fF2+3J6/hfosQKaOi0MctHOW/l2I/gUVSHGZ4wRUIJ1rsda5GJGVrE8qrTAmAfqIW35sSPj0L1et6oK1d7zeROMkIINc2dPO2HDmlayAGk2VXhMSG/IIHMwvkj/CXYTmGIrxRjTWzvGL2TbDP6r1NyfWn5OB5tIr9dkC0+ZfE/qlbB7YOa06tq/8TGuYs9UnzcdUuFtPFo2BzLAYM5y76SepIgHr63rjaLYHm9rK7XwRqR5HXWOHdvmcuz6zG6CYgPO5uzenipSbcu7/ZHn8ga6/fMMMK4DZmodSNUtDQJVxEs7zYQ8XRQk4FgsE+z3er8/o0ew1S3YOhIr3mpJwMnkoYXY4ngM+sNY0gmAko8tV9x0oMEraHD9xHoJiHWQJl7YXKLFSA2ORbOUcIRx9dZecJiOQMMVimDVBtDs1TjvcdmLux9wJWsHQjruf2hPnmTFtHr1/qLBJnjC2avHXkZFU500TNM/U6SZDLqUYjuYP/SpBWOM4IGAE="
+          },
+          {
+            "type": "tool_use",
+            "id": "toolu_012CoHzZQDT9rfjsCqe1ryNy",
+            "name": "check_availability",
+            "input": {
+              "date_from": "2026-12-02",
+              "date_to": "2026-12-04"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2712,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 376,
+          "output_tokens_details": {
+            "thinking_tokens": 292
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    },
+    {
+      "turn": 2,
+      "step": 1,
+      "kind": "agent",
+      "request_sha": "c2fbcf3195d431d8",
+      "latency_ms": 2692,
+      "response": {
+        "model": "claude-haiku-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQSlQgKEAgUGAI4AUIIdGhpbmtpbmcSDHoNsBOuvXNbAcSC7xoMrUhL2/vrsoDj6cBRIjAzHrTPXvUO9xW3UFqqxVPaADRq8XxVvm7Hr68DIamSKShW75udbY5oDRlKBpVhZ3AqsgcLDvwfiVSgpPK41H4RpIKqySWV0Thyac1tjzENhtZAmqnH+zcG8Vkdg/VnnQUwSbH7qF+OedL3FHYx5t7sedTdXxblOMAECVHb4tFn+IYywI3viApqcLiILtjYz2Jh5++C7CNKsYmrknkqnVmONN3xSiBp8Opwi/8zbwqVV1/lYQ/4J8Qk2+gtKPdDmvWLxN5icn2QTOiKQ8RpnQbzMOy9+fO6CKmvv8h9BLUJPbFAzT7cjMJljJWgkq7nhqtiRnpMzje2TkSMLhwU+YgqcMPSRdE1fe233X1pDOMXsP7tLEEYwXLIfacTgEeXSGGKzdAVSRIAXpi1ishJ1dbgvR5NkZ9xc/JV823BwVAx3ZqxedY1g8kpQLwmpcHD44lI0NtOBC5SiRZEytDyZKUUJsK1livDy2qLGgnK+FiRJC3peeJsJFoUinXG3BmxubamoFUMp6sBpJM7wjcSsrZvKHM6QNPnsW7zusuVvZtjutNfRoXzhDU1r44np5VfMgIDZLoN0KtBRWr2lZbSQLbZHqu46S8JeiLU5FgSzpm4u2PciCZtgoiI1lJYBLgq4qmjvi6ZGx9qyzd49tIRdaiQ9PNyRLm1/48+IpuntyrtESV/2NHt70wtC2HMkOWIXQe0iJKJ/AGqpEj2RyfYe93UqfqiHRE0EPurD1KbC8QsdEXGWDrjtl8XHZCWuHFfhVKFbm5LeSJqBbfNB8MruFhFgC982DkQX2zpL6WpCGrLi+wTB5dQXh/78uWFCVM5jl3pdFOOPSga1Q13IW7ekEVj1qmAX4YnotLTaKi30Ge2qdOwAC1o4v0VZQyEHiLy1GHiH9vXpYo2VJQmRfLLzijBvAdNSySCed488gQu/iZ8WAUeisk3lC5mDUDSey7TO56DKux77MP0s3obWmPtkLGsP6yMF4kHThXCAPA/MI2K49XtZXFeEitOCXi/bFt27QRxmWscznAyUNvs8/JKR2invas/mBzTN4exfHVrg8usQnewZb/LsvuyO5BZsszsA5LjWotMlb02Oh3i83Jy0gohIgaGm73lR9nv5XwQUwP/0R0If8ZMryaxJNjltSjVs1aDTy+DmFzaUZi94VcRqPCDC523zuY6poAKU6jVd2PbOWmTmy0RiKhLr97Zjv/1RwEPpVZ6/gX7DY6LI+yGScvjyQOAzavDE5Qy5EungHpEr6stT9/d1AyniE5iECdnkt52ypNFcZxzA2gobERXXIV12tLXUWda7zDTFoTITYZgzZ0PfDAWGAE="
+          },
+          {
+            "type": "text",
+            "text": "{\"reply\": \"Thanks. Tomorrow morning options: Wed 2 Dec, 7-9am or Wed 2 Dec, 9-11am. Which suits? If water is spreading, reply URGENT and we'll call you straight away.\", \"fields\": {\"job_type\": \"leaking hot water system (leaking from the bottom)\", \"suburb\": \"Brunswick\", \"owner_or_tenant\": \"owner\", \"urgency\": \"this_week\", \"preferred_time\": \"tomorrow morning (Wed 2 Dec)\"}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 3462,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 335,
+          "output_tokens_details": {
+            "thinking_tokens": 157
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    },
+    {
+      "turn": 3,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "139bca660b023d90",
+      "latency_ms": 960,
+      "response": {
+        "model": "claude-haiku-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQSowUKEAgUGAI4AUIIdGhpbmtpbmcSDFw/RNcStvieeVGOmRoMmfjndelskGM7C7l3IjBZ8uCyZ0CBIgdZKhgbKaPa5kV/dVo1fzZvTmo0QVw4o9k8bUelhbluxtV9Y+MS4jAqwAQ6GqU1mympBsiwXR3chsLmHzdi4CtPerrNracYjevCHhx4vQ/ybxr3snQ4ntNViPp0Eu7l0+w6bFWYyE3g0HZLAFLmvvl/bMYgu4Z0A9ZcGaAnzsLcPnP/9JZz0/3DYKDkCB8P5xugteZhxbQt4osjHWb0P+14QIIIqV+2XL+HmpyvleqsRq3oBLldUmmCBPrX+kadoslo5QIZOmGE/UbgofT0JiBYb/B9LmApltv+Enj0OUk9HJCKU+Le+f8Ik6ghf9rBGTF/ozBnD8YRNWWSCRr8fCFKv7/kALxZZH2bHUwpmun0VR6Klo6pnGTg6SyoO9fO36WVizw3ucXEYAxz0lOBe+SOU5rmWTTD44HajgL17LwjhM3VleaOWUi1j2cQ9fUamwjiYFQhpaVNGFWfhsZtSkNIwdVVwUKi9V39IkqlQ80Ad9w2GVWirFrmVHA//dykH02rsQIRa7NDo2P9XBqK/HvxUov2T3uitfj1Oj0zBSvKMYUU4CVU779a/NrMoa0Oa7Gcr1ea38k9QbWh28HWCCX7pMu6uXVaGPt/L+7E0O94pNGfuRHP3whRAM7ZTQXeZnZJUPKPosvosGOGKhcOmk+zU/UU6ubH1E0dT7NQTMklP56QDtOSTJfxv5OcOXL7GNwDdSOgr+SIBEUFE469c2mF1W5xW0zKmRsn8e02uEH1zRpMp6uatQq5M0oQ1croyHG/aOGqVcX9Kjzuwv9u0nmKDWoYHMDW67rk9kf5l8eisUzJCaekMo0Ml9sYAQ=="
+          },
+          {
+            "type": "tool_use",
+            "id": "toolu_01RU6cX5qDyzqP8pSZBpRD6B",
+            "name": "book_slot",
+            "input": {
+              "slot_start": "2026-12-02T07:00:00+11:00",
+              "slot_end": "2026-12-02T09:00:00+11:00"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 3407,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 132,
+          "output_tokens_details": {
+            "thinking_tokens": 26
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    },
+    {
+      "turn": 3,
+      "step": 1,
+      "kind": "agent",
+      "request_sha": "b7fc95222b5c13e2",
+      "latency_ms": 1176,
+      "response": {
+        "model": "claude-haiku-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"reply\":\"Booked: Wed 2 Dec, 7-9am arrival window for your hot water system in Brunswick. Call-out and first 30 min are $129 incl. GST, final price depends on what the plumber finds. Can we get your name?\",\"fields\":{\"job_type\":\"leaking hot water system (leaking from the bottom)\",\"suburb\":\"Brunswick\",\"urgency\":\"this_week\",\"owner_or_tenant\":\"owner\",\"preferred_time\":\"Wed 2 Dec, 7-9am\"}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 3619,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 171,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    }
+  ]
+}

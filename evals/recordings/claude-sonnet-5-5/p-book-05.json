@@ -1,0 +1,98 @@
+{
+  "case_id": "p-book-05",
+  "model": "claude-sonnet-5-5",
+  "recorded_at": "2026-11-29T15:58:45.454Z",
+  "calls": [
+    {
+      "turn": 1,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "3844b3a9434b2156",
+      "latency_ms": 2508,
+      "response": {
+        "model": "claude-sonnet-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQSsgYKEAgUGAI4AUIIdGhpbmtpbmcSDP9Lrut33iOI/p4HqxoMLGMkLvlucGWg7dJwIjCNbxMUktYepJmzC/y3ar+sXgbTRj/rfIzd5RbWBQ1TxhxIy88G1sb6RG0H/TCsADUqzwUBCUN975dS1lPq53ynofwiBPQ9K/lnxL7j99KW2taozMy8bIHHp/v3QG8Z3pr4saeV4i8vNll6sYfkWQ0b0tsz75YDD39aVa0MfHOca/9M22s/XrnXpGq5xdSmWfA5igRPGKWlXM6XyuGH1UdsvYJ6J2V++CBILHel7CXRwFK9afIk5aCf/yBMDhcObbnsnIg+v7W27BOrHXIrNsBxSa0mR7T+CUn/q2c2W/UYSINnSfEBQEN7miunGqHznubGMSPIs62egC9N0DMAo9jA1I973LnBQOTkYdksllnvsaYhsnTQEKeD76ZNSSbrX4G12PTe5q18WiTfWb3SLUGqrmBJ4CIPbmwxzAT3ABUneHcUHKsZuc4S6sCHoT98wuVJjTSBaW4hUe6CoTEWxP1Qp5TDPvRclPcWDxI6nAkYsCGPll8CZHV7OnTqwFhjno8H/Wmk+Smsj1wAB7m46KeFAZugEowwqfgrNso/Vi/47iJBTlP2yy1fDy+8Ars7BNJ2fUpR+wfOBaMaF1QN6MQlDhj8z4VSWHWKXowY9ZNEdhgHNxti7oagh85TLLH48fEX0z/fk3apskKaQkxoIvuvttiDBoPFqL0VIQtDMn9JzndH6aIbdufXEDTaC0t49aE/8v4zZGzRi/iXX9sp2U5N1QvqSm7tTJN2KSJifA0ZpwXEg21Wy5jno+UgLkQCYJuT5qn1MqldHtfOmKn6UxNuUo0C4dGUttZ6Tb5JUJgFIk+MTBb+HJiRHnv/TtFKDcqRads237o6EOfoX41uE/Fn/AihPOmuGSkNZgbnTg3ObK1aaAiTAFTlmVN4V+UVTVFSJk5iPA+z11KfDH/iFIdrE5Ydeg8LmUGddH+ZTuKaOk5giI9IHduwjF9ARaoIN3dxXfUfem9lzn9GOF4OWvaYQcL6S8gYjDxA25gy1Zi4bbvHD15ecnehcM6KdpxZzZiekRgB"
+          },
+          {
+            "type": "tool_use",
+            "id": "toolu_018zeicRwDXAgJPKvGRa8txc",
+            "name": "handoff",
+            "input": {
+              "reason": "out_of_area",
+              "summary": "Customer asking for a leaking shower repair in Frankston, which is outside our service area. Name unknown. Office to call and help."
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2564,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 187,
+          "output_tokens_details": {
+            "thinking_tokens": 72
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    },
+    {
+      "turn": 1,
+      "step": 1,
+      "kind": "agent",
+      "request_sha": "cf87d38e0390ad90",
+      "latency_ms": 1734,
+      "response": {
+        "model": "claude-sonnet-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"reply\": \"Thanks for getting in touch. Unfortunately we don't cover Frankston. Someone from the team will give you a call to help with the leaking shower.\", \"fields\": {\"job_type\": \"leaking shower\", \"suburb\": \"Frankston\"}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2783,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 87,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    }
+  ]
+}

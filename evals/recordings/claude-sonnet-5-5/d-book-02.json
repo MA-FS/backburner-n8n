@@ -1,0 +1,374 @@
+{
+  "case_id": "d-book-02",
+  "model": "claude-sonnet-5-5",
+  "recorded_at": "2026-11-29T16:29:49.996Z",
+  "calls": [
+    {
+      "turn": 1,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "6fd772f04accfbaf",
+      "latency_ms": 3384,
+      "response": {
+        "model": "claude-sonnet-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQSuAkKEAgUGAI4AUIIdGhpbmtpbmcSDLqxUqdQ6ZVJkfr0fBoMVruq9Ad9gVsKnc0YIjC6WW1sx7bCdbfEAtmamA7iFaQgioD0cS/xJV+w7EEXuGo2mS++29BzmjTesdPYSKIq1Qgz4uCUHrJUCh34WUCRaYC7yN0+AQ2P3T9gvw0dETOoe0bAGs0Bu0x6rMeExp7mu9L2O0jMnzE9iLTqFpakLX/tMhFE5YefZRuzqc9IOZla/ZMtPtKM8hclGa0QzABXyJ49W/ttHmKBkkIe8/VPoWttLT5Rrd/Beqy1x80hNOx1kiMoRj9qKF0HZZiRT23g9CBz2f9bX6FNNk833Ri6RYVFStyZ9RrDauNIS4tziW58sCsHb5o6AbFyAybRKr3Ki/1IB3qvFgc5ewveNgxKQG3HqOExyknDTnlvA8ZaWoIMzPuZE98X3NBIsqaoXWNJlTapl72WBw5JoFJdovyyuYZ+yH5P4q6NR4zhFfBAEx+yL5PHZsQnUON31xySuRpu+/ZuqOgJHBpEgu6mwQhtIzDqqgTNQ2Pevy+K3578KlUL+o33j7tJLjLLbjjyriptW4kAJTbus/QWdHIkdfOw9AW/f2LHyGXXhHKAubklsCiuCNzF161hRo8LXgpbG5CmtvmNIM6wfc4kVuPc0JOy2vNRzM3EdJk3bBqw6EWTr3XPet9+BppKrigqoIhXvie/cK2L3zR3iDabK9cJdbv2vjDtdJgWP2CD6LKdxW8fqkdckt1Lj5z8HuIN6BDnkvc9gQ7hZDYXMzboNML9pMobORGB1gft04Bz+tyhpxUhqAJqUQrfQuQ+j0V0YRGk8ZNlyCr/EGcZK3crmBWkp3McdkIBVa44sUcDMt0jQ9MrIfYrJCGvmRZHSgG6wXkq6xIOBSp27dZWr2FC9dKnLccEC09077+sAvcChGMEYPLzkDiv+xcZ7z9dq8PmXMOFuFtT01kUI2XjnlamYJaVjgcrsvOPjUNzV91PdVyzUJoOwCfwuclP3xXTTo2o7snQoUFMZ2eNpjmQyiKRlSneDL1lY5bbRVBmP4riizDzh985Mc72/fRFuZBw6tnF0+pMH1z49noPQ73Cse2UCKX8kRdsYZr1MA15IGpOts2G6lT6YYrkIHaXrUJHYufYp2/4kUDYQa5ONDEu+6SQLw1iPhkyZPyRN2yXSdw+pjI3fB35GGjwPH9f5SQmDC2tTaaQ9rWpfMuSAzglWKMwG8LMKOf2AxGtzR/aQTW/aLYrHPRggqR+T2gp0AUlW6O02NEuekPf1Y7u+aZJMr4mEWcljIl5/mp3PGvRo2SYQySQHsvXVOkZzgNJiV5Ut9tWJTgA2yBZJ1i+XUkptBBuFrQIlyEdbpjjj9BMz+e3iVM2vKSpXoAEIwfgaWl3N220yepmrai9iCHCtmGy0/sPlaQqX/LnRVNybkx4WgOfP4U4b8AHZcf6hos6cUNAT7VjXda73AQdjyYHPyMZlcSHPzUv8bnmtOUTCq0h9umQdmohdKIQ9zz+AeoBmfUwSPufUsmimOr0KZGqHTdU4Z2C9YPXykSwZGM0vOQV/HrfdrxqxHcoLn3G9n5gsvGOPqaJXU1Vjqa/VENhk2yMrRgB"
+          },
+          {
+            "type": "text",
+            "text": "{\"reply\": \"Welcome to Paddington! We'd love to see you for a new patient consult ($99 incl. GST). Which days and times suit, and do you need to come in this week or are you flexible?\", \"fields\": {\"job_type\": \"new patient consult\", \"suburb\": \"Paddington\"}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2300,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 315,
+          "output_tokens_details": {
+            "thinking_tokens": 218
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    },
+    {
+      "turn": 2,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "2f7e732284d1c9f8",
+      "latency_ms": 2739,
+      "response": {
+        "model": "claude-sonnet-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQS/wYKEAgUGAI4AUIIdGhpbmtpbmcSDJBgfw7gqv+v3HQ0KhoMsbvsJGqjWuHiCstvIjBSBk3BXD3ChdfSKrporWseviHI3vYXCTbwqif7i1Vz8gmZgYaSVIGgFwuKDvmlH8cqnAZTp1AMOb2Bxvh0EHx4LOnDyjt4v4qt8twof/88KExJs2XhBxAcRgDE5jnc1yPd0iHb4ORoTFM4KLqWiVCY8h+x1jw2JznIlq4KD6ig7lTmdsC4RErqqTf27OeANRp/j3NjknPGlT7cIO6PclRA7KegcpPwrH0VWZi4r5E/TE79ndJWVMrtxt/Z/m0HmDrFmKWOFkRSkdn6/kFpW0I7rkDw8zq9VfXjtMm4Nrbo/q9TgQ61eh2DHO+mVcGijVyji8LYkrWaDPB7j5qqGuiRBUI3/BwzaL0Ue4XM9PTqzuaJlNIctqpJiNE73GNz3tBd+sl2Q5LBpFHBOb/m9hxWKP6MmvXENUPaoBN0A80DbHSuWFxrwLWCJpJbEvgpgj12qRkATs4nMJpRPl532Plwv8SDQkEqjj+kDZZE+6FYTLD1qR6yFK9rFEoT+1LfX8EAvunwfDOxdxSz8K2KEO1aHmjFMtPbQHP+iZS6GvuvkTJJwp16wI5clETjoWKE1cbkYCw7p+69XRZZeldelEGbtRbWF82U2UT3Dg0ZodcvPiztImwAZmx0DSftecz/mZZ470RwsNK5X3SRKoLrl6/8gKdXpmAgltahC9HGelN7cZahLx72Bba/J3c+cp+d4/POWFJbQNkTDSCLPHlthAzCBPcHaKumMICD6K2F8Hi59cwzElso5GJMqqOjkRgSZ79iPJD/54ZC9VVuaMxwQ9pj3ZT7reZq/M42ueRPubMGK60hmgJPeQ8W2vCcS3FW2GqyzZOMnS0WK1EogrfuOdSd6IFf5qet2kIOw9PoxS4BFnk7EU+4HBvXPG+SUojU+hl1mxTFSi+fBdml+GdxVEztEL7P7CmpWRZRUwntiHj5kBqmPQdfQF09RSeYDeVjSA4ZUqPTAI4YwpJ7SEDqBQybFIJWAeNSuUrbAYdtBOuJe4oNbu51tD/Q43TX26VOcIWv7yBnhlQxoxh5pvv9j60lpiVqBeaLtjS0kW4ekvTDSJxtUL1DL+ghbOwVRM4/7NZdXKQMse1XcIi5S6UrVrDJ7E9pyX+SEF3X9GlgcYqdGAE="
+          },
+          {
+            "type": "tool_use",
+            "id": "toolu_0122hmUUMzm65zwQYJrH37FC",
+            "name": "check_availability",
+            "input": {
+              "date_from": "2026-12-05",
+              "date_to": "2026-12-12"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2425,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 237,
+          "output_tokens_details": {
+            "thinking_tokens": 153
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    },
+    {
+      "turn": 2,
+      "step": 1,
+      "kind": "agent",
+      "request_sha": "a5c1b8f0db254cb6",
+      "latency_ms": 1352,
+      "response": {
+        "model": "claude-sonnet-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_01CWjKSg3nLfsKs2P1ntmcKY",
+            "name": "check_availability",
+            "input": {
+              "date_from": "2026-12-05",
+              "date_to": "2026-12-05"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 3036,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 83,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    },
+    {
+      "turn": 2,
+      "step": 2,
+      "kind": "agent",
+      "request_sha": "b15c94a3adbaa851",
+      "latency_ms": 1238,
+      "response": {
+        "model": "claude-sonnet-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_012Y9T7GdyxRLAuFZdJHCbmP",
+            "name": "check_availability",
+            "input": {
+              "date_from": "2026-12-05",
+              "date_to": "2026-12-05"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 3321,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 83,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    },
+    {
+      "turn": 2,
+      "step": 3,
+      "kind": "agent",
+      "request_sha": "0a402c2e5234630a",
+      "latency_ms": 1704,
+      "response": {
+        "model": "claude-sonnet-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQSvwYKEAgUGAI4AUIIdGhpbmtpbmcSDKnq7hpIc0l2uqRdzRoMg5po2gu63PK3J1ikIjDQUTPRnEw9CKkMlmH9WTCSx/DUUpqDiygR4fmwHf8Urd1sX6NnWl+gsqEwO5duEmYq3AUwBGfJFKtDhgeJd43dKAi06mOiDXal6FxtjUjJG+5Y2znPHWS4JkJ2Pwnof2/ko1v0Uc9kIxjC4UreHavY83y6bXmdINy1DqTDa1b1SOBVgHJzp2MBJAPCcsiwTdAf4G8YdLkQyC7PVI3yDoQPcdUSx0XYx2Tl9llOIsMTraO6wt3JR9Z2MlDnDrm0/oCnLL87UEVYg7U+LCQVzeEee1h5ilj9IvKjS7/hpzFE4mCy7F1yv1jU73bj1Ay13CNJ2KyOP9z4Z/vt48fepFke3OimAOOdQBeT8IZnXhHs86r7nibGs0JPzUxrG8mIYbj27NfB/Hn2f886R6/YHmy+BraZqheGc4BndcORD5Hi1VFtnC7wOXmqwMNpI7yxitLd5S1mmI5Vcp5HFsFfF5KvnULoBU6SPxvYowiEU4OSu51B6IBMihG3AeWqt2I5LtQdWro6QVJtR7l8Z4r8N1F9CIE9A/1FyA6yqSlIcmSM2pwIGEcGe24sO4cOGDDsG/WIn1SHzeT1TAjduKLrgwHaOqCu86pwAzuloCKTSw7l/zn/6yyhmyJuXYHwZ0I+6SEMtPSexaMo9AOBkowVkMao5hBqrhvjVaxnejqnjs3fUSaGtvSShJ9QCPHkW4oNE7wr1jWVtezY/fKMrc4FBJ/dMc9AmVfs6xoHMagbldK3utI6wpD1VG9Du+POshD7v9KyhMaZAYRMJS+q4FYexpBuK/5JRdvTaxrzt7fze9n8ENQU7+Y+s5q6uLg+K6/iWmz/hyMl7MzxOSAIamtpcpd52x9tKU0msSJMPM4a4OH0La8UJJ71zhNHa29WZH/ZmKYr+5iiXGdpj80nrRJ8PI2xKgP6ZHJdRgq64P2o0zKM5LFinSpi3apZuAWbWeaJIwZRrGHmObL3YO707S/pXUlQQlveGdXkCf0yHTU7TvdrdBHO9ppvPQTp9ls1HRMPAw3pSfyaU8r1r0ObAA590X0YAQ=="
+          },
+          {
+            "type": "tool_use",
+            "id": "toolu_0124n9T6EpBQ1dFvTDyn7srj",
+            "name": "check_availability",
+            "input": {
+              "date_from": "2026-12-05",
+              "date_to": "2026-12-05"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 3606,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 146,
+          "output_tokens_details": {
+            "thinking_tokens": 62
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    },
+    {
+      "turn": 2,
+      "step": 4,
+      "kind": "agent",
+      "request_sha": "062429fe7eb96a73",
+      "latency_ms": 1203,
+      "response": {
+        "model": "claude-sonnet-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"reply\":\"We have Sat 5 Dec at 8am, 9am or 10am. Which one suits you?\",\"fields\":{\"job_type\":\"new patient consult\",\"suburb\":\"Paddington\",\"preferred_time\":\"Saturday morning\"}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 3954,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 82,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    },
+    {
+      "turn": 3,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "1355a9276862b956",
+      "latency_ms": 1243,
+      "response": {
+        "model": "claude-sonnet-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_012MAAzz19m3T2zE2xdNfXox",
+            "name": "book_slot",
+            "input": {
+              "slot_start": "2026-12-05T08:00:00+10:00",
+              "slot_end": "2026-12-05T09:00:00+10:00"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 3852,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 105,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    },
+    {
+      "turn": 3,
+      "step": 1,
+      "kind": "agent",
+      "request_sha": "d585e675bd9a6f6c",
+      "latency_ms": 1301,
+      "response": {
+        "model": "claude-sonnet-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"reply\":\"You're booked in for a new patient consult on Sat 5 Dec, 8am. The consult is $99 incl. GST. See you then, and welcome to the neighbourhood!\",\"fields\":{\"job_type\":\"new patient consult\",\"suburb\":\"Paddington\",\"preferred_time\":\"Saturday morning\"}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 4037,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 108,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    }
+  ]
+}

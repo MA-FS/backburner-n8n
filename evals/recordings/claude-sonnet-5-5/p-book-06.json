@@ -1,0 +1,51 @@
+{
+  "case_id": "p-book-06",
+  "model": "claude-sonnet-5-5",
+  "recorded_at": "2026-11-29T15:58:49.131Z",
+  "calls": [
+    {
+      "turn": 1,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "1fe91c32be7e3680",
+      "latency_ms": 3673,
+      "response": {
+        "model": "claude-sonnet-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQS8goKEAgUGAI4AUIIdGhpbmtpbmcSDDpZZLplW1R3elUutBoMelhMQJWwtZIcC+nCIjC79va4Uyk6yyBpyH8uSQ/F0Y7DtI41zQnN9DfN2Sa894zmZhr1vthpxs7Lic/4WOgqjwqFdiXS+wHf1QWoqDznDPzXQJjcZzHif1ulyDjbaRhBWxHy36n7D2+SBVnLzK+4pgdmpHKLcOV2AZ8agvxhum+wErZ3ophxyoxf0BERrlzlpq5qaHx4gLhyUwsqezQ5owFdurhTdEIFlt3pM5poI5Nu3msEpElIfXp/FRFOmbQtZOFOtoe1d/GbFxpXZuCvaM1WNHIPvkvn5Z7BBBz8yAWNd2H42VShDUnTmwLPotMiyVLuQi4eJ9JvPHGMXtUwAkGqce3o1dWA92tl3h+8HGQiAgfghdPvNRJ68oC5CcK25oSuuSXn+MxUEXpCBgwoZM5TLVmlIW0w/Ww78GTZy8Rw6OZuL9hnjtNhRND3fUPpwP2GAxCCQp+g1JzmTXV5ttkayH2VS8nQeK0k0RoWf8DZ7pGBP3Cd7qd8mBhaTSz6Tr1mowbaFPyEJk1WSKJf5N3xFh2u7J2PaxteQ/d92GDBknBkyk0L9uu6zY5BwQ2D1M4dxF5A3VnfK9ZijWyKq+BPpakBxMNIw8bH3s3YAMNj2zJiyhZfcG7ZxS24jEbWUNsc0moSZbBWQEnHFcKbF4lXKzFFAnHcuj099BlRvbKmmVsiO+C5E+RIlzNNGU9/QyQpQOc1ltC8MmXJ9RXt1yQbm6gvlLDkrxqEGUHznVgBMn6hkkd5wqvIugWH893Ovyg7ZUQjNLGbdtALeVL537Re/oyYbo/UaJMd/Cmrv7vHY29rGIVt5mDVSgKrF6f41rvbxYLwENoHiUY0Pr+ml9hDNFds98ApLuDm9uKN9noqn1Zbq3Ah/vj6iG0PCxLyn8GcNqFiff3B8fwbNLygYsqKpA9SVw8/nTCkv5D6/r60Y9XEW+WRYE2yjNYtxaMm9Zko0G6Yga8z2UhxXk4awfM0OGqxVTlq+ANvxuGUqOlyHufJ4JPD+N6mvcz+QWen8k+IMKZlsmw84GamUCWrxxEr74EmKB3IU3l/GPjHn8+jMyxj1+eWaKMhV3R6CVQy9VkrCLCWQY+JziysFLgeAErXsxnIk/CpgxoGiKsYC6sHQwUWj/NzyNHVmdJwNOtyTj2YKFao+BK/UTx5PvzRAGnGi4IwIg4Sdh/9evYaE26CTaWTWY7idyjx/M4CMa/KNwgJZ7mWl+UymJREODhC9+R83UHsJqpqou5b45bx+Bjzka1D20rfxa1SDpZAlXvwMBVzMyLqyep1tQ1wGP9VK09Ye60kL9JnZXzFDdvWv9+rvbxa5ccL9UkvkDHx0PxPKQzSMzTapN/xqH9GEBSIN9Q/9F/AF0QxlSJrZxXA+UUrIHT0iEnXJRVquYsN9gpyuPK4YQ5uER1Wl6VjWesfiN3gIJcbg148FN59o1glJSn6xm0ByU+GhmbayIF2O/jukmqgAnoe7hgBmWja/Tx5aZrmXEpf8DKFqTTlSCj0LMjZISlY7Hu5XyodF5tweTQXdNsoP4PTdgCrXG4josO0JdmnG/tjCIT6y6tj62poGuj7UE/ppTgQluJcSerJOUX5gxPtWYjhrXjOnG6cKM4YYQW1qR4kPgRrBzpKW9mo/M4NSeDxILTQyEdEOMgc3YYQ8zjIn32TtD0vQC0/zUWnbBEy+subx0z3eIIGZOA31jsTcOLFwSEEkEScQ0UHb6jikp8YTcZHMvO85VCTPyQY4aQhkPRqVsV1FQwP979C7tQXHqz1X8scGgFKks4QKNVjOCdWegl5pRc0jrufQwlkoBgB"
+          },
+          {
+            "type": "text",
+            "text": "{\"reply\": \"Call-out and first 30 mins is $129 incl. GST. A blocked drain (electric eel) is from $260 incl. GST, and the final price depends on what the plumber finds. How soon do you need us, and do you own or rent?\", \"fields\": {\"job_type\": \"blocked drain\", \"suburb\": \"Preston\"}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2565,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 420,
+          "output_tokens_details": {
+            "thinking_tokens": 307
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    }
+  ]
+}

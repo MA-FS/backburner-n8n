@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scheme": {
+      "type": "string",
+      "enum": [
+        "ghl-ed25519",
+        "twilio-hmac-sha1",
+        "hubspot-v3",
+        "retell",
+        "servicem8",
+        "lead-form"
+      ]
+    },
+    "raw_body": {
+      "type": "string"
+    },
+    "headers": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "url": {
+      "type": "string"
+    },
+    "tenant_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"
+    },
+    "client_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "scheme",
+    "raw_body",
+    "headers",
+    "url",
+    "tenant_id",
+    "client_id"
+  ]
+}

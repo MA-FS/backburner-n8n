@@ -1,0 +1,147 @@
+{
+  "active": false,
+  "connections": {
+    "Call target workflow": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Return result",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Receive call request": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Unwrap inputs",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Unwrap inputs": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Call target workflow",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "id": "ops-call-workflow",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "name": "ops-call-workflow",
+  "nodes": [
+    {
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "cred-ops-webhook",
+          "name": "Ops webhook token"
+        }
+      },
+      "id": "5ab5b804-f341-53d4-ba89-98fdeeae2606",
+      "name": "Receive call request",
+      "parameters": {
+        "authentication": "headerAuth",
+        "httpMethod": "POST",
+        "options": {},
+        "path": "ops/call-workflow",
+        "responseMode": "responseNode"
+      },
+      "position": [
+        0,
+        300
+      ],
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "webhookId": "b5863159-99e3-5bf8-a0cb-b1c83f26106a"
+    },
+    {
+      "id": "d321ee39-07ce-5273-9289-75dd692d29d3",
+      "name": "Unwrap inputs",
+      "parameters": {
+        "jsCode": "// Body: { \"workflow_id\": \"sub-send-sms\", \"inputs\": { ...declared inputs... } }\nconst { inputs } = $input.first().json.body ?? {};\nreturn [{ json: inputs ?? {} }];\n"
+      },
+      "position": [
+        220,
+        300
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "7176bf4d-e66e-5ac1-b8e5-5067ee91d029",
+      "name": "Call target workflow",
+      "parameters": {
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Receive call request').item.json.body.workflow_id }}"
+        },
+        "workflowInputs": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "autoMapInputData",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {}
+        }
+      },
+      "position": [
+        440,
+        300
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2
+    },
+    {
+      "id": "7ed71e48-f256-5525-95d4-3215ca55fb02",
+      "name": "Return result",
+      "parameters": {
+        "options": {},
+        "respondWith": "allIncomingItems"
+      },
+      "position": [
+        660,
+        300
+      ],
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5
+    },
+    {
+      "id": "eb57c06a-2504-5944-8260-dbd5227cf33f",
+      "name": "About this workflow",
+      "parameters": {
+        "color": 7,
+        "content": "## Test harness\nRuns any sub-workflow headlessly with the given inputs and returns its output. Protected by the ops token header; n8n is not reachable from the internet in the hosted demo.",
+        "height": 200,
+        "width": 440
+      },
+      "position": [
+        0,
+        0
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    }
+  ],
+  "settings": {
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": "ops-error-handler",
+    "executionOrder": "v1",
+    "saveManualExecutions": true
+  },
+  "tags": []
+}

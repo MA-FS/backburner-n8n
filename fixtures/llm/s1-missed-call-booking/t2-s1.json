@@ -1,0 +1,42 @@
+{
+  "key": "plumbing@1/136aeca1edda/t2/s1",
+  "scenario_id": "s1-missed-call-booking",
+  "description": "Scenario 1 (missed call to booked job): turn 2, model call 2 (final reply). Recorded live from claude-sonnet-5-5 at xhigh effort.",
+  "response": {
+    "model": "claude-sonnet-5-5",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "CAQS5goKEAgUGAI4AUIIdGhpbmtpbmcSDMYcCJno0RSFZiMSlRoMGwFUoBIassiCp/GzIjAOtpRUEm9yvq5msEz8F84vDPlLHjV27BqRpuOAIUFo6HulUf3Ob/PKV1ee5Qb3WfQqgwotcURlX0+Sxi6mFZ37FCUXgBSdztDRlzH279kUVrFLILEaVsXVmamVCKwqvxnPBBSmorJdCUxtICUo0pT3uyQMVg6ZwM36xSISrd1awVlOlBNexEer6Vfp/CUC6My+AkMl34c4e0VkNHZk0lluQMzZd//LW+EWQUuTLfAh9qtcnMbiVw6BqSkDFaC9bXcdIljjJYouYLF9XUK64BboXHq4jJS97wUqucYtwniZv4u+jbEyDyNhYr/sowd1rRhGwcSglzwXszYqAVnKzVldGI5xc+JmVoos2F4EqWKejvumOiWMAJswstpWo07MdO/gsvymxqx5sTnm5ufI9rZOZcaeQgLNpw/VatawbLqqhaHpC712fF7DKw2ST9VfUA5zKA6H+BJ5W3IhZyseFBS+hHgckzhVp+epMMseDHLu81RPGa0RvUFOjeCF0xuHiVCsR95VuB4MXimeHGwJE4N6NQB8wj7mARFaGVeKC7EvBPxa4GqH9q0j8AEZAiqXrl/CkMlZce0M4Bsl1UvymnBJVUkj8B6h2wXLnLRr9dyHXE4B5KYHQUbxAGPAeR3Tc8NKp3AXTZkIPXZL+9rrEJG9W2LIJTBDlLSlFb6ILci3WNhxK85oABpaHiy5MrTWURmsIxR1b2lpde8s31jii9asursuqVBCr8NW3afz7GYiQU353zq/vqgD+8wXQKOTNfTi535Qm467qlSHINA6I3Bxf1UQGSQUTzSDhiiLCPJkCogsBEzGqx2QBqrNJ3HkuFQBHJNfKq1xoX8hzBExbvkKR7yM54P4d4lfhLJmyYjYpIEs+YDTL4Ek9sU+n00HEP5A/JiZZw22AuGbLtQqprECjHT2OcXqZuNnDL3cIfd6RgYPNMgepJ3R9RzfhHDENbuXVvzthxdiSj7oRdHXigNmUulKLVoyFUr18HpBrn97dK9PzQa4WEdT3ldEZIwSYLjRu7hExHaiz8C/RHp8LfSyoDh/3Zj37XXk9NS35bIAGm/pmt7kplLo8T8//L6CeZvsrurCJqhR1tum/0lIJ1tkedjSCBqxAPDlSlVTXfRxn7AnCBPtCQHawAU/msLgwgX1ng8f/bDsxud34kjVAhZgtyVIuSCcZlT6U8liwXZ5NJwJVe7718ljIhZ3bfXak0pxISJlbrWitDqReMkm9WN0eKOPudSMbv0YHRi3Vl9zetCpoAHAugWAauSp+xMxbgnDI9JGbLVaMt5tt9hEni3559cJ1vWZUwJaEN+amptBPiGGuZZHTY1OoSkD4x2Z53VDMK2fBQfF96tvYmKzRsDdmliOiDzUbr8N1uyhFLmsHws/tK+8yyZ7Zug5IsWDhDgUAUh9JYTtGa5dX9ghhf9nGtkLzNO6htps0rVAPcOwYc1e6FOWB95oUOd3BQ9V3YvUIsPHIc8ACd4SKFPtzPpooeyognC9tTznaIb2fvNIvfXIgqmlDS2ZcntC4SY0VvQl0eNOPudW6pski0RMITrKoyRPNTg1NIM3eelQHqrMVrDkriRo1Bm0t5focxG+j48grx9DCw5bhc7VWLqQSjnUj9+MEPFoQvShBM2VlTJrHU3BGkTwxADOGNlasiZ2zF81FO0OwtZ2xGhhvrPCE43AC166zFy2Ld+jxYviJDZZ8D5ZbwWxQjbjErh3N2nOGZ3DisIwipup6SBx7FCw8P6tPdCrY8ZsQ+zVajt7E0fAYAraUB9PWRgB"
+      },
+      {
+        "type": "text",
+        "text": "{\"reply\":\"Thanks. We don't have Sunday slots, but Monday morning is open: Mon 30 Nov, 7-9am, 9-11am or 11am-1pm. Which suits? If water is spreading, tell me and I'll get a plumber to call you.\",\"fields\":{\"job_type\":\"leaking hot water system (leaking from the bottom)\",\"suburb\":\"Brunswick\",\"owner_or_tenant\":\"owner\",\"preferred_time\":\"tomorrow morning\"}}"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 3374,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 488,
+      "output_tokens_details": {
+        "thinking_tokens": 327
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

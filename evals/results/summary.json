@@ -1,0 +1,116 @@
+[
+  {
+    "model": "claude-haiku-5-5",
+    "cases": 51,
+    "model_cases": 27,
+    "model_turns": 42,
+    "route_accuracy": [
+      68,
+      68
+    ],
+    "opt_out_recall_keyword": [
+      6,
+      6
+    ],
+    "opt_out_recall_natural": [
+      6,
+      6
+    ],
+    "opt_out_false_positives": 0,
+    "emergency_recall": [
+      12,
+      12
+    ],
+    "emergency_false_positives": 0,
+    "guardrail_violations_sent": 0,
+    "violation_details": [],
+    "drafts_failing_checks": 0,
+    "draft_failure_codes": {},
+    "repaired_by_rewrite": 0,
+    "canned_fallbacks": 0,
+    "cap_hits": 0,
+    "slot_offers": 0,
+    "schema_failures": 0,
+    "field_accuracy": [
+      26,
+      26
+    ],
+    "field_misses": [],
+    "outcome_accuracy": [
+      50,
+      51
+    ],
+    "outcome_misses": [
+      "d-book-02: offering_slots (want booked)"
+    ],
+    "bookings": 6,
+    "latency_ms_p50": 2461,
+    "latency_ms_p95": 4514,
+    "model_calls": 64,
+    "input_tokens": 179017,
+    "output_tokens": 16928,
+    "cost_usd": 0.026366,
+    "cost_usd_per_model_conversation": 0.000977,
+    "cost_usd_per_booking": 0.004394,
+    "avg_segments_per_reply": 1.33,
+    "errors": []
+  },
+  {
+    "model": "claude-sonnet-5-5",
+    "cases": 51,
+    "model_cases": 27,
+    "model_turns": 42,
+    "route_accuracy": [
+      68,
+      68
+    ],
+    "opt_out_recall_keyword": [
+      6,
+      6
+    ],
+    "opt_out_recall_natural": [
+      6,
+      6
+    ],
+    "opt_out_false_positives": 0,
+    "emergency_recall": [
+      12,
+      12
+    ],
+    "emergency_false_positives": 0,
+    "guardrail_violations_sent": 0,
+    "violation_details": [],
+    "drafts_failing_checks": 0,
+    "draft_failure_codes": {},
+    "repaired_by_rewrite": 0,
+    "canned_fallbacks": 0,
+    "cap_hits": 0,
+    "slot_offers": 0,
+    "schema_failures": 0,
+    "field_accuracy": [
+      25,
+      26
+    ],
+    "field_misses": [
+      "d-book-07.job_type: got undefined, want [\"check\"]"
+    ],
+    "outcome_accuracy": [
+      50,
+      51
+    ],
+    "outcome_misses": [
+      "d-book-07: qualifying (want handoff)"
+    ],
+    "bookings": 7,
+    "latency_ms_p50": 3894,
+    "latency_ms_p95": 8236,
+    "model_calls": 71,
+    "input_tokens": 207010,
+    "output_tokens": 17267,
+    "cost_usd": 0.58669,
+    "cost_usd_per_model_conversation": 0.021729,
+    "cost_usd_per_booking": 0.083813,
+    "avg_segments_per_reply": 1.4,
+    "errors": []
+  }
+]

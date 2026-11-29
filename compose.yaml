@@ -1,0 +1,175 @@
+# Backburner local stack. Run several isolated copies side by side with
+#   COMPOSE_PROJECT_NAME=bb-dev PORT_OFFSET=100 ./scripts/stack.sh up -d
+# (plain `docker compose up` works too and uses the default ports below).
+# No fixed container names or host ports: everything is scoped by the compose project.
+
+name: ${COMPOSE_PROJECT_NAME:-backburner}
+
+x-n8n-env: &n8n-env
+  DB_TYPE: postgresdb
+  DB_POSTGRESDB_HOST: postgres
+  DB_POSTGRESDB_PORT: "5432"
+  DB_POSTGRESDB_DATABASE: n8n
+  DB_POSTGRESDB_USER: n8n
+  DB_POSTGRESDB_PASSWORD: ${N8N_DB_PASSWORD:-n8n-local}
+  N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:-backburner-local-demo-key-change-me}
+  GENERIC_TIMEZONE: ${TZ:-Australia/Melbourne}
+  TZ: ${TZ:-Australia/Melbourne}
+  N8N_DIAGNOSTICS_ENABLED: "false"
+  N8N_PERSONALIZATION_ENABLED: "false"
+  N8N_VERSION_NOTIFICATIONS_ENABLED: "false"
+  N8N_TEMPLATES_ENABLED: "false"
+  N8N_BLOCK_ENV_ACCESS_IN_NODE: "true"
+  NODE_FUNCTION_ALLOW_BUILTIN: crypto
+  N8N_LOG_LEVEL: ${N8N_LOG_LEVEL:-info}
+  # Pin the defaults n8n has announced it will change, so upgrades do not shift behaviour silently.
+  N8N_UNVERIFIED_PACKAGES_ENABLED: "false"
+  N8N_RUNNERS_TASK_TIMEOUT: "60"
+  N8N_COMPRESSION_NODE_MAX_DECOMPRESSED_SIZE_BYTES: "268435456"
+  N8N_COMPRESSION_NODE_MAX_ZIP_ENTRIES: "1000"
+
+services:
+  postgres:
+    image: postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres-local}
+      N8N_DB_PASSWORD: ${N8N_DB_PASSWORD:-n8n-local}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:-app-local}
+    command: ["postgres", "-c", "shared_buffers=64MB", "-c", "max_connections=80"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./n8n/postgres/init-databases.sh:/docker-entrypoint-initdb.d/10-init-databases.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d app"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    mem_limit: 384m
+
+  # One-shot: app migrations, credential stubs, workflow import and publish. Exits 0 when done.
+  bootstrap:
+    image: n8nio/n8n:2.49.8@sha256:9a83f64039070a846723cdf7d95b85db9ad1e6fadb38cad1ca12eceb04e04f33
+    entrypoint: ["sh", "/bootstrap/bootstrap.sh"]
+    environment:
+      <<: *n8n-env
+      APP_DATABASE_URL: postgres://app:${APP_DB_PASSWORD:-app-local}@postgres:5432/app
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:-app-local}
+      OPS_WEBHOOK_TOKEN: ${OPS_WEBHOOK_TOKEN:-ops-local-token}
+      # n8n's Anthropic credential sends this to the LLM gateway as x-api-key (never the real key).
+      LLM_GATEWAY_KEY: ${LLM_GATEWAY_KEY:-sandbox-gateway}
+      SANDBOX_URL: http://sandbox:3000
+      N8N_WEBHOOK_URL: http://localhost:${N8N_PORT:-5678}/
+      # Email goes through the sandbox's pass-through SMTP relay to Mailpit, so tests can drop or hold an
+      # acknowledgement after Mailpit has the message (src/sandbox/smtp-relay.ts).
+      SMTP_HOST: ${SMTP_HOST:-sandbox}
+      N8N_OWNER_EMAIL: ${N8N_OWNER_EMAIL:-owner@backburner.test}
+      N8N_OWNER_PASSWORD: ${N8N_OWNER_PASSWORD:-}
+    volumes:
+      - ./n8n/bootstrap:/bootstrap:ro
+      - ./db:/db:ro
+      - ./workflows:/workflows:ro
+      # Mounted where the image has a directory owned by the node user, so the new volume is writable.
+      - n8nowner:/home/node/.n8n
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+    mem_limit: 768m
+
+  n8n:
+    image: n8nio/n8n:2.49.8@sha256:9a83f64039070a846723cdf7d95b85db9ad1e6fadb38cad1ca12eceb04e04f33
+    environment:
+      <<: *n8n-env
+      N8N_PORT: "5678"
+      N8N_PROTOCOL: http
+      N8N_SECURE_COOKIE: "false"
+      N8N_WEBHOOK_URL: http://localhost:${N8N_PORT:-5678}/
+      N8N_EDITOR_BASE_URL: http://localhost:${N8N_PORT:-5678}/
+      N8N_INSTANCE_OWNER_MANAGED_BY_ENV: "true"
+      N8N_INSTANCE_OWNER_EMAIL: ${N8N_OWNER_EMAIL:-owner@backburner.test}
+      N8N_INSTANCE_OWNER_FIRST_NAME: Demo
+      N8N_INSTANCE_OWNER_LAST_NAME: Owner
+      N8N_INSTANCE_OWNER_PASSWORD_HASH_FILE: /run/backburner/owner-password.bcrypt
+      EXECUTIONS_DATA_PRUNE: "true"
+      EXECUTIONS_DATA_MAX_AGE: "72"
+      EXECUTIONS_DATA_PRUNE_MAX_COUNT: "5000"
+      EXECUTIONS_DATA_SAVE_ON_SUCCESS: all
+      EXECUTIONS_DATA_SAVE_ON_ERROR: all
+      N8N_RUNNERS_MAX_OLD_SPACE_SIZE: "256"
+      NODE_OPTIONS: --max-old-space-size=640
+    volumes:
+      - n8ndata:/home/node/.n8n
+      - n8nowner:/run/backburner:ro
+    ports:
+      - "127.0.0.1:${N8N_PORT:-5678}:5678"
+    depends_on:
+      bootstrap:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:5678/healthz/readiness').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 3s
+      timeout: 3s
+      retries: 60
+    mem_limit: 1g
+
+  # Vendor mocks, replay LLM gateway and the demo console (one Node process).
+  sandbox:
+    build: .
+    environment:
+      PORT: "3000"
+      ROLE: all
+      DATABASE_URL: postgres://app:${APP_DB_PASSWORD:-app-local}@postgres:5432/app
+      N8N_URL: http://n8n:5678
+      N8N_PUBLIC_URL: http://localhost:${N8N_PORT:-5678}
+      MAILPIT_URL: http://mailpit:8025
+      SMTP_RELAY_UPSTREAM: mailpit:1025
+      LLM_MODE: ${LLM_MODE:-replay}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      LLM_DAILY_USD_CAP: ${LLM_DAILY_USD_CAP:-2}
+      OPS_WEBHOOK_TOKEN: ${OPS_WEBHOOK_TOKEN:-ops-local-token}
+      LLM_GATEWAY_KEY: ${LLM_GATEWAY_KEY:-sandbox-gateway}
+      # GHL documents Version 2021-04-15 for conversations and calendars, 2021-07-28 for the rest: refuse others.
+      SANDBOX_STRICT_GHL_VERSION: ${SANDBOX_STRICT_GHL_VERSION:-1}
+      TZ: ${TZ:-Australia/Melbourne}
+    volumes:
+      - ./fixtures:/app/fixtures # recordings are read live; LLM_MODE=record writes new ones here
+    ports:
+      - "127.0.0.1:${CONSOLE_PORT:-3000}:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      bootstrap:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+    mem_limit: 384m
+
+  mailpit:
+    image: axllent/mailpit:v1.29@sha256:757f22b56c1da03570afdb3d259effe5091018008a81bbedc8158cee7e16fdbc
+    environment:
+      MP_SMTP_AUTH_ACCEPT_ANY: "true"
+      MP_SMTP_AUTH_ALLOW_INSECURE: "true"
+    ports:
+      - "127.0.0.1:${MAILPIT_PORT:-8025}:8025"
+    mem_limit: 96m
+
+volumes:
+  pgdata:
+  n8ndata:
+  # This install's n8n editor login (generated by bootstrap on first run).
+  n8nowner:

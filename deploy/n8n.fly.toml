@@ -1,0 +1,83 @@
+# n8n: private network only. No [services] and no IPs: the Fly proxy has no route to it, so it is reachable
+# only from the organisation's private network at backburner-n8n.internal:5678.
+#   fly deploy . -c deploy/n8n.fly.toml --ha=false   (run from the project root)
+app = "backburner-n8n"
+primary_region = "syd"
+
+[build]
+  dockerfile = "n8n.Dockerfile"
+
+[deploy]
+  # Migrations, seeds, credential stubs, workflow import and publish run before each release goes live.
+  release_command = "bootstrap"
+  release_command_timeout = "15m"
+  strategy = "immediate"
+
+  # The bootstrap starts the n8n CLI once per workflow. On a shared vCPU that exhausts the burst budget and
+  # each publish slows to minutes; a dedicated vCPU (billed only while the release runs) keeps it near 2 min.
+  [deploy.release_command_vm]
+    size = "performance-1x"
+    memory = "2gb"
+
+[env]
+  DB_TYPE = "postgresdb"
+  DB_POSTGRESDB_DATABASE = "n8n"
+  # The database is on the WireGuard-encrypted private network (see postgres.fly.toml), so no TLS layer.
+  DB_POSTGRESDB_SSL_ENABLED = "false"
+  APP_DB_SSL = "disable"
+  GENERIC_TIMEZONE = "Australia/Melbourne"
+  TZ = "Australia/Melbourne"
+  # Fly's init is PID 1, so tini registers as a subreaper to reap the task runner's children.
+  TINI_SUBREAPER = "true"
+  N8N_PORT = "5678"
+  N8N_LISTEN_ADDRESS = "::"
+  N8N_PROTOCOL = "http"
+  N8N_SECURE_COOKIE = "false"
+  # The vendor mocks sign webhooks over the URL n8n advertises; on Fly that is the private hostname.
+  N8N_WEBHOOK_URL = "http://backburner-n8n.internal:5678/"
+  N8N_EDITOR_BASE_URL = "http://backburner-n8n.internal:5678/"
+  N8N_DIAGNOSTICS_ENABLED = "false"
+  N8N_PERSONALIZATION_ENABLED = "false"
+  N8N_VERSION_NOTIFICATIONS_ENABLED = "false"
+  N8N_TEMPLATES_ENABLED = "false"
+  N8N_BLOCK_ENV_ACCESS_IN_NODE = "true"
+  NODE_FUNCTION_ALLOW_BUILTIN = "crypto"
+  N8N_UNVERIFIED_PACKAGES_ENABLED = "false"
+  N8N_RUNNERS_TASK_TIMEOUT = "60"
+  N8N_RUNNERS_MAX_OLD_SPACE_SIZE = "256"
+  NODE_OPTIONS = "--max-old-space-size=1280"
+  N8N_COMPRESSION_NODE_MAX_DECOMPRESSED_SIZE_BYTES = "268435456"
+  N8N_COMPRESSION_NODE_MAX_ZIP_ENTRIES = "1000"
+  N8N_INSTANCE_OWNER_MANAGED_BY_ENV = "true"
+  N8N_INSTANCE_OWNER_FIRST_NAME = "Demo"
+  N8N_INSTANCE_OWNER_LAST_NAME = "Owner"
+  N8N_PUBLIC_API_DISABLED = "true"
+  EXECUTIONS_DATA_PRUNE = "true"
+  EXECUTIONS_DATA_MAX_AGE = "24"
+  EXECUTIONS_DATA_PRUNE_MAX_COUNT = "5000"
+  EXECUTIONS_DATA_SAVE_ON_SUCCESS = "all"
+  EXECUTIONS_DATA_SAVE_ON_ERROR = "all"
+  SANDBOX_URL = "http://backburner-sandbox.internal:3000"
+  SMTP_HOST = "backburner-mail.internal"
+  # Secrets (fly secrets set -a backburner-n8n ...): DB_POSTGRESDB_HOST, DB_POSTGRESDB_PORT, DB_POSTGRESDB_USER,
+  # DB_POSTGRESDB_PASSWORD, N8N_ENCRYPTION_KEY, N8N_INSTANCE_OWNER_EMAIL, N8N_INSTANCE_OWNER_PASSWORD_HASH,
+  # APP_DATABASE_URL, APP_DB_HOST, APP_DB_PASSWORD, OPS_WEBHOOK_TOKEN, LLM_GATEWAY_KEY (what the Anthropic
+  # credential sends to the sandbox gateway; the bootstrap writes it into the credential)
+
+# Machine-level health check (there is no proxy service to attach one to). Schedule Triggers drain the
+# outbox every minute, so the machine never auto-stops: without services, nothing would wake it.
+[checks.readiness]
+  type = "http"
+  port = 5678
+  path = "/healthz/readiness"
+  interval = "15s"
+  timeout = "5s"
+  grace_period = "60s"
+
+# Shared vCPUs run at a baseline (1/16 of a core each) and burst on an accrued balance. One full scenario
+# pass needs more than two vCPUs' baseline for a few minutes, so n8n gets four: a visitor never meets a
+# throttled machine, and the balance refills between visits.
+[[vm]]
+  memory = "2gb"
+  cpu_kind = "shared"
+  cpus = 4

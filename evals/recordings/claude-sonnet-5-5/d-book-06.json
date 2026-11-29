@@ -1,0 +1,98 @@
+{
+  "case_id": "d-book-06",
+  "model": "claude-sonnet-5-5",
+  "recorded_at": "2026-11-29T16:00:13.949Z",
+  "calls": [
+    {
+      "turn": 1,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "9dd18869bd7f5915",
+      "latency_ms": 2426,
+      "response": {
+        "model": "claude-sonnet-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQS1QYKEAgUGAI4AUIIdGhpbmtpbmcSDPI16HIkIVh+7lhIUxoM0J/QjoVExlOp3+5CIjCKtLbAj9Vj/EDF3Iq9Z/M4l07Mx63Q81gqssQuMJXgVKnGCDggEbwGqNYxntH+jxoq8gXKAz4krpF1Q71/2ntqM+9guJgS7Zhk3wQec843+QrDQigUyGFOeomquqnLB2KSsF9A0r/Jzfj1iNGhNnNzlbCKL5XYyEeYG6D89S8CKwqe/kkClDCdSyhmP4P4WODgz37w6qumYzeLiMAvgMZmBlYN5n5Drz70Td5q5Zcmc/ohasgsmagz2tDGn/ik8raBA70l9vB8YUAXO92LqssQB8o2ZS0v3pMJ0SSlTl3ukpMf3IiCsolK71iZItGh1/UiMCO7nAs+/sfrkySeY6c8hbpaMVjB2bhULsKZbGbOWbXU8khQj11KE/O1aTceD982DJimH9ThI17n05LUyJ/2PffiVKvYxqgATzn1C8SJ7AceXU0kBie1FNgj4btfABNH9+eRiuUdYhT9P3odn+3CMX4nW7+AGdRhqhurbG77C/qaWq9zcONXKuYuiWM/meEpdInEdrDiz9dlhZADbZCgCSnsnboIKDA+Iix8iUH4xyi1FHjg44im165tbaz0R3X4dg4ATeZO4e3ED6ZkAYTH4jRb85F1bYWFOjdlHzRm+f6bP9niXN6R5a+JHIzdSRXipbGOfy3TpEI7ygNrWPSG6YL5iSS8OaD4uLjz8lkEpnMCXp9w8tfbpE7/IOo9C0yXHch2TRv5XL8t/VS9GANIbkUw9Zij1dn0DGJQQGtqrgnfgvgAGWHO6PT269exNsdQhrq/tkEVjmUwDWE6K3H/yQ3wsa1Astr4K4azZhmhVL7uS5s9KgeePUKaRekdVDpdqZLrGfDffXYBdG29XODP8cQxmS8RqgpF5ImawXjOe43CoXIYc0+eNJeLu5vFVnWv9rjwYgIt3/QesKLleM1VAfXUH6K2jhPsUV4noQI+txbcqbVTo8xEzBTN6raSs5uziqyeVKmkGPM2lvmTwCqoSdm96ut6nsehXMK73d75bUDSvA3rFxJAHukm3+fj8jCHs95sQ0ENxsAnwpG7JC7wL3CpuoBBz4CZV6kV3tuwqMWtQwvCGAE="
+          },
+          {
+            "type": "tool_use",
+            "id": "toolu_01BEVg53anCteqWnUJeH8V3Q",
+            "name": "handoff",
+            "input": {
+              "reason": "asked_for_person",
+              "summary": "Customer texted asking to speak to the dentist about their x-ray results. No name, suburb or timing given yet. Please call them back."
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2298,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 203,
+          "output_tokens_details": {
+            "thinking_tokens": 86
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    },
+    {
+      "turn": 1,
+      "step": 1,
+      "kind": "agent",
+      "request_sha": "721e42acfa7a6f43",
+      "latency_ms": 1880,
+      "response": {
+        "model": "claude-sonnet-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"reply\": \"I'm the clinic's automated assistant, so I can't help with results. I've asked the front desk to call you back so you can speak with the dentist. Thanks for your patience.\", \"fields\": {}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2533,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 70,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    }
+  ]
+}

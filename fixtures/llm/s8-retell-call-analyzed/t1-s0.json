@@ -1,0 +1,42 @@
+{
+  "key": "voice-summary@1/50a0266ed461/t1/s0",
+  "scenario_id": "s8-retell-call-analyzed",
+  "description": "Scenario 8 (Retell call_analyzed to CRM note and fields): turn 1, model call 1 (final reply). Recorded live from claude-haiku-5-5 (client_config.model_classify).",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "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"
+      },
+      {
+        "type": "text",
+        "text": "{\"summary\": \"Priya Natarajan (renter, Thornbury) reports a slow-draining kitchen sink that is backing up into the dishwasher. Nothing is overflowing. Wants a plumber Thursday or Friday afternoon. She will check with her property manager, who usually approves this kind of work. Team to call back today to confirm a time and check with the property manager. Caller number: +61491571804.\", \"first_name\": \"Priya\", \"last_name\": \"Natarajan\", \"fields\": {\"job_type\": \"blocked kitchen sink, slow drain backing up into dishwasher\", \"suburb\": \"Thornbury\", \"urgency\": \"this_week\", \"owner_or_tenant\": \"tenant\", \"preferred_time\": \"Thursday or Friday afternoon\"}, \"callback_needed\": true}"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 812,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 654,
+      "output_tokens_details": {
+        "thinking_tokens": 392
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

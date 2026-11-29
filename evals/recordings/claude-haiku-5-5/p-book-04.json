@@ -1,0 +1,233 @@
+{
+  "case_id": "p-book-04",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-11-29T16:04:39.210Z",
+  "calls": [
+    {
+      "turn": 1,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "1ae6af28a36a42dd",
+      "latency_ms": 2502,
+      "response": {
+        "model": "claude-haiku-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQS8QoKEAgUGAI4AUIIdGhpbmtpbmcSDKf81+MF9UzgulOrARoMRsZij0GzTM31aN1BIjCxnWZ6sjK17XPEVPAfEGNp6c0+J5mM547/7g+c0CrM5ZPvnqWGETshVdSkBAepa34qjgoGy9E62VsvWZyNdCdFg9uKXbwsMdbyjQSFKftzR8ZLnbGk7Gc4xNPDyMKgXSvbIRD93DTdFJ0AdajHl6wR6pWasG4FJto+sV85+2OHEiBhggR16+hh118H2lAFX4XwH6THiQp1AjbJaXrVrKRH+qCK2tkqXVBIXjx9BSIWon5Piel29cqTlyO9WGh5cRh0biPW4L0yAzKkl68M8hAj60X2ISzW98BVcnhqwhL0X2Yy++r1TeFa+nXTDEO4TCbuixXzDL2Mr2ikfXYMG2pdJfOGBlelppEcTKAfQIAUmHE49OH624eWxv0wfLwGZRAmOYVBi46hYTQRDZDMkbcrjSh9OeLUabahIcp75l7djCqgShD6JDDVaCKCdZZ8qmhtN7F/Sel1ObNAoGc5FXjPR5U/f+vfIBbFfGwvqnIIIJxadI9++zd1um2/P+G3EzI/eMGCJa06xKP1XLNpi68Gn4guLRnrFqivHUgkKMWJK/KdZ5E8hu0Xs7JvoJhmcf0DGeGiZtMrhPaL3JTQyUhGPjxIi4ma1aa5FG782An9Rs5KPj/ZKonZP/lAFbicxwPBWWS2kL6x5Uwg4pw4zfq0YlZwB2XjjjwTIprQ0zkiiw+lLgIjvFE6adkRQ8BApWCvg/bPN1HWpWMXa/yur42DPmyfB8mJ2casnakcQch182i/L63Wcqyw+ObGXkreUVcXYtZS7HbBqTgzO2BnER7BLoBROzFPYOSPlPYyx9msKbkEPxhh+/SVET+AExiv9u1Mb782hDl3VHK4blPt+7AV7sDFkhUxsfZPmLOA/CdPJwVOCmsVU/G+6vwDRiRtKzbfsPhJpBamOL/BpM12Zu/mSUXqK1Fsqq/lGqgcuLbXPEW5EbCVNs2hzkM6z3ZTSSNsZr65Olal95WVxFC/8eTjfjdri6ysgakbLQt8ldKPkFiDWWmgx2DxDgybfaOda1lKqdM0q74PqORGgq/UjWpUBNqdTkeMLYPI0nKuFUruK2nZNhaVA+5WxVGEK8/SyzxWV9LZf4bdIOIYNOY3V5KvMWfFmm4+VfxCfmV9sDx7qU+6AcVerkPnyXJ1Q/1ZbqXcu28tp3L1ed47zNBA/sz6njKzSi/TCTjIWjhxbUEFM320azaIYoSXlpdTWY5X9Hj8D5RHcpi2WYwdNBC9E2ZS9CA2RR1L0quDKnWsDe0hojWHXEMTwtzBp3Qwi/7cR3jq1XpV0xO9PS49fVAVQ6TkeI8nk89ukIPACouua+kE7iOyY0A4chb0rp6WUjyKsCR0mmxG/N6FnsmQjPBxAp9Rw070c8WwBgpSjyTRtVrz9AIdrFDK8K6N2wfZwhbykvpmuiT5uHgKabomnZIDV1YEugRCc3usRJMq+IB97PTkHlRfM0+etH/SHXWoSqD1n+qvvfeyHbYTBlQDY0wervjOzJkoh269X0IuaUO6dCKVDzhw6hT+Bb935piSMw7FDIqaWc/C8/tct1whsT+ma6xdmrhw+yvVrQe1CMwAs66qv5uxY/+qOC6hN40gOlhmK/OZwKtR5IC4Ijm795O/urRi68cn4+zpc2+SppKeAdKNcqNNKfvKBXry2XHlI/J43pYc6HzGjUqOuF88TzCQ+okUHqw761SR+CKpf7fmnFZMWGDZZBfyBDrP5ZSN+7/ilnbuAfmBJyDQs8xFON4nrCQRRTMe8DNIogpP5IefPy04pKSXPrgjs4A9gEN0FIpG90FJGAE="
+          },
+          {
+            "type": "text",
+            "text": "{\"reply\": \"Thanks, we cover Fitzroy North, so we can help with the running toilet. Is it urgent, or would this week suit? And what day or time works best for the tenant?\", \"fields\": {\"job_type\": \"running toilet\", \"suburb\": \"Fitzroy North\", \"owner_or_tenant\": \"property_manager\"}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2580,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 409,
+          "output_tokens_details": {
+            "thinking_tokens": 298
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    },
+    {
+      "turn": 2,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "14f9abb8c3accec3",
+      "latency_ms": 1649,
+      "response": {
+        "model": "claude-haiku-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQSlQgKEAgUGAI4AUIIdGhpbmtpbmcSDJijZTcXTxpdJaDxsxoMbEPe9zsL1qHlbP4cIjBGSSbcWQyl5xo1SX6En60Z4pS/lTGcjdZ131+V1wVthEELKLeagnbBC2zoA557kd4qsgenpMFCx8DeP4T+TGbOssmuPu7X0UnMe3zGExNCeJKZTzsVyPzzvBZ1AL7970AxDEX/aeOJtofdjNcz4TgSwTVIBPtnEaBOgFRWxKTAGgEYRSIXZHo3EU9Z2Nyj57S+SRc3X4csatoJOnM3J5TN6swFLchANLZDVJGvQsGVb2DJncChOLldXolOQBSTOE5Z15fkdKwfIEp/fOklVS+hzRSQKjG7qakL1H8fdJ6Woh4R254ZpchH3ybvra++fRE4yfCqY8yMilFvYFA9hUpTrJJ85WHBp6HzEW/HcDHWlRO43MzH4G20lMlQGBgPJ9BcP4/YnVSW+JjI9PgHG5iwr2eudGxCYQ71Hehqud9efpbDyT7xeR+wY7DP4eomSnEeUX8exHctNcDkCaKxjLMNHZ0osTGblyDUWPNqXpQvMXT4NVk4T6bs6y25MdnYFsjKfmBRxoOoBRs0X3PpTeOzl/Sh/d/UU4ibZP82ZtK4xy3juJ7BcBWYFZVVP7LLn5U+BtN61rC1eLeuN3AMo50T0nvhP5QrrhTOcwf06UXWi2RNfHBc1aI7JuXpc0hc7k0QhxMPrI7Ook606wQXMKqP5JoSAFZZGVRm4a4+ry3BvfoL++bbipSJC/fAtkujSk8MdBnbQPArjKu5WXCjq5iGmvcjARSWjte2XU/g4hE7gJ4/AF2gHEHlZct7DFGCGn2jBCkPiJQPSeN94Li1FGjOV/IPp7SEhxqTQID6A0kaHAx7O1H3ozCBIKj/VY45YWU/VKKc9PWPHbklkoZfLUP+xZiootqMCAKXaTsA/qNmYhYutB2gGaxV9iZbQ+tcLeJGFMQ9INlXDwA1dKn6esuGmI7mkpJoAu1k0I9TXmDF43VmPZKmec3jQjlnnX/IpbTr4hiv6YIe48LcMPfft3HVDhAvRQtGMWloYTqBXQlMzl6TFgAnsUobJcyOj3Yo66uBCbO8ALmBn6gZuNOz+zU5N9DZcv2YiOBaoYL2E5D1bXrHKoN0PiknJKKg2EWYQoIs9l1TuKyUwczYjujDgQqajKccAxB1pU0AvRzwtiNH2j5zszjUyAl9Fv84atbTHmrWdiXoHcV3C72TfLTohJKhRgGJn86WL44GBjzHMP1nJO/CoFTAsvoKgZnmbGm8oqvSRVbCn8nbfZbNgNOECGwFLuhsNGTE2dM2kp9lIz84/jfweKB5fGwqjtSugHBiPPaZBR6lMU3/thh3hFo2ombkUIKhG/ap3haw3zOReIa5PWpRXp3zGAE="
+          },
+          {
+            "type": "tool_use",
+            "id": "toolu_01YQbmQDUc7GBQhW3TeHZjy8",
+            "name": "check_availability",
+            "input": {
+              "date_from": "2026-12-01",
+              "date_to": "2026-12-04"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2740,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 240,
+          "output_tokens_details": {
+            "thinking_tokens": 156
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    },
+    {
+      "turn": 2,
+      "step": 1,
+      "kind": "agent",
+      "request_sha": "51e3b14603aa8bc9",
+      "latency_ms": 1872,
+      "response": {
+        "model": "claude-haiku-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQSywcKEAgUGAI4AUIIdGhpbmtpbmcSDPRNeRaskVfogh5/BxoMjTAoN9JtAYpL3i/DIjDCLRrOxksDvMAVJLCcs6L9HX0HsSKRvETMS0zHIT8fNhWTL9d80HisDZ/rIHqpAWgq6AYClE8MCa71HTl2cdM2NRRptayjvyDqNZ0qOVVYaZmRhGq3YyuSIb+GeJXGuwM2iR4dspfbh9wL1ADxOD/e5GozH3NVsMdDwdmoUNTRWcB6jDDr5QA4QSFomtNwdQ93QszA/y8IWmBahx5vjjswgxDetYV6zOYwI3eQADddrz2woMkt1cMiuEcb03/MdZhEc2Ho9KYPDGZWC+5foNgOepRSg1MwLOOvnI+iBuLbwTJwY820GG9XQm9rso+4v3BQLSmk+/8yrPCwSqfnfpPsG14IHBZaSbAg1V6TQBqFTnOBmXuqJQqgZqJA0TOcfs9r3fHiBKwCfMP4pRKGpHZmEKXo+G4fYTNWh+2DL/X3jwk0xHclVMpwoUegQf6KBagMWt54IYLPRV8D6BRhYO6BiBIO9EI9VT7RXfx9fmOwDMfsSC6P5U0lrgis0oILePM4qObAsQF6WKYpLD+2v6RkVT+3UcywJ8z2cMIZuz7GlCqbejIo+dK0y3kMZkWr+FJBWVjpGJ9jx3NptL82wE1efeynuI9P+7QlrKYJENTynh/Ai0f5oy3nw2rfPv88zZCHYUTE6xJLsEohg+JFuMPx7Qd2i/pca6ZKcwXXotQEVknu9/4KW6nJxHqYYkyxlYEcaCZuv022R07aSWBBnDNC9PVgtiQiTteYAelqB356MXC86ZjpPxqLajVepxOwrSXsKo8Cm/lPCe2NfZF/1XspJ4ymOQ3T+66WT+wnXqGOKVjKPl+GAgrc1TK46UHKyTZAHtmRWViA4SitPhDjJdCQcSrw/+DG4GfBSiMm4AmcIoZOLEFoSuhSALGLKfqIjogSTmFexIYUapziVkSETUdU0bzrXrhjW7osDYlcb+dSmhLtRgwsLIlFqaoy74P/3xFTnbKNqGvMvUuwer/q8J1e987FO4tR9C1pDfcaIM0S1Qsfg2WsonRW4/Ob4doD2pukV+Lk1tNWQB3Po/HqHFr31ncnW3qnCmOdn0W+dFJkICEucJNd7S/nxceZVLKfS8iP+s9xpVRqdFvFDZi/PG+u/cQWrTPg2CUXjEzuOckIEtg0o1VY+XXbdYO3CAj/EFrT5FvHwN9X/zY8nTNOYL2NNK8wDpmanB6/OWOBkefwRhofQ+VOoA4RA5CQ2FMG6SCL4fTkkd5rqzC/HRgB"
+          },
+          {
+            "type": "text",
+            "text": "{\"reply\":\"Thanks. These arrival windows are free: Tue 1 Dec, 11am-1pm; Tue 1 Dec, 1-3pm; or Wed 2 Dec, 7-9am. Which suits the tenant? The final price depends on what the plumber finds.\",\"fields\":{\"job_type\":\"running toilet\",\"suburb\":\"Fitzroy North\",\"urgency\":\"this_week\",\"owner_or_tenant\":\"property_manager\",\"preferred_time\":\"this week, tenant home\"}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 3354,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 320,
+          "output_tokens_details": {
+            "thinking_tokens": 153
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    },
+    {
+      "turn": 3,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "73ddd6c45dd53e7b",
+      "latency_ms": 994,
+      "response": {
+        "model": "claude-haiku-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_018MdPmiXhtxVJSKw2m95197",
+            "name": "book_slot",
+            "input": {
+              "slot_start": "2026-12-01T11:00:00+11:00",
+              "slot_end": "2026-12-01T13:00:00+11:00"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 3408,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 105,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    },
+    {
+      "turn": 3,
+      "step": 1,
+      "kind": "agent",
+      "request_sha": "dccefbec785f0675",
+      "latency_ms": 1203,
+      "response": {
+        "model": "claude-haiku-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"reply\":\"Booked: Tue 1 Dec, 11am-1pm arrival window for the running toilet in Fitzroy North. Call-out and first 30 minutes are from $129 incl. GST; final price depends on what the plumber finds. Thanks!\",\"fields\":{\"job_type\":\"running toilet\",\"suburb\":\"Fitzroy North\",\"preferred_time\":\"Tue 1 Dec 11am-1pm\",\"urgency\":\"this_week\",\"owner_or_tenant\":\"property_manager\"}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 3593,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 168,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    }
+  ]
+}

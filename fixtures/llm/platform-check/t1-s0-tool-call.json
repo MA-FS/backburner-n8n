@@ -1,0 +1,21 @@
+{
+  "key": "platform-check@0/02f5efdd0a16/t1/s0",
+  "scenario_id": "platform-check",
+  "description": "Platform check: first model call of turn 1 asks the calendar tool for slots.",
+  "response": {
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      { "type": "text", "text": "Let me check what we have this week." },
+      {
+        "type": "tool_use",
+        "id": "toolu_platform_check_01",
+        "name": "check_availability",
+        "input": { "date_from": "2026-12-01", "date_to": "2026-12-04" }
+      }
+    ],
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "usage": { "input_tokens": 412, "output_tokens": 61 }
+  }
+}

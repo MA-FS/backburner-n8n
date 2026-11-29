@@ -1,0 +1,18 @@
+{
+    "type": "InboundMessage",
+    "locationId": "loc-stringybark-demo",
+    "attachments": [],
+    "body": "Hi, hot water system is leaking from the bottom, can someone come out this week?",
+    "contactId": "ghl-contact-570156",
+    "contentType": "text/plain",
+    "conversationId": "ghl-conv-570156",
+    "dateAdded": "2026-11-28T08:00:00.000Z",
+    "direction": "inbound",
+    "messageType": "SMS",
+    "messageId": "platform-check-0001",
+    "status": "delivered",
+    "from": "+61491570156",
+    "to": "+61491570006",
+    "messageTypeId": 2,
+    "messageTypeString": "TYPE_SMS"
+}

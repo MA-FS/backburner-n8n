@@ -1,0 +1,93 @@
+# Queue mode overlay: the same stack with n8n split into a main instance (editor, triggers, schedules), a
+# webhook processor and workers, with Redis as the execution queue. See docs/SCALING.md.
+#
+#   COMPOSE_PROJECT_NAME=bb-queue ./scripts/stack.sh -f compose.yaml -f compose.queue.yaml up -d --wait
+#   ./scripts/stack.sh -f compose.yaml -f compose.queue.yaml up -d --scale n8n-worker=3   # more workers
+#
+# Nothing in the workflows changes: the outbox drain claims touches with FOR UPDATE SKIP LOCKED, so overlapping
+# executions on different workers never send the same touch twice, and every webhook persists to `inbox` with
+# ON CONFLICT DO NOTHING before it acknowledges. Production routes /webhook/* to the webhook processors (behind
+# a load balancer) and everything else to the main instance; locally the webhook processor has its own port.
+
+x-queue-env: &queue-env
+  EXECUTIONS_MODE: queue
+  QUEUE_BULL_REDIS_HOST: redis
+  QUEUE_BULL_REDIS_PORT: "6379"
+  QUEUE_HEALTH_CHECK_ACTIVE: "true"
+  N8N_GRACEFUL_SHUTDOWN_TIMEOUT: "30"
+
+x-n8n-env: &n8n-env
+  DB_TYPE: postgresdb
+  DB_POSTGRESDB_HOST: postgres
+  DB_POSTGRESDB_PORT: "5432"
+  DB_POSTGRESDB_DATABASE: n8n
+  DB_POSTGRESDB_USER: n8n
+  DB_POSTGRESDB_PASSWORD: ${N8N_DB_PASSWORD:-n8n-local}
+  # Every process must share the main instance's encryption key to read the stored credentials.
+  N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:-backburner-local-demo-key-change-me}
+  GENERIC_TIMEZONE: ${TZ:-Australia/Melbourne}
+  TZ: ${TZ:-Australia/Melbourne}
+  N8N_DIAGNOSTICS_ENABLED: "false"
+  N8N_BLOCK_ENV_ACCESS_IN_NODE: "true"
+  NODE_FUNCTION_ALLOW_BUILTIN: crypto
+  N8N_RUNNERS_TASK_TIMEOUT: "60"
+  N8N_WEBHOOK_URL: http://localhost:${N8N_WEBHOOK_PORT:-5679}/
+  EXECUTIONS_DATA_PRUNE: "true"
+  EXECUTIONS_DATA_MAX_AGE: "72"
+
+services:
+  redis:
+    image: redis:7.4-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory-policy", "noeviction"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    mem_limit: 128m
+
+  n8n:
+    environment:
+      <<: *queue-env
+      # Manual executions from the editor also go to the workers, so the main instance only schedules and routes work.
+      OFFLOAD_MANUAL_EXECUTIONS_TO_WORKERS: "true"
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  n8n-worker:
+    image: n8nio/n8n:2.49.8@sha256:9a83f64039070a846723cdf7d95b85db9ad1e6fadb38cad1ca12eceb04e04f33
+    command: ["worker", "--concurrency=10"]
+    environment:
+      <<: [*n8n-env, *queue-env]
+    depends_on:
+      redis:
+        condition: service_healthy
+      n8n:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:5678/healthz/readiness').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    mem_limit: 768m
+
+  n8n-webhook:
+    image: n8nio/n8n:2.49.8@sha256:9a83f64039070a846723cdf7d95b85db9ad1e6fadb38cad1ca12eceb04e04f33
+    command: ["webhook"]
+    environment:
+      <<: [*n8n-env, *queue-env]
+    ports:
+      - "127.0.0.1:${N8N_WEBHOOK_PORT:-5679}:5678"
+    depends_on:
+      redis:
+        condition: service_healthy
+      n8n:
+        condition: service_healthy
+    mem_limit: 512m

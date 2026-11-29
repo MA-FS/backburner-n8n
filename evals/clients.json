@@ -1,0 +1,178 @@
+{
+  "description": "Snapshot of the two demo client_config rows in db/seed/10-clients.sql (tenant local), without settings. The eval harness renders prompts and runs the guards with exactly these values. Refresh when the seed changes.",
+  "clients": {
+    "quandong-street-dental": {
+      "crm": "hubspot",
+      "hours": {
+        "business": {
+          "end": "17:30",
+          "days": ["mon", "tue", "wed", "thu", "fri", "sat"],
+          "start": "08:00"
+        },
+        "reactivation": {
+          "end": "17:00",
+          "days": ["tue", "wed", "thu"],
+          "start": "09:00"
+        },
+        "conversational": {
+          "end": "19:00",
+          "days": ["mon", "tue", "wed", "thu", "fri", "sat"],
+          "start": "08:00"
+        }
+      },
+      "active": true,
+      "limits": {
+        "max_segments": 2,
+        "max_agent_turns": 6,
+        "debounce_seconds": 4,
+        "sends_per_minute": 30,
+        "capacity_pause_utilisation": 0.85,
+        "marketing_touches_per_week": 1,
+        "optout_circuit_breaker_rate": 0.025,
+        "inferred_consent_max_age_days": {
+          "quote": 180,
+          "service": 548
+        }
+      },
+      "on_call": {
+        "name": "Front desk",
+        "mobile": "+61491570737",
+        "safety_scripts": {
+          "other": "Thanks for letting us know. For severe pain, swelling or bleeding that will not stop, please call 000 or go to your nearest emergency department. Our front desk will call you as soon as we open."
+        }
+      },
+      "timezone": "Australia/Brisbane",
+      "vertical": "dental",
+      "client_id": "quandong-street-dental",
+      "agent_name": "Sam",
+      "price_book": [
+        {
+          "code": "new-patient-consult",
+          "from": false,
+          "label": "New patient consult",
+          "price_cents": 9900
+        },
+        {
+          "code": "hygiene",
+          "from": true,
+          "label": "Check-up and clean",
+          "price_cents": 23500
+        }
+      ],
+      "sms_number": "+61491570110",
+      "model_agent": "claude-sonnet-5-5",
+      "prompt_pack": "dental@1",
+      "sender_name": "Quandong Street Dental",
+      "display_name": "Quandong Street Dental",
+      "service_area": {
+        "suburbs": ["Brisbane City", "New Farm", "Fortitude Valley", "Paddington", "South Brisbane"],
+        "postcodes": ["4000", "4005", "4006", "4064", "4101"]
+      },
+      "sms_provider": "twilio",
+      "model_classify": "claude-haiku-5-5",
+      "ghl_calendar_id": null,
+      "ghl_location_id": null,
+      "ghl_pipeline_id": null,
+      "servicem8_enabled": false
+    },
+    "stringybark-plumbing": {
+      "crm": "ghl",
+      "hours": {
+        "business": {
+          "end": "17:00",
+          "days": ["mon", "tue", "wed", "thu", "fri"],
+          "start": "07:00"
+        },
+        "reactivation": {
+          "end": "17:00",
+          "days": ["tue", "wed", "thu"],
+          "start": "09:00"
+        },
+        "conversational": {
+          "end": "20:00",
+          "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"],
+          "start": "08:00"
+        }
+      },
+      "active": true,
+      "limits": {
+        "max_segments": 2,
+        "max_agent_turns": 8,
+        "debounce_seconds": 4,
+        "sends_per_minute": 30,
+        "capacity_pause_utilisation": 0.85,
+        "marketing_touches_per_week": 2,
+        "optout_circuit_breaker_rate": 0.025,
+        "inferred_consent_max_age_days": {
+          "quote": 180,
+          "service": 548
+        }
+      },
+      "on_call": {
+        "name": "Dan (on call)",
+        "mobile": "+61491570313",
+        "safety_scripts": {
+          "other": "Our on-call plumber has your details and will call you shortly.",
+          "sewage": "Please keep everyone away from the affected area. Our on-call plumber has your number and will call you within 10 minutes.",
+          "gas_smell": "Please leave the property now and do not use switches, phones or flames inside. Once you are outside, call 000 if anyone is unwell or in danger. Our on-call plumber has your number and will call you within 10 minutes.",
+          "burst_pipe": "If you can, turn off the water at the main stopcock (usually near the front boundary) and keep clear of any power points near the water. Our on-call plumber has your number and will call you within 10 minutes.",
+          "no_hot_water": "Our on-call plumber has your details and will call you shortly to talk it through."
+        }
+      },
+      "timezone": "Australia/Melbourne",
+      "vertical": "plumbing",
+      "client_id": "stringybark-plumbing",
+      "agent_name": "Sam",
+      "price_book": [
+        {
+          "code": "callout",
+          "from": false,
+          "label": "Call-out and first 30 minutes",
+          "price_cents": 12900
+        },
+        {
+          "code": "hws-service",
+          "from": true,
+          "label": "Hot water system service",
+          "price_cents": 22000
+        },
+        {
+          "code": "blocked-drain",
+          "from": true,
+          "label": "Blocked drain (electric eel)",
+          "price_cents": 26000
+        },
+        {
+          "code": "tap-washer",
+          "from": true,
+          "label": "Tap washer or cartridge replacement",
+          "price_cents": 15900
+        }
+      ],
+      "sms_number": "+61491570006",
+      "model_agent": "claude-sonnet-5-5",
+      "prompt_pack": "plumbing@1",
+      "sender_name": "Stringybark Plumbing",
+      "display_name": "Stringybark Plumbing & Gas",
+      "service_area": {
+        "suburbs": [
+          "Brunswick West",
+          "Brunswick",
+          "Brunswick East",
+          "Coburg",
+          "Fitzroy North",
+          "Northcote",
+          "Thornbury",
+          "Preston"
+        ],
+        "postcodes": ["3055", "3056", "3057", "3058", "3068", "3070", "3071", "3072"]
+      },
+      "sms_provider": "ghl",
+      "model_classify": "claude-haiku-5-5",
+      "ghl_calendar_id": "cal-stringybark-service",
+      "ghl_location_id": "loc-stringybark-demo",
+      "ghl_pipeline_id": "pipe-stringybark-jobs",
+      "servicem8_enabled": true
+    }
+  }
+}

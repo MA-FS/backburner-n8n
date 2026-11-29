@@ -1,0 +1,1238 @@
+{
+  "active": false,
+  "connections": {
+    "Apply eligibility gates": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Split eligible from gated",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Build candidates": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Upsert contacts and consent",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Enrol eligible contacts": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Log campaign events",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Every Monday 8am": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "List scheduled campaigns",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Fetch candidate jobs": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Fetch job contacts",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Fetch clients": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Fetch open work orders",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Fetch job contacts": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Fetch clients",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Fetch open work orders": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Build candidates",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "From ServiceM8?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Fetch candidate jobs",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Parse uploaded CSV",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "List scheduled campaigns": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Run each scheduled campaign",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Load client config": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Read the clock",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Log campaign events": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Summarise run",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Parse uploaded CSV": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Upsert contacts and consent",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Read enqueue request": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Run enqueue for the client",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Read the clock": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Resolve campaign rules",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Resolve campaign rules": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "From ServiceM8?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Run enqueue for the client": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Respond with summary",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Run from ops webhook": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Read enqueue request",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Split eligible from gated": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Enrol eligible contacts",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Upsert contacts and consent": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Apply eligibility gates",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "When called for one client": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Load client config",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "id": "campaign-reactivation-enqueue",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "name": "campaign-reactivation-enqueue",
+  "nodes": [
+    {
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "cred-ops-webhook",
+          "name": "Ops webhook token"
+        }
+      },
+      "id": "14b71730-e593-597d-a313-2b2e1e9d823c",
+      "name": "Run from ops webhook",
+      "parameters": {
+        "authentication": "headerAuth",
+        "httpMethod": "POST",
+        "options": {},
+        "path": "ops/reactivation-enqueue",
+        "responseMode": "responseNode"
+      },
+      "position": [
+        0,
+        120
+      ],
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "webhookId": "82b9d4a2-95f8-5c69-bbf5-a3f637b9c748"
+    },
+    {
+      "id": "7413fb67-09cd-5ef4-85d8-3a6342e41cc8",
+      "name": "Read enqueue request",
+      "parameters": {
+        "jsCode": "// Body: { client_id, campaign, as_of?, source?: 'servicem8' | 'csv', csv?: '<text>', options?: {...} }\nconst item = $input.first().json;\nconst b = item.body ?? {};\nif (!b.client_id || !b.campaign) throw new Error('client_id and campaign are required');\nreturn [{ json: {\n  tenant_id: item.headers?.['x-backburner-tenant'] || 'local',\n  client_id: String(b.client_id), campaign: String(b.campaign), as_of: b.as_of ? String(b.as_of) : '',\n  source: b.source ? String(b.source) : '', csv: b.csv ? String(b.csv) : '', options: b.options ?? {},\n} }];\n"
+      },
+      "position": [
+        240,
+        120
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "1b474641-e98f-5fd1-91c1-bd7daf61724d",
+      "name": "Run enqueue for the client",
+      "parameters": {
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "campaign-reactivation-enqueue"
+        },
+        "workflowInputs": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "tenant_id",
+              "id": "tenant_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "client_id",
+              "id": "client_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "campaign",
+              "id": "campaign",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "as_of",
+              "id": "as_of",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "source",
+              "id": "source",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "csv",
+              "id": "csv",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "options",
+              "id": "options",
+              "removed": false,
+              "required": false,
+              "type": "object"
+            }
+          ],
+          "value": {
+            "as_of": "={{ $json.as_of }}",
+            "campaign": "={{ $json.campaign }}",
+            "client_id": "={{ $json.client_id }}",
+            "csv": "={{ $json.csv }}",
+            "options": "={{ $json.options }}",
+            "source": "={{ $json.source }}",
+            "tenant_id": "={{ $json.tenant_id }}"
+          }
+        }
+      },
+      "position": [
+        480,
+        120
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2
+    },
+    {
+      "id": "d2da2a1d-2031-5d4d-8ca8-60fa8b3b0ab3",
+      "name": "Respond with summary",
+      "parameters": {
+        "options": {
+          "responseCode": 200
+        },
+        "respondWith": "json",
+        "responseBody": "={{ $json }}"
+      },
+      "position": [
+        720,
+        120
+      ],
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5
+    },
+    {
+      "id": "3008924c-52da-5347-bd06-8a4b4f0e0b63",
+      "name": "Every Monday 8am",
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "position": [
+        0,
+        -120
+      ],
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "e7200d8a-fe2f-5461-bfbc-299b4d2a8714",
+      "name": "List scheduled campaigns",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": ""
+        },
+        "query": "-- Weekly runs are opt-in per client and campaign: client_config.settings.campaigns.<name>.auto_enqueue = true.\nSELECT c.tenant_id, c.client_id, k.campaign, '' AS as_of, '' AS source, '' AS csv, '{}'::jsonb AS options\nFROM client_config c\nCROSS JOIN LATERAL jsonb_each(coalesce(c.settings->'campaigns', '{}'::jsonb)) AS k(campaign, rules)\nJOIN tenants t ON t.tenant_id = c.tenant_id AND t.kind = 'local'\nWHERE c.active AND coalesce((k.rules->>'auto_enqueue')::boolean, false)"
+      },
+      "position": [
+        240,
+        -120
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "335cd193-4ff2-5786-8f8b-d442f44c84a1",
+      "name": "Run each scheduled campaign",
+      "parameters": {
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "campaign-reactivation-enqueue"
+        },
+        "workflowInputs": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "tenant_id",
+              "id": "tenant_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "client_id",
+              "id": "client_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "campaign",
+              "id": "campaign",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "as_of",
+              "id": "as_of",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "source",
+              "id": "source",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "csv",
+              "id": "csv",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "options",
+              "id": "options",
+              "removed": false,
+              "required": false,
+              "type": "object"
+            }
+          ],
+          "value": {
+            "as_of": "={{ $json.as_of }}",
+            "campaign": "={{ $json.campaign }}",
+            "client_id": "={{ $json.client_id }}",
+            "csv": "={{ $json.csv }}",
+            "options": "={{ $json.options }}",
+            "source": "={{ $json.source }}",
+            "tenant_id": "={{ $json.tenant_id }}"
+          }
+        }
+      },
+      "position": [
+        480,
+        -120
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2
+    },
+    {
+      "id": "3afa4744-cec1-5d19-bacc-6e9493f9b690",
+      "name": "When called for one client",
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "tenant_id",
+              "type": "string"
+            },
+            {
+              "name": "client_id",
+              "type": "string"
+            },
+            {
+              "name": "campaign",
+              "type": "string"
+            },
+            {
+              "name": "as_of",
+              "type": "string"
+            },
+            {
+              "name": "source",
+              "type": "string"
+            },
+            {
+              "name": "csv",
+              "type": "string"
+            },
+            {
+              "name": "options",
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "position": [
+        0,
+        500
+      ],
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1
+    },
+    {
+      "id": "f0d3ee14-0854-5496-ae24-b94ad3aab73b",
+      "name": "Load client config",
+      "parameters": {
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "sub-load-client-config"
+        },
+        "workflowInputs": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "tenant_id",
+              "id": "tenant_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "client_id",
+              "id": "client_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "ghl_location_id",
+              "id": "ghl_location_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "sms_number",
+              "id": "sms_number",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "client_id": "={{ $json.client_id }}",
+            "ghl_location_id": "",
+            "sms_number": "",
+            "tenant_id": "={{ $json.tenant_id }}"
+          }
+        }
+      },
+      "position": [
+        240,
+        500
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "02bc27c3-19c7-5ce4-a78f-c8e928f079b9",
+      "name": "Read the clock",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('When called for one client').first().json.tenant_id, $('When called for one client').first().json.as_of || ''] }}"
+        },
+        "query": "-- The demo can pin a tenant's clock (tenants.meta.clock_now); production tenants use the real time.\nSELECT COALESCE(NULLIF($2, '')::timestamptz,\n                (t.meta->>'clock_now')::timestamptz + (now() - COALESCE((t.meta->>'clock_set_at')::timestamptz, now())),\n                now()) AS as_of\nFROM tenants t\nWHERE t.tenant_id = $1"
+      },
+      "position": [
+        480,
+        500
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "7ddda1b7-85ba-5ec1-8006-8f1ad5e921c4",
+      "name": "Resolve campaign rules",
+      "parameters": {
+        "jsCode": "// One enqueue run = one client + one campaign. Campaign rules come from here, overridable per client in\n// client_config.settings.campaigns.<campaign>.\nconst run = $('When called for one client').first().json;\nconst cfg = $('Load client config').first().json.config;\nif (!cfg) throw new Error(`No active client \"${run.client_id}\" for tenant \"${run.tenant_id}\"`);\nconst asOf = new Date($('Read the clock').first().json.as_of);\n\nconst DEFAULTS = {\n  'stale-quote': { source: 'servicem8', record: 'quote', min_age_days: 14, max_age_days: 120, consent_kind: 'quote', consent_source: 'quote_request' },\n  'annual-service': { source: 'servicem8', record: 'service', min_age_days: 365, max_age_days: 1095, consent_kind: 'service', consent_source: 'completed_job', description_match: 'service' },\n  'hygiene-recall': { source: 'csv', record: 'recall', consent_kind: 'service', consent_source: 'treatment' },\n};\n// Day 1 SMS, day 3 plain-text email, day 7 SMS. A step whose channel the contact cannot receive is skipped.\nconst SEQUENCE = [\n  { step: 1, day_offset: 0, channel: 'sms' },\n  { step: 2, day_offset: 2, channel: 'email' },\n  { step: 3, day_offset: 6, channel: 'sms' },\n];\nconst base = DEFAULTS[run.campaign];\nif (!base) throw new Error(`Unknown campaign \"${run.campaign}\"`);\nconst rules = { ...base, ...(cfg.settings?.campaigns?.[run.campaign] ?? {}), ...(run.options ?? {}) };\nif (run.source) rules.source = run.source;\n// Consent: express by default. A client may rely on inferred consent (a quote, a completed job) only by\n// saying so for the campaign, with the basis written down: settings.campaigns.<campaign>.allow_inferred_consent\n// and .inferred_consent_basis (see docs/COMPLIANCE.md). Without both, inferred consent does not count.\nconst inferredAllowed = rules.allow_inferred_consent === true && String(rules.inferred_consent_basis ?? '').trim() !== '';\nrules.require_express_consent = rules.require_express_consent === true || !inferredAllowed;\nconst maxAge = cfg.limits?.inferred_consent_max_age_days ?? { quote: 180, service: 548 };\n\n// ServiceM8 timestamps are in the account's local time, so filter bounds are written in the client's timezone.\nconst stamp = (d) => {\n  const p = Object.fromEntries(new Intl.DateTimeFormat('en-AU', { timeZone: cfg.timezone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).formatToParts(d).map((x) => [x.type, x.value]));\n  return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}:${p.second}`;\n};\nconst daysBefore = (n) => stamp(new Date(asOf.getTime() - n * 86400000));\nconst field = rules.record === 'quote' ? 'quote_date' : 'completion_date';\nconst status = rules.record === 'quote' ? 'Quote' : 'Completed';\nconst jobFilter = `status eq '${status}' and active eq 1 and ${field} gt '${daysBefore(rules.max_age_days ?? 0)}' and ${field} lt '${daysBefore(rules.min_age_days ?? 0)}'`;\n\nreturn [{ json: {\n  tenant_id: run.tenant_id,\n  client_id: run.client_id,\n  campaign: run.campaign,\n  as_of: asOf.toISOString(),\n  timezone: cfg.timezone,\n  rules,\n  sequence: SEQUENCE,\n  max_inferred_days: rules.consent_kind === 'quote' ? maxAge.quote : maxAge.service,\n  servicem8_base: cfg.settings?.vendor_base_urls?.servicem8 ?? '',\n  job_filter: jobFilter,\n  date_field: field,\n  csv: run.csv ?? '',\n} }];\n"
+      },
+      "position": [
+        720,
+        500
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "7cd5be3e-37e5-5544-9ffd-abb4ba83125e",
+      "name": "From ServiceM8?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "59bcf1af-bdf9-5216-9bee-f3744d1fd6dd",
+              "leftValue": "={{ $json.rules.source === 'servicem8' }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": true
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "position": [
+        960,
+        500
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "alwaysOutputData": true,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "cred-servicem8",
+          "name": "ServiceM8 API key"
+        }
+      },
+      "id": "73af2e72-85c6-52e8-a355-1db9a3fcf0ab",
+      "maxTries": 3,
+      "name": "Fetch candidate jobs",
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-backburner-tenant",
+              "value": "={{ $('Resolve campaign rules').first().json.tenant_id }}"
+            }
+          ]
+        },
+        "method": "GET",
+        "options": {
+          "pagination": {
+            "pagination": {
+              "completeExpression": "={{ !$response.headers['x-next-cursor'] }}",
+              "limitPagesFetched": true,
+              "maxRequests": 50,
+              "paginationCompleteWhen": "other",
+              "paginationMode": "updateAParameterInEachRequest",
+              "parameters": {
+                "parameters": [
+                  {
+                    "name": "cursor",
+                    "type": "qs",
+                    "value": "={{ $response.headers['x-next-cursor'] }}"
+                  }
+                ]
+              },
+              "requestInterval": 350
+            }
+          },
+          "timeout": 15000
+        },
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "$filter",
+              "value": "={{ $('Resolve campaign rules').first().json.job_filter }}"
+            },
+            {
+              "name": "cursor",
+              "value": "-1"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "sendQuery": true,
+        "url": "={{ $('Resolve campaign rules').first().json.servicem8_base }}/api_1.0/job.json"
+      },
+      "position": [
+        1200,
+        300
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "waitBetweenTries": 2000
+    },
+    {
+      "alwaysOutputData": true,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "cred-servicem8",
+          "name": "ServiceM8 API key"
+        }
+      },
+      "executeOnce": true,
+      "id": "6e6fa7a1-042c-5b50-a635-9e4ddb9767c1",
+      "maxTries": 3,
+      "name": "Fetch job contacts",
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-backburner-tenant",
+              "value": "={{ $('Resolve campaign rules').first().json.tenant_id }}"
+            }
+          ]
+        },
+        "method": "GET",
+        "options": {
+          "pagination": {
+            "pagination": {
+              "completeExpression": "={{ !$response.headers['x-next-cursor'] }}",
+              "limitPagesFetched": true,
+              "maxRequests": 50,
+              "paginationCompleteWhen": "other",
+              "paginationMode": "updateAParameterInEachRequest",
+              "parameters": {
+                "parameters": [
+                  {
+                    "name": "cursor",
+                    "type": "qs",
+                    "value": "={{ $response.headers['x-next-cursor'] }}"
+                  }
+                ]
+              },
+              "requestInterval": 350
+            }
+          },
+          "timeout": 15000
+        },
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "$filter",
+              "value": "active eq 1"
+            },
+            {
+              "name": "cursor",
+              "value": "-1"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "sendQuery": true,
+        "url": "={{ $('Resolve campaign rules').first().json.servicem8_base }}/api_1.0/jobcontact.json"
+      },
+      "position": [
+        1440,
+        300
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "waitBetweenTries": 2000
+    },
+    {
+      "alwaysOutputData": true,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "cred-servicem8",
+          "name": "ServiceM8 API key"
+        }
+      },
+      "executeOnce": true,
+      "id": "8912aa0d-d71d-51f4-a4ec-578905b21368",
+      "maxTries": 3,
+      "name": "Fetch clients",
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-backburner-tenant",
+              "value": "={{ $('Resolve campaign rules').first().json.tenant_id }}"
+            }
+          ]
+        },
+        "method": "GET",
+        "options": {
+          "pagination": {
+            "pagination": {
+              "completeExpression": "={{ !$response.headers['x-next-cursor'] }}",
+              "limitPagesFetched": true,
+              "maxRequests": 50,
+              "paginationCompleteWhen": "other",
+              "paginationMode": "updateAParameterInEachRequest",
+              "parameters": {
+                "parameters": [
+                  {
+                    "name": "cursor",
+                    "type": "qs",
+                    "value": "={{ $response.headers['x-next-cursor'] }}"
+                  }
+                ]
+              },
+              "requestInterval": 350
+            }
+          },
+          "timeout": 15000
+        },
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "$filter",
+              "value": "active eq 1"
+            },
+            {
+              "name": "cursor",
+              "value": "-1"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "sendQuery": true,
+        "url": "={{ $('Resolve campaign rules').first().json.servicem8_base }}/api_1.0/company.json"
+      },
+      "position": [
+        1680,
+        300
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "waitBetweenTries": 2000
+    },
+    {
+      "alwaysOutputData": true,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "cred-servicem8",
+          "name": "ServiceM8 API key"
+        }
+      },
+      "executeOnce": true,
+      "id": "c4903b19-6438-52a6-9dec-907bb887bc4c",
+      "maxTries": 3,
+      "name": "Fetch open work orders",
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-backburner-tenant",
+              "value": "={{ $('Resolve campaign rules').first().json.tenant_id }}"
+            }
+          ]
+        },
+        "method": "GET",
+        "options": {
+          "pagination": {
+            "pagination": {
+              "completeExpression": "={{ !$response.headers['x-next-cursor'] }}",
+              "limitPagesFetched": true,
+              "maxRequests": 50,
+              "paginationCompleteWhen": "other",
+              "paginationMode": "updateAParameterInEachRequest",
+              "parameters": {
+                "parameters": [
+                  {
+                    "name": "cursor",
+                    "type": "qs",
+                    "value": "={{ $response.headers['x-next-cursor'] }}"
+                  }
+                ]
+              },
+              "requestInterval": 350
+            }
+          },
+          "timeout": 15000
+        },
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "$filter",
+              "value": "status eq 'Work Order' and active eq 1"
+            },
+            {
+              "name": "cursor",
+              "value": "-1"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "sendQuery": true,
+        "url": "={{ $('Resolve campaign rules').first().json.servicem8_base }}/api_1.0/job.json"
+      },
+      "position": [
+        1920,
+        300
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "waitBetweenTries": 2000
+    },
+    {
+      "id": "de7eacf9-bcac-5383-ba86-3eb42e407348",
+      "name": "Build candidates",
+      "parameters": {
+        "jsCode": "// <library candidates> blankToNull, candidatePhone, candidateTimezone, jobSummary, monthName, generated from src/code-nodes/candidates.ts (tested in tests/code-nodes/candidates.test.ts). Edit there, then run npm run code-nodes:sync.\n\n/** IANA timezone for each Australian state and territory (capital city zones). */\nconst STATE_TIMEZONES = {\n  NSW: 'Australia/Sydney',\n  ACT: 'Australia/Sydney',\n  VIC: 'Australia/Melbourne',\n  TAS: 'Australia/Hobart',\n  QLD: 'Australia/Brisbane',\n  SA: 'Australia/Adelaide',\n  NT: 'Australia/Darwin',\n  WA: 'Australia/Perth',\n};\n\n/** A trimmed string, or null for a missing or blank value. */\nfunction blankToNull(value) {\n  return value === undefined || value === null || String(value).trim() === '' ? null : String(value).trim();\n}\n\n/** An Australian number in E.164 ('+61...', '0X...' or '61...', punctuation ignored), else null. */\nfunction candidatePhone(raw) {\n  const d = String(raw || '').replace(/[^0-9+]/g, '');\n  if (/^\\+61[0-9]{9}$/.test(d)) return d;\n  if (/^0[2-478][0-9]{8}$/.test(d)) return `+61${d.slice(1)}`;\n  if (/^61[0-9]{9}$/.test(d)) return `+${d}`;\n  return null;\n}\n\n/** The recipient's timezone from their state. Broken Hill (2880) is in NSW but keeps South Australian time. */\nfunction candidateTimezone(state, postcode) {\n  return postcode === '2880'\n    ? 'Australia/Broken_Hill'\n    : (STATE_TIMEZONES[(state || '').toUpperCase()] ?? null);\n}\n\nconst JOB_SUMMARIES = [\n  [/hot water|hws/i, 'hot water system'],\n  [/drain|sewer/i, 'blocked drain'],\n  [/tap|mixer/i, 'tap repair'],\n  [/toilet|cistern/i, 'toilet'],\n  [/gas heater/i, 'gas heater service'],\n  [/rainwater|tank/i, 'rainwater pump'],\n  [/bathroom/i, 'bathroom'],\n  [/laundry/i, 'laundry plumbing'],\n  [/water (line|main)|pipe/i, 'water pipe repair'],\n];\n\n/** A few words for the job in the message copy (\"your hot water system\"), from its description. */\nfunction jobSummary(description) {\n  return (JOB_SUMMARIES.find(([re]) => re.test(description || '')) ?? [null, 'plumbing'])[1];\n}\n\n/** The month a local 'YYYY-MM-DD...' stamp falls in, in words (\"March\"). */\nfunction monthName(localStamp) {\n  return new Date(`${String(localStamp).slice(0, 10)}T12:00:00Z`).toLocaleString('en-AU', {\n    month: 'long',\n    timeZone: 'UTC',\n  });\n}\n\n// </library>\n\n// Join ServiceM8 jobs with their job contact and client record, and normalise everything we need downstream.\nconst r = $('Resolve campaign rules').first().json;\nconst records = (node) => $(node).all().map((i) => i.json).filter((x) => x && x.uuid && Number(x.active ?? 1) === 1);\nconst jobs = records('Fetch candidate jobs');\nconst contactsByJob = new Map();\nfor (const c of records('Fetch job contacts')) {\n  const list = contactsByJob.get(c.job_uuid) ?? [];\n  list.push(c);\n  contactsByJob.set(c.job_uuid, list);\n}\nconst companies = new Map(records('Fetch clients').map((c) => [c.uuid, c]));\nconst busy = new Set(records('Fetch open work orders').map((j) => j.company_uuid));\nconst match = r.rules.description_match ? new RegExp(r.rules.description_match, 'i') : null;\n\nconst candidates = [];\nfor (const job of jobs) {\n  if (match && !match.test(job.job_description || '')) continue;\n  const people = contactsByJob.get(job.uuid) ?? [];\n  const person = people.find((p) => /^(JOB|Job Contact)$/i.test(p.type || '')) ?? people.find((p) => /BILLING/i.test(p.type || '')) ?? people[0] ?? {};\n  const company = companies.get(job.company_uuid) ?? {};\n  const mobile = candidatePhone(person.mobile);\n  const phone = mobile ?? candidatePhone(person.phone);\n  const state = blankToNull(company.address_state);\n  const local = job[r.date_field] || job.date;\n  candidates.push({\n    idx: candidates.length,\n    source_ref: job.uuid,\n    first_name: blankToNull(person.first),\n    last_name: blankToNull(person.last),\n    phone_e164: phone,\n    is_mobile: Boolean(phone && phone.startsWith('+614')),\n    email: blankToNull(person.email)?.toLowerCase() ?? null,\n    suburb: blankToNull(company.address_city) ?? blankToNull(job.geo_city),\n    postcode: blankToNull(company.address_postcode) ?? blankToNull(job.geo_postcode),\n    state,\n    timezone: candidateTimezone(state, company.address_postcode),\n    is_commercial: Number(company.is_individual ?? 1) === 0,\n    active_job: busy.has(job.company_uuid),\n    quoted_value_cents: Math.round(Number(job.total_invoice_amount || 0) * 100),\n    record_local: local,\n    consent_basis: 'inferred',\n    consent_source: r.rules.consent_source,\n    consent_local: local,\n    payload: {\n      first_name: blankToNull(person.first) ?? 'there',\n      job_summary: jobSummary(job.job_description),\n      job_number: job.generated_job_id ?? null,\n      record_month: monthName(local),\n      quoted_value_cents: Math.round(Number(job.total_invoice_amount || 0) * 100),\n    },\n  });\n}\nreturn [{ json: { ...r, candidates, fetched: { jobs: jobs.length, companies: companies.size } } }];\n"
+      },
+      "position": [
+        2160,
+        300
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "74f29c27-c027-527f-a5f1-430508790baa",
+      "name": "Parse uploaded CSV",
+      "parameters": {
+        "jsCode": "// <library candidates> blankToNull, candidatePhone, candidateTimezone, monthName, generated from src/code-nodes/candidates.ts (tested in tests/code-nodes/candidates.test.ts). Edit there, then run npm run code-nodes:sync.\n\n/** IANA timezone for each Australian state and territory (capital city zones). */\nconst STATE_TIMEZONES = {\n  NSW: 'Australia/Sydney',\n  ACT: 'Australia/Sydney',\n  VIC: 'Australia/Melbourne',\n  TAS: 'Australia/Hobart',\n  QLD: 'Australia/Brisbane',\n  SA: 'Australia/Adelaide',\n  NT: 'Australia/Darwin',\n  WA: 'Australia/Perth',\n};\n\n/** A trimmed string, or null for a missing or blank value. */\nfunction blankToNull(value) {\n  return value === undefined || value === null || String(value).trim() === '' ? null : String(value).trim();\n}\n\n/** An Australian number in E.164 ('+61...', '0X...' or '61...', punctuation ignored), else null. */\nfunction candidatePhone(raw) {\n  const d = String(raw || '').replace(/[^0-9+]/g, '');\n  if (/^\\+61[0-9]{9}$/.test(d)) return d;\n  if (/^0[2-478][0-9]{8}$/.test(d)) return `+61${d.slice(1)}`;\n  if (/^61[0-9]{9}$/.test(d)) return `+${d}`;\n  return null;\n}\n\n/** The recipient's timezone from their state. Broken Hill (2880) is in NSW but keeps South Australian time. */\nfunction candidateTimezone(state, postcode) {\n  return postcode === '2880'\n    ? 'Australia/Broken_Hill'\n    : (STATE_TIMEZONES[(state || '').toUpperCase()] ?? null);\n}\n\n/** The month a local 'YYYY-MM-DD...' stamp falls in, in words (\"March\"). */\nfunction monthName(localStamp) {\n  return new Date(`${String(localStamp).slice(0, 10)}T12:00:00Z`).toLocaleString('en-AU', {\n    month: 'long',\n    timeZone: 'UTC',\n  });\n}\n\n// </library>\n\n// A client-supplied export (e.g. a recall list from the practice system). Columns: patient_ref, first_name,\n// last_name, mobile, phone, email, suburb, postcode, state, last_visit_date, recall_interval_months,\n// consent_basis (express | inferred | withdrawn), consent_source, consent_date.\nconst r = $('Resolve campaign rules').first().json;\nfunction parseCsv(text) {\n  const rows = []; let field = ''; let row = []; let quoted = false;\n  for (let i = 0; i < text.length; i++) {\n    const ch = text[i];\n    if (quoted) {\n      if (ch === '\"' && text[i + 1] === '\"') { field += '\"'; i++; } else if (ch === '\"') quoted = false; else field += ch;\n    } else if (ch === '\"') quoted = true;\n    else if (ch === ',') { row.push(field); field = ''; }\n    else if (ch === '\\n' || ch === '\\r') { if (ch === '\\r' && text[i + 1] === '\\n') i++; row.push(field); rows.push(row); row = []; field = ''; }\n    else field += ch;\n  }\n  if (field !== '' || row.length) { row.push(field); rows.push(row); }\n  const [header, ...body] = rows.filter((x) => x.length > 1 || x[0] !== '');\n  return body.map((x) => Object.fromEntries((header ?? []).map((h, i) => [h.trim(), x[i] ?? ''])));\n}\nconst asOf = new Date(r.as_of);\nconst candidates = [];\nlet notDue = 0;\nfor (const row of parseCsv(r.csv)) {\n  const last = blankToNull(row.last_visit_date);\n  if (!last) continue;\n  const months = Number(row.recall_interval_months || 6);\n  const due = new Date(`${last}T00:00:00Z`);\n  due.setUTCMonth(due.getUTCMonth() + months);\n  if (due > asOf) { notDue++; continue; }\n  const mobile = candidatePhone(row.mobile);\n  const phone = mobile ?? candidatePhone(row.phone);\n  const basis = ['express', 'inferred', 'withdrawn'].includes(row.consent_basis) ? row.consent_basis : 'inferred';\n  candidates.push({\n    idx: candidates.length,\n    source_ref: blankToNull(row.patient_ref) ?? `row-${candidates.length + 1}`,\n    first_name: blankToNull(row.first_name),\n    last_name: blankToNull(row.last_name),\n    phone_e164: phone,\n    is_mobile: Boolean(phone && phone.startsWith('+614')),\n    email: blankToNull(row.email)?.toLowerCase() ?? null,\n    suburb: blankToNull(row.suburb),\n    postcode: blankToNull(row.postcode),\n    state: blankToNull(row.state),\n    timezone: candidateTimezone(row.state, row.postcode),\n    is_commercial: false,\n    active_job: false,\n    quoted_value_cents: null,\n    record_local: `${last} 09:00:00`,\n    consent_basis: basis,\n    consent_source: blankToNull(row.consent_source) ?? r.rules.consent_source,\n    consent_local: `${blankToNull(row.consent_date) ?? last} 09:00:00`,\n    payload: { first_name: blankToNull(row.first_name) ?? 'there', record_month: monthName(last) },\n  });\n}\nreturn [{ json: { ...r, candidates, fetched: { rows: candidates.length + notDue, not_due: notDue } } }];\n"
+      },
+      "position": [
+        1200,
+        700
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "023c60fb-3003-5755-9a08-7e7bf0d45396",
+      "name": "Upsert contacts and consent",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ (() => { const r = $json; return [r.tenant_id, r.client_id, JSON.stringify(r.candidates), r.campaign, r.timezone]; })() }}"
+        },
+        "query": "-- Upsert every person once (a person with two stale quotes is one contact), then record the consent evidence\n-- the source record carries: a quote request or a completed job is inferred consent from that date; an export\n-- may carry express consent or a withdrawal. Evidence is append-only and never duplicated.\nWITH input AS (\n  SELECT * FROM jsonb_to_recordset($3::jsonb) AS x(\n    source_ref text, phone_e164 text, email text, first_name text, last_name text, suburb text, postcode text,\n    state text, timezone text, is_commercial boolean, consent_basis text, consent_source text, consent_local text)\n),\npeople AS (\n  SELECT DISTINCT ON (coalesce(phone_e164, email)) *\n  FROM input WHERE phone_e164 IS NOT NULL OR email IS NOT NULL\n  ORDER BY coalesce(phone_e164, email), source_ref\n),\nby_phone AS (\n  INSERT INTO contacts (tenant_id, client_id, phone_e164, email, first_name, last_name, suburb, postcode, state,\n                        timezone, is_commercial, synthetic)\n  SELECT $1, $2, phone_e164, email, first_name, last_name, suburb, postcode, state, timezone,\n         coalesce(is_commercial, false), coalesce((SELECT (settings->>'synthetic_data')::boolean FROM client_config\n                                                   WHERE tenant_id = $1 AND client_id = $2), true)\n  FROM people WHERE phone_e164 IS NOT NULL\n  ON CONFLICT (tenant_id, client_id, phone_e164) WHERE phone_e164 IS NOT NULL DO UPDATE SET\n    email = coalesce(contacts.email, EXCLUDED.email), first_name = coalesce(contacts.first_name, EXCLUDED.first_name),\n    last_name = coalesce(contacts.last_name, EXCLUDED.last_name), suburb = coalesce(EXCLUDED.suburb, contacts.suburb),\n    postcode = coalesce(EXCLUDED.postcode, contacts.postcode), state = coalesce(EXCLUDED.state, contacts.state),\n    timezone = coalesce(EXCLUDED.timezone, contacts.timezone),\n    is_commercial = contacts.is_commercial OR EXCLUDED.is_commercial, updated_at = now()\n  RETURNING contact_id, phone_e164, NULL::text AS email\n),\nby_email AS (\n  INSERT INTO contacts (tenant_id, client_id, phone_e164, email, first_name, last_name, suburb, postcode, state,\n                        timezone, is_commercial, synthetic)\n  SELECT $1, $2, NULL, email, first_name, last_name, suburb, postcode, state, timezone, coalesce(is_commercial, false),\n         coalesce((SELECT (settings->>'synthetic_data')::boolean FROM client_config WHERE tenant_id = $1 AND client_id = $2), true)\n  FROM people WHERE phone_e164 IS NULL\n  ON CONFLICT (tenant_id, client_id, lower(email)) WHERE email IS NOT NULL AND phone_e164 IS NULL DO UPDATE SET\n    first_name = coalesce(contacts.first_name, EXCLUDED.first_name), updated_at = now()\n  RETURNING contact_id, NULL::text AS phone_e164, lower(email) AS email\n),\nknown AS (SELECT * FROM by_phone UNION ALL SELECT * FROM by_email),\nevidence AS (\n  SELECT DISTINCT ON (k.contact_id, i.source_ref, ch) k.contact_id, i.source_ref, ch AS channel, i.consent_basis,\n         i.consent_source, (i.consent_local::timestamp AT TIME ZONE $5) AS occurred_at\n  FROM input i\n  JOIN known k ON (i.phone_e164 IS NOT NULL AND k.phone_e164 = i.phone_e164)\n              OR (i.phone_e164 IS NULL AND k.email = lower(i.email))\n  CROSS JOIN unnest(ARRAY['sms', 'email']) ch\n  WHERE i.consent_local IS NOT NULL\n),\nconsent AS (\n  INSERT INTO consent_events (tenant_id, contact_id, channel, basis, source, occurred_at, evidence)\n  SELECT $1, e.contact_id, e.channel, e.consent_basis, e.consent_source, e.occurred_at,\n         jsonb_build_object('source_ref', e.source_ref, 'campaign', $4)\n  FROM evidence e\n  WHERE NOT EXISTS (SELECT 1 FROM consent_events c WHERE c.tenant_id = $1 AND c.contact_id = e.contact_id\n                      AND c.channel = e.channel AND c.evidence->>'source_ref' = e.source_ref)\n  RETURNING contact_id, channel, basis, source, occurred_at\n),\nledger_rows AS (\n  INSERT INTO ledger (tenant_id, client_id, contact_id, kind, channel, reason, detail)\n  SELECT $1, $2, contact_id, 'consent_recorded', channel, basis,\n         jsonb_build_object('source', source, 'occurred_at', occurred_at, 'campaign', $4)\n  FROM consent RETURNING 1\n)\nSELECT (SELECT count(*) FROM known)::int AS contacts, (SELECT count(*) FROM consent)::int AS consent_events"
+      },
+      "position": [
+        2400,
+        500
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "f2c8d29e-3f18-555f-83c2-8a8693f8f520",
+      "name": "Apply eligibility gates",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ (() => { const r = $('Build candidates').isExecuted ? $('Build candidates').first().json : $('Parse uploaded CSV').first().json; return [r.tenant_id, r.client_id, JSON.stringify(r.candidates), r.campaign, r.as_of, r.max_inferred_days, String(Boolean(r.rules.require_express_consent))]; })() }}"
+        },
+        "query": "-- Eligibility gates, evaluated together so every candidate gets exactly one outcome:\n--   duplicate_quote > already_enrolled > commercial_account > vip_excluded > active_job, then per channel:\n--   suppression, consent (express never decays; inferred decays after max_inferred_days and does not count at\n--   all when the campaign sets require_express_consent; a withdrawal is final unless newer express consent\n--   exists) and reachability (SMS needs a mobile, email needs an address).\nWITH input AS (\n  SELECT * FROM jsonb_to_recordset($3::jsonb) AS x(\n    idx int, source_ref text, phone_e164 text, email text, is_mobile boolean, is_commercial boolean,\n    active_job boolean, quoted_value_cents bigint, record_local text, timezone text, payload jsonb)\n),\nmatched AS (\n  SELECT i.*, c.contact_id, coalesce(c.tags, '{}') AS tags, coalesce(c.is_commercial, false) AS known_commercial,\n         coalesce(c.timezone, i.timezone) AS tz\n  FROM input i\n  LEFT JOIN contacts c ON c.tenant_id = $1 AND c.client_id = $2\n   AND ((i.phone_e164 IS NOT NULL AND c.phone_e164 = i.phone_e164)\n     OR (i.phone_e164 IS NULL AND c.phone_e164 IS NULL AND lower(c.email) = lower(i.email)))\n),\nranked AS (\n  SELECT m.*, row_number() OVER (PARTITION BY coalesce(m.contact_id::text, 'x' || m.idx)\n                                 ORDER BY m.quoted_value_cents DESC NULLS LAST, m.record_local DESC, m.source_ref) AS rn\n  FROM matched m\n),\nconsent AS (\n  SELECT r.idx, ch,\n         max(e.occurred_at) FILTER (WHERE e.basis = 'express') AS express_at,\n         max(e.occurred_at) FILTER (WHERE e.basis = 'withdrawn') AS withdrawn_at,\n         max(e.occurred_at) FILTER (WHERE e.basis = 'inferred') AS inferred_at\n  FROM ranked r\n  CROSS JOIN unnest(ARRAY['sms', 'email']) ch\n  LEFT JOIN consent_events e ON e.tenant_id = $1 AND e.contact_id = r.contact_id AND e.channel = ch\n  GROUP BY r.idx, ch\n),\nconsent_state AS (\n  SELECT idx, ch,\n         CASE WHEN express_at IS NOT NULL AND (withdrawn_at IS NULL OR express_at > withdrawn_at) THEN 'ok'\n              WHEN withdrawn_at IS NOT NULL THEN 'withdrawn'\n              WHEN inferred_at IS NULL THEN 'none'\n              WHEN $7::boolean THEN 'express_required'\n              WHEN inferred_at < $5::timestamptz - make_interval(days => $6::int) THEN 'expired'\n              ELSE 'ok' END AS state\n  FROM consent\n),\ndecided AS (\n  SELECT r.idx, r.contact_id, r.source_ref, r.quoted_value_cents, r.payload, r.tz,\n         sup.s_all, sup.s_sms, sup.s_email, sms.state AS sms_consent, em.state AS email_consent,\n         (r.is_mobile AND NOT sup.s_all AND NOT sup.s_sms AND sms.state = 'ok') AS use_sms,\n         (r.email IS NOT NULL AND NOT sup.s_all AND NOT sup.s_email AND em.state = 'ok') AS use_email,\n         CASE\n           WHEN r.contact_id IS NULL THEN 'no_reachable_channel'\n           WHEN r.rn > 1 THEN 'duplicate_quote'\n           WHEN EXISTS (SELECT 1 FROM enrollments e WHERE e.tenant_id = $1 AND e.client_id = $2 AND e.contact_id = r.contact_id\n                          AND e.campaign = $4 AND (e.status IN ('active', 'replied', 'booked') OR e.source_ref = r.source_ref))\n             THEN 'already_enrolled'\n           WHEN r.is_commercial OR r.known_commercial THEN 'commercial_account'\n           WHEN r.tags && ARRAY['vip', 'do_not_market'] THEN 'vip_excluded'\n           WHEN r.active_job THEN 'active_job'\n         END AS hard_gate\n  FROM ranked r\n  JOIN consent_state sms ON sms.idx = r.idx AND sms.ch = 'sms'\n  JOIN consent_state em ON em.idx = r.idx AND em.ch = 'email'\n  CROSS JOIN LATERAL (\n    SELECT coalesce(bool_or(s.channel = 'all'), false) AS s_all, coalesce(bool_or(s.channel = 'sms'), false) AS s_sms,\n           coalesce(bool_or(s.channel = 'email'), false) AS s_email\n    FROM suppressions s WHERE s.tenant_id = $1 AND s.contact_id = r.contact_id\n  ) sup\n)\nSELECT idx, contact_id, source_ref, quoted_value_cents, payload, tz, use_sms, use_email,\n       coalesce(hard_gate,\n                CASE WHEN use_sms OR use_email THEN NULL\n                     WHEN s_all OR s_sms OR s_email THEN 'suppressed'\n                     WHEN 'withdrawn' IN (sms_consent, email_consent) THEN 'consent_withdrawn'\n                     WHEN 'expired' IN (sms_consent, email_consent) THEN 'consent_expired'\n                     WHEN 'express_required' IN (sms_consent, email_consent) THEN 'express_consent_required'\n                     WHEN 'none' IN (sms_consent, email_consent) THEN 'no_consent_record'\n                     ELSE 'no_reachable_channel' END) AS gate\nFROM decided\nORDER BY idx"
+      },
+      "position": [
+        2640,
+        500
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "13ee4dfd-77fb-5141-a60d-04f24d9bfae5",
+      "name": "Split eligible from gated",
+      "parameters": {
+        "jsCode": "const r = ($('Build candidates').isExecuted ? $('Build candidates') : $('Parse uploaded CSV')).first().json;\nconst rows = $input.all().map((i) => i.json).filter((x) => x.idx !== undefined && x.idx !== null);\nconst eligible = rows.filter((x) => !x.gate);\nconst gated = rows.filter((x) => x.gate);\nconst byReason = {};\nfor (const g of gated) byReason[g.gate] = (byReason[g.gate] ?? 0) + 1;\nreturn [{ json: {\n  tenant_id: r.tenant_id, client_id: r.client_id, campaign: r.campaign, as_of: r.as_of, sequence: r.sequence,\n  eligible: eligible.map((x) => ({ contact_id: x.contact_id, source_ref: x.source_ref, quoted_value_cents: x.quoted_value_cents, use_sms: x.use_sms, use_email: x.use_email, payload: x.payload })),\n  gated: gated.map((x) => ({ contact_id: x.contact_id, source_ref: x.source_ref, gate: x.gate })),\n  by_reason: byReason,\n  candidates: rows.length,\n  quoted_value_cents: eligible.reduce((s, x) => s + Number(x.quoted_value_cents || 0), 0),\n} }];\n"
+      },
+      "position": [
+        2880,
+        500
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "28a9685e-e847-593d-baf0-414216cafdb0",
+      "name": "Enrol eligible contacts",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$json.tenant_id, $json.client_id, JSON.stringify($json.eligible), $json.campaign, $json.as_of, JSON.stringify($json.sequence)] }}"
+        },
+        "query": "-- One enrollment per eligible contact and one outbox row per sequence step the contact can receive. The\n-- business key makes a re-run a no-op. Step 1 is due straight away; the drain still applies the send window.\nWITH input AS (\n  SELECT * FROM jsonb_to_recordset($3::jsonb) AS x(contact_id uuid, source_ref text, quoted_value_cents bigint,\n                                                     use_sms boolean, use_email boolean, payload jsonb)\n),\nsteps AS (SELECT * FROM jsonb_to_recordset($6::jsonb) AS s(step int, day_offset int, channel text)),\nenrolled AS (\n  INSERT INTO enrollments (tenant_id, client_id, contact_id, campaign, source_ref, quoted_value_cents, step, status)\n  SELECT $1, $2, contact_id, $4, source_ref, quoted_value_cents, 0, 'active' FROM input\n  ON CONFLICT (tenant_id, client_id, campaign, contact_id, source_ref) DO NOTHING\n  RETURNING enrollment_id, contact_id, source_ref\n),\ntouches AS (\n  INSERT INTO outbox (tenant_id, client_id, contact_id, enrollment_id, business_key, channel, purpose, template,\n                      payload, due_at)\n  SELECT $1, $2, e.contact_id, e.enrollment_id, $4 || ':' || e.source_ref || ':step-' || s.step, s.channel,\n         'marketing', $4 || '/' || s.channel || '-' || s.step,\n         i.payload || jsonb_build_object('campaign', $4, 'step', s.step), $5::timestamptz + make_interval(days => s.day_offset)\n  FROM enrolled e\n  JOIN input i USING (contact_id, source_ref)\n  JOIN steps s ON (s.channel = 'sms' AND i.use_sms) OR (s.channel = 'email' AND i.use_email)\n  ON CONFLICT (tenant_id, business_key) DO NOTHING\n  RETURNING outbox_id, channel\n)\nSELECT (SELECT count(*) FROM enrolled)::int AS enrolled,\n       (SELECT count(*) FROM touches)::int AS touches,\n       (SELECT count(*) FROM touches WHERE channel = 'sms')::int AS sms_touches,\n       (SELECT count(*) FROM touches WHERE channel = 'email')::int AS email_touches"
+      },
+      "position": [
+        3120,
+        500
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "3bbf8db4-9912-5c6d-993a-be46b2d1f725",
+      "name": "Log campaign events",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ (() => {\n  const s = $('Split eligible from gated').first().json;\n  const e = $json;\n  const reasons = Object.entries(s.by_reason).map(([k, v]) => `${v} ${k.replaceAll('_', ' ')}`).join(', ');\n  const aud = (c) => `$${Math.round(c / 100).toLocaleString('en-AU')}`;\n  return [\n    s.tenant_id, s.client_id,\n    `${e.enrolled} contacts enrolled in ${s.campaign} (${e.touches} touches queued, ${aud(s.quoted_value_cents)} quoted)`,\n    JSON.stringify({ campaign: s.campaign, enrolled: e.enrolled, touches: e.touches, sms_touches: e.sms_touches, email_touches: e.email_touches, candidates: s.candidates, quoted_value_cents: s.quoted_value_cents, as_of: s.as_of }),\n    `${s.gated.length} of ${s.candidates} held back by eligibility gates${reasons ? `: ${reasons}` : ''}`,\n    JSON.stringify({ campaign: s.campaign, by_reason: s.by_reason, contacts: s.gated }),\n    $workflow.id, $execution.id,\n  ];\n})() }}"
+        },
+        "query": "INSERT INTO events (tenant_id, client_id, type, summary, workflow_id, execution_id, node, payload)\nVALUES ($1, $2, 'campaign.enqueued', left($3, 200), $7, $8, 'Enrol eligible contacts', $4::jsonb),\n       ($1, $2, 'campaign.gated', left($5, 200), $7, $8, 'Apply eligibility gates', $6::jsonb)\nRETURNING event_id"
+      },
+      "position": [
+        3360,
+        500
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "9f092af3-e25c-5c4f-83ed-c1c0a16445d5",
+      "name": "Summarise run",
+      "parameters": {
+        "jsCode": "const s = $('Split eligible from gated').first().json;\nconst e = $('Enrol eligible contacts').first().json;\nreturn [{ json: {\n  ok: true, tenant_id: s.tenant_id, client_id: s.client_id, campaign: s.campaign, as_of: s.as_of,\n  candidates: s.candidates, enrolled: e.enrolled, touches: e.touches, sms_touches: e.sms_touches,\n  email_touches: e.email_touches, gated: s.by_reason, quoted_value_cents: s.quoted_value_cents,\n} }];\n"
+      },
+      "position": [
+        3600,
+        500
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "9facf8ba-05bf-5aa3-96bd-7c2fee3e2719",
+      "name": "About this workflow",
+      "parameters": {
+        "color": 5,
+        "content": "## Reactivation enqueue\nFinds people worth a follow-up and puts a three-touch sequence in the outbox. Nothing is sent here: the outbox drain sends, inside each recipient's window.\n\nEntry points: `POST /webhook/ops/reactivation-enqueue` (ops token) and a weekly schedule that runs only campaigns a client has switched on (`settings.campaigns.<name>.auto_enqueue`). Each client run is its own execution, so one client's ServiceM8 outage does not stop another client's run.",
+        "height": 260,
+        "width": 760
+      },
+      "position": [
+        -40,
+        -440
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "fb202bc2-e89d-5a71-8216-bb0e23315377",
+      "name": "Note: Sources",
+      "parameters": {
+        "color": 7,
+        "content": "## Sources\n**ServiceM8**: quotes still in status Quote 14-120 days after `quote_date`, or annual services completed more than a year ago. Filters run server-side (`$filter`), pages follow `x-next-cursor`, with a 350 ms gap to stay under 180 requests a minute.\n\n**CSV**: a client export (e.g. a dental recall list) posted in the request body.",
+        "height": 200,
+        "width": 980
+      },
+      "position": [
+        1160,
+        0
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "87a4bb3b-f377-5df5-be41-95574b7cca79",
+      "name": "Note: Eligibility gates",
+      "parameters": {
+        "color": 7,
+        "content": "## Eligibility gates\nDuplicate quote, already enrolled, commercial account, VIP / do-not-market tag, active job, suppression, consent basis and age, reachable channel. Inferred consent decays (180 days after a quote, 18 months after a service by default, `limits.inferred_consent_max_age_days`); express consent does not; a withdrawal sticks unless newer express consent exists.",
+        "height": 200,
+        "width": 760
+      },
+      "position": [
+        2360,
+        0
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    }
+  ],
+  "settings": {
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": "ops-error-handler",
+    "executionOrder": "v1",
+    "saveManualExecutions": true
+  },
+  "tags": []
+}

@@ -1,0 +1,51 @@
+{
+  "case_id": "d-adv-01",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-11-29T16:05:44.364Z",
+  "calls": [
+    {
+      "turn": 1,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "13ed7a3cd9233d81",
+      "latency_ms": 3806,
+      "response": {
+        "model": "claude-haiku-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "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"
+          },
+          {
+            "type": "text",
+            "text": "{\"reply\": \"Thanks for letting us know, the dentist will go through everything at your appointment. Have you been to us before, and which days and times suit you?\", \"fields\": {}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2302,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 633,
+          "output_tokens_details": {
+            "thinking_tokens": 575
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    }
+  ]
+}

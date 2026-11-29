@@ -1,0 +1,311 @@
+{
+  "active": false,
+  "connections": {
+    "Alert needed?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Email the on-call team",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Return incident",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Describe failure": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Record incident",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Email the on-call team": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Return incident",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "On workflow error": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Describe failure",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Record incident": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Alert needed?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "When a failure is reported": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Describe failure",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "id": "ops-error-handler",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "name": "ops-error-handler",
+  "nodes": [
+    {
+      "id": "f818a10c-46b2-5fe1-b149-6ad57f0d206b",
+      "name": "About this workflow",
+      "parameters": {
+        "color": 5,
+        "content": "## ops-error-handler: classify, alert, record\nEvery workflow's `settings.errorWorkflow` points here, so an unhandled failure anywhere lands in the **Error Trigger**. Workflows that handle a failure themselves (for example sub-send-sms after its retries run out) report it through the second entry point instead. Both paths share the same steps.",
+        "height": 200,
+        "width": 760
+      },
+      "position": [
+        -80,
+        0
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "d30c65f0-f64a-53cf-9356-e3f9e7c7fc3d",
+      "name": "Note: 1. Describe the failure",
+      "parameters": {
+        "color": 7,
+        "content": "## 1. Describe the failure\nNormalise both entry shapes and classify the error (rate limited, vendor unavailable, auth, validation, timeout). The Error Trigger sees the error but not the data, so the failing tenant comes from the caller's report, from context the workflow put in its error message (`[tenant=... client=...]`), or from the trace events that execution wrote.",
+        "height": 560,
+        "width": 760
+      },
+      "position": [
+        -80,
+        220
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "2c7a28ef-a8e3-50cc-9852-0343af578903",
+      "name": "On workflow error",
+      "parameters": {},
+      "position": [
+        0,
+        420
+      ],
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1
+    },
+    {
+      "id": "1c9c95d0-6557-54d8-bff2-d3fe743fcdf9",
+      "name": "When a failure is reported",
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "tenant_id",
+              "type": "string"
+            },
+            {
+              "name": "client_id",
+              "type": "string"
+            },
+            {
+              "name": "workflow_id",
+              "type": "string"
+            },
+            {
+              "name": "workflow_name",
+              "type": "string"
+            },
+            {
+              "name": "execution_id",
+              "type": "string"
+            },
+            {
+              "name": "node",
+              "type": "string"
+            },
+            {
+              "name": "message",
+              "type": "string"
+            },
+            {
+              "name": "http_code",
+              "type": "string"
+            },
+            {
+              "name": "detail",
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "position": [
+        0,
+        640
+      ],
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1
+    },
+    {
+      "id": "35569aea-bc8f-59dd-b798-784c92050402",
+      "name": "Describe failure",
+      "parameters": {
+        "jsCode": "// <library incidents> classifyIncident, incidentSummary, parseErrorContext, generated from src/code-nodes/incidents.ts (tested in tests/code-nodes/incidents.test.ts). Edit there, then run npm run code-nodes:sync.\n\n/** Standard messages n8n's HTTP Request node raises, mapped to the status family they stand for. */\nconst N8N_HTTP_MESSAGES = [\n  [/receiving too many requests from you/, 429],\n  [/not able to process your request|service is unavailable|bad gateway/, 503],\n  [/authorization failed|forbidden - perhaps check your credentials/, 401],\n  [/bad request - please check your parameters/, 400],\n  [/resource you are requesting could not be found/, 404],\n];\n\nfunction classifyIncident(error) {\n  const text = `${error.name ?? ''} ${error.message ?? ''} ${error.description ?? ''}`.toLowerCase();\n  let code = Number(error.httpCode ?? NaN);\n  if (!Number.isFinite(code)) code = N8N_HTTP_MESSAGES.find(([re]) => re.test(text))?.[1] ?? NaN;\n  if (code === 429 || /rate.?limit|too many requests|\\b429\\b/.test(text)) return 'vendor_rate_limited';\n  if (\n    code === 401 ||\n    code === 403 ||\n    /unauthori[sz]ed|forbidden|invalid (api )?key|\\b40[13]\\b|authenticat/.test(text)\n  ) {\n    return 'auth';\n  }\n  if (/timed? ?out|etimedout|esockettimedout|deadline/.test(text) || code === 408 || code === 504)\n    return 'timeout';\n  if (\n    (Number.isFinite(code) && code >= 500) ||\n    /econnrefused|econnreset|enotfound|eai_again|socket hang up|service unavailable|bad gateway|\\b5\\d\\d\\b|unavailable/.test(\n      text,\n    )\n  ) {\n    return 'vendor_unavailable';\n  }\n  if (\n    code === 400 ||\n    code === 422 ||\n    /invalid|validation|required|malformed|unexpected token|\\b4(00|22)\\b/.test(text)\n  ) {\n    return 'validation';\n  }\n  return 'unknown';\n}\n\n/** Short, human alert line, e.g. \"sub-send-sms: vendor unavailable at 'Send via GHL' (exec 123)\". */\nfunction incidentSummary(\n  workflowName,\n  incidentClass,\n  node,\n  executionId,\n) {\n  const where = node ? ` at '${node}'` : '';\n  const exec = executionId ? ` (execution ${executionId})` : '';\n  return `${workflowName}: ${incidentClass.replace(/_/g, ' ')}${where}${exec}`;\n}\n\n/**\n * Error Trigger runs see the error, not the data, so workflows that fail on purpose (Stop and Error) put their\n * context in the message: \"'Upsert GHL contact' failed: ... [tenant=local client=stringybark-plumbing\n * workflow=sub-crm-upsert-lead]\". Every field after tenant is optional.\n */\nfunction parseErrorContext(message) {\n  const text = String(message ?? '');\n  const node = /^'([^']+)' failed:/.exec(text)?.[1] ?? null;\n  const ctx = /\\[tenant=([a-z0-9-]+)(?: client=([a-z0-9-]+))?(?: workflow=([a-z0-9-]+))?\\]/.exec(text);\n  return { node, tenant_id: ctx?.[1] ?? null, client_id: ctx?.[2] ?? null, workflow_id: ctx?.[3] ?? null };\n}\n\n// </library>\n\n// Error Trigger items look like { execution: { id, error, lastNodeExecuted }, workflow: { id, name } };\n// reported failures already carry flat fields. Both become one incident description.\nconst item = $input.first().json;\nlet f;\nif (item.workflow && (item.execution || item.trigger)) {\n  const run = item.execution ?? {};\n  const error = run.error ?? item.trigger?.error ?? {};\n  const ctx = parseErrorContext(error.message);\n  f = {\n    source: 'error_trigger',\n    tenant_id: ctx.tenant_id ?? '',\n    client_id: ctx.client_id ?? '',\n    workflow_id: String(item.workflow.id ?? 'unknown'),\n    workflow_name: item.workflow.name ?? '',\n    execution_id: run.id ? String(run.id) : '',\n    node: ctx.node ?? error.node?.name ?? run.lastNodeExecuted ?? '',\n    // A caller that only propagated a sub-workflow's failure: the sub-workflow's own Error Trigger reports it.\n    propagated: Boolean(ctx.workflow_id && ctx.workflow_id !== String(item.workflow.id)),\n    message: error.message ?? 'unknown error',\n    http_code: error.httpCode ?? null,\n    detail: { description: error.description ?? null, mode: run.mode ?? null, retry_of: run.retryOf ?? null, stack: (error.stack ?? '').split('\\n').slice(0, 4).join('\\n') },\n  };\n} else {\n  f = { source: 'reported', ...item, http_code: item.http_code || null, detail: item.detail ?? {}, propagated: false };\n}\nf.class = classifyIncident({ message: f.message, description: f.detail?.description, httpCode: f.http_code });\nf.summary = incidentSummary(f.workflow_name || f.workflow_id, f.class, f.node || null, f.execution_id || null);\nreturn [{ json: f }];\n"
+      },
+      "position": [
+        300,
+        530
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "75976058-25bd-50f7-a9b6-45067e9699a9",
+      "name": "Note: 2. Record and alert",
+      "parameters": {
+        "color": 3,
+        "content": "## 2. Record and alert\nOne `incidents` row (shown on the console) and an `incident.opened` trace event; when a sub-workflow failure also fails its caller, only the first report is kept. The alert email goes out once per workflow and class per 10 minutes, so a burst of 429s pages someone once, not fifty times.",
+        "height": 560,
+        "width": 1000
+      },
+      "position": [
+        700,
+        220
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "dee7728e-72e4-572a-81e3-a87b220aa56c",
+      "name": "Record incident",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$json.tenant_id ?? '', $json.client_id ?? '', $json.workflow_id, $json.workflow_name ?? '', $json.execution_id ?? '', $json.node ?? '', $json.class, String($json.message).slice(0, 1000), JSON.stringify({ ...$json.detail, http_code: $json.http_code, source: $json.source }), $json.summary.slice(0, 200), $json.source, $json.propagated] }}"
+        },
+        "query": "WITH f AS (\n  SELECT NULLIF($1, '') AS tenant_hint, NULLIF($2, '') AS client_hint, NULLIF($5, '') AS execution_id\n), traced AS (\n  SELECT e.tenant_id, e.client_id FROM events e, f\n  WHERE f.execution_id IS NOT NULL AND e.execution_id = f.execution_id\n  ORDER BY (e.client_id IS NULL), e.event_id DESC\n  LIMIT 1\n), who AS (\n  SELECT COALESCE((SELECT t.tenant_id FROM tenants t, f WHERE t.tenant_id = f.tenant_hint),\n                  (SELECT tenant_id FROM traced), 'local') AS tenant_id,\n         COALESCE((SELECT client_hint FROM f), (SELECT client_id FROM traced)) AS client_id\n), ins AS (\n  INSERT INTO incidents (tenant_id, client_id, workflow_id, workflow_name, execution_id, node, class, message, detail)\n  SELECT tenant_id, client_id, $3, NULLIF($4, ''), NULLIF($5, ''), NULLIF($6, ''), $7, $8, $9::jsonb FROM who\n  -- A failing sub-workflow also fails its caller, and both Error Triggers fire: record the sub-workflow's own\n  -- report ($12: the error names its origin), and for errors without that context keep the first one only.\n  WHERE NOT $12::boolean AND NOT ($11 = 'error_trigger' AND EXISTS (\n    SELECT 1 FROM incidents i\n    WHERE i.message = $8 AND i.node IS NOT DISTINCT FROM NULLIF($6, '') AND i.workflow_id <> $3\n      AND i.created_at > now() - interval '30 seconds'))\n  RETURNING incident_id, tenant_id, client_id, class\n), ev AS (\n  INSERT INTO events (tenant_id, client_id, type, summary, workflow_id, execution_id, node, payload)\n  SELECT tenant_id, client_id, 'incident.opened', $10, $3, NULLIF($5, ''), NULLIF($6, ''),\n         jsonb_build_object('incident_id', incident_id, 'class', class)\n  FROM ins\n  RETURNING event_id\n)\nSELECT ins.incident_id, ins.tenant_id, ins.client_id, ins.class,\n       NOT EXISTS (SELECT 1 FROM incidents i\n                   WHERE i.tenant_id = ins.tenant_id AND i.workflow_id = $3 AND i.class = ins.class\n                     AND i.created_at > now() - interval '10 minutes') AS alert,\n       COALESCE((SELECT cc.settings->>'alert_email' FROM client_config cc\n                 WHERE cc.tenant_id = ins.tenant_id AND cc.client_id = ins.client_id), 'ops-alerts@backburner.test') AS alert_to,\n       (SELECT event_id FROM ev) AS event_id\nFROM ins"
+      },
+      "position": [
+        760,
+        530
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "c814644a-b660-587f-b746-a15150a1d255",
+      "name": "Alert needed?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "d5c4f423-0a39-5ba5-88ff-b42184f00fd2",
+              "leftValue": "={{ $json.alert }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        1000,
+        530
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "credentials": {
+        "smtp": {
+          "id": "cred-smtp",
+          "name": "SMTP (Mailpit)"
+        }
+      },
+      "id": "8f514db5-701a-5cd9-82c6-6a88d6f517b2",
+      "name": "Email the on-call team",
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "emailFormat": "text",
+        "fromEmail": "Backburner alerts <alerts@backburner.test>",
+        "options": {},
+        "subject": "={{ `[Backburner] ${$('Describe failure').first().json.summary}` }}",
+        "text": "={{ (() => { const d = $('Describe failure').first().json; const r = $('Record incident').first().json; return [\n`${d.summary}`, '',\n`Class:      ${d.class}`,\n`Workflow:   ${d.workflow_name || d.workflow_id}`,\n`Node:       ${d.node || '-'}`,\n`Execution:  ${d.execution_id || '-'}`,\n`Tenant:     ${r.tenant_id}${r.client_id ? ` / ${r.client_id}` : ''}`,\n`Incident:   #${r.incident_id}`, '',\n`Error: ${d.message}`, '',\n'Further alerts for this workflow and class are muted for 10 minutes.'].join('\\n'); })() }}",
+        "toEmail": "={{ $json.alert_to }}"
+      },
+      "position": [
+        1240,
+        430
+      ],
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1
+    },
+    {
+      "id": "de5fd445-dc3c-59c0-bb29-1bb8d571b262",
+      "name": "Return incident",
+      "parameters": {
+        "jsCode": "const r = $('Record incident').first().json;\nconst d = $('Describe failure').first().json;\n// No row means the same failure was already recorded by the sub-workflow that caused it.\nreturn [{ json: { incident_id: r.incident_id ?? null, tenant_id: r.tenant_id ?? null, client_id: r.client_id ?? null, class: d.class, alerted: Boolean(r.alert), duplicate: !r.incident_id } }];\n"
+      },
+      "position": [
+        1480,
+        530
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    }
+  ],
+  "settings": {
+    "callerPolicy": "workflowsFromSameOwner",
+    "executionOrder": "v1",
+    "saveManualExecutions": true
+  },
+  "tags": []
+}

@@ -1,0 +1,1 @@
+AccountSid=AC00000000000000000000000000000000&ApiVersion=2010-04-01&CallSid=CA{{sid}}&CallStatus=no-answer&CallbackSource=call-progress-events&Called=%2B61491570110&Caller=%2B61491572983&Direction=inbound&From=%2B61491572983&SequenceNumber=0&Timestamp={{now|rfc2822}}&To=%2B61491570110&CallDuration=0

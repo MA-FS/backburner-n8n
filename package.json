@@ -1,0 +1,48 @@
+{
+  "name": "backburner",
+  "version": "0.1.0",
+  "private": true,
+  "description": "n8n SMS agents, reactivation campaigns and CRM sync for service businesses, run end to end against vendor mocks.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "test": "vitest run",
+    "dev": "tsx watch src/server.ts",
+    "start": "node dist/src/server.js",
+    "contracts:gen": "tsx contracts/generate.ts",
+    "fixture": "tsx scripts/send-fixture.ts",
+    "stack": "./scripts/stack.sh",
+    "smoke": "./scripts/smoke.sh",
+    "code-nodes:sync": "node --disable-warning=ExperimentalWarning --import tsx n8n/tools/sync-code-nodes.ts",
+    "workflows:normalise": "node --disable-warning=ExperimentalWarning --import tsx n8n/tools/normalise-workflows.ts",
+    "workflows:export": "./n8n/tools/export-workflows.sh",
+    "workflows:lint": "vitest run tests/workflows/lint",
+    "checks:sub-workflows": "node --disable-warning=ExperimentalWarning --import tsx n8n/checks/sub-workflows.ts",
+    "evals": "tsx evals/run.ts",
+    "new-client": "tsx scripts/new-client.ts"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "hono": "^4.13.23",
+    "htmx-ext-sse": "2.2.4",
+    "htmx.org": "2.0.11",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.9",
+    "@types/node": "^24.19.4",
+    "@types/pg": "^8.23.1",
+    "rolldown": "^1.3.4",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

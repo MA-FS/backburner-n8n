@@ -1,0 +1,39 @@
+{
+  "description": "Publish order for n8n/bootstrap/publish.mjs. Sub-workflows first, callers next, triggers last. Every file in workflows/ must be listed; a listed id with no imported file is reported and skipped.",
+  "publishOrder": [
+    {
+      "tier": "shared",
+      "workflows": [
+        "ops-error-handler",
+        "sub-load-client-config",
+        "sub-verify-signature",
+        "sub-send-sms",
+        "sub-send-email",
+        "sub-crm-upsert-lead"
+      ]
+    },
+    {
+      "tier": "agent-tools",
+      "workflows": ["tool-check-availability", "tool-book-slot", "tool-handoff"]
+    },
+    {
+      "tier": "composite",
+      "workflows": ["sub-agent-turn", "campaign-reply-classify", "sub-inbound-turn"]
+    },
+    {
+      "tier": "triggers",
+      "workflows": [
+        "ops-call-workflow",
+        "in-missed-call",
+        "in-ghl-inbound-message",
+        "in-twilio-inbound-sms",
+        "in-lead-form",
+        "in-retell-call-analyzed",
+        "campaign-reactivation-enqueue",
+        "campaign-outbox-drain",
+        "ops-inbox-sweep",
+        "sync-servicem8-job-completed"
+      ]
+    }
+  ]
+}

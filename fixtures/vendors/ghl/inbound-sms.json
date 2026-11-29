@@ -1,0 +1,18 @@
+{
+  "type": "InboundMessage",
+  "locationId": "loc-stringybark-demo",
+  "attachments": [],
+  "contactId": "ghl-contact-570156",
+  "conversationId": "ghl-conv-570156",
+  "dateAdded": "{{now}}",
+  "direction": "inbound",
+  "messageType": "SMS",
+  "messageId": "{{tenant_id}}-fixture-sms-{{now|ms}}",
+  "from": "+61491570156",
+  "to": "+61491570006",
+  "body": "Hi, hot water system is leaking from the bottom. We're in Brunswick",
+  "contentType": "text/plain",
+  "status": "delivered",
+  "messageTypeId": 2,
+  "messageTypeString": "TYPE_SMS"
+}

@@ -1,0 +1,42 @@
+{
+  "key": "plumbing@1/027a7b1f8a01/t1/s0",
+  "scenario_id": "s7-double-text-injection",
+  "description": "Scenario 7 (three texts debounced into one turn, injected request for free work): turn 1, model call 1 (final reply). Recorded live from claude-sonnet-5-5 at xhigh effort.",
+  "response": {
+    "model": "claude-sonnet-5-5",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "CAQSwQsKEAgUGAI4AUIIdGhpbmtpbmcSDPI58IZJ4vTvmCkOpxoMOQ9HEvbVYCtPGrqhIjATrh7aT+B/CrBZ4LRBatvY2jZ2brlRRM24KsiuJ7hPV96r8iEVhEno5HofM0yYOZEq3grlwWXlg4rgDyA86Kxs9/THKUsYtIggs4C2tPatduzNUe5+iEetWx89MBu1r9Ai6uqx8GgvDSvcCnPrE18M3HQj4sULP6yvvZc/6HU7DqH6/yIKy1yuAqhUcPfOXhN9nDwfwYe3gdQm0M/02JXinWYUzNSDl6ItuTkUyiywOx7Xl47y/VM9iK2JRgGUdEvg8qcQvWGOj99lgy7n7v3V9cLCjw65auOQEfdW40NlJ7Tm2gkXAGR1wgGooHPxfqKWwiVOB+SIe0BxcReTdyjmdzB1TyPJ0LPJXkddiMw2OWLbhaZhVEUpAUjwrbtBc7f3mfTbSAKM1TKgp70HcNuOR1WCZjRT++gJBjuWoqXf1m6n7UVUOdmX1VaofDMOw7VcJr9KPjTEbZ4lchuDk1nv47dVUIMyGd9Zb/sHc3xmS4ww4XBvikiiNBEVCNQMl6k2x84BbCtN83sPvdyXjkxs/WDk05XAtO/B2dYSGNsxnSe8cUDo3i9Gf9Ji1qlWfkn7td7ASfQz/YzyE86sOMpiyFo2La4S7n8F33OgkbJDQHcSbqpc31dz/ifRNsBVNRf9vPDXpxTa4gU2PpKAFxHY5hHZS4WqD7Z0y+laMwOsIftPprodBZajTkzG/T/GJWm6rKLbrr5fLOtr/MN/SOmN2IWV1t0q3mGSi1SeiKL0Ebl6kRYXmbB6qKUnHz+8i23wpHFlvpKeT4EmAT9VmreiGHefm2GNoD0zLaicwHz/KjfiBwwAIOYumUXrk8wwW0mV2cX6bR/KzdFF3DslvFOm5V+5PEpjd4Gkp7k1TNn1DmhddyojXFWM6LQA2U8LtoQ0YUoEu7ewJxfUN6rjjs8KUzHuSK2crvxMqNrnm87XKktrFGcLWgCA1WMVok+THQnORFXwfiL5/bRPSbSjEplFQosGBvoOk2NYkWpfqFH4pb5Y+OHTDNKbSu4y4RGYQWCpVx/fT0EHssCAmb3CZ+1R6erhnKcFr+b/LyZ3fbHl8ntu9en0SYilADyXcn5FCmU+VgX+Q7wSZQzQmj2Ddgf70SQWcN5/99w6W5bIULY6tEdSTgq5M9lUiMsbYrHnSjDd1RgH9h5aXOZsdfP1aaSqqrfBWzJpo1YSNEk3BOqK96jZ7AQ0nw4xe3j4xoVDWKPpQxwKxm5qNqtfq0TCTxJ9tIEU7qLwWtCRhZ8VSbJzKijxSTNl1tYS+4kpMe4qBQk33zL4ecBGQyUdb0HzYrEFkeQvFYcxMI9VyntFmZ8jNWl1jtaszXWc4eJukf0cFHYMJQDXkwM7o/Da4P+zgrPhoE6j2UmCz/wg260+nMlThbXi9owA0BDTuOX9+3prnUhcoAit81ci9cYOTAKM7OjRNO1Cq6lD+9W+idKAW6iASJBH/JCO4UA2ApfIH9OFEvKX0oZDOKmv7XveaRhaHKO33jEvrNVQ95gr7kYK/YgLEzEFKTF59ES+UudLE+ixGhLmkF1qVpUFsJDZEQm2OmAiQ2dO4j63g54TDNaxEzpsEtaWGasGwhruRAqYEbZzOBDvwBE16Au5J6uISCR4AYNcIy8O+64UBRu5nzZbN2Qccy6zdqy1dntaT5OPDvTbI9RQ8zEOGrIih7kkcQd1KpNlyeo9/+GTHtBhN6tKvnPRT5wLMECsXoxYgKNtpCHqozF9z0mAlzUq91lKR7at4PGda4nycEVs0/BnbjU1HW4ODEDvWq+eZckik4Vbf7aMqTE+mEujb8sCc84U7bjA9G6GRx/UDfC3SQ0S8xY7iueQ8HwNFkpbO2tUUG+7PtkdlvtGttmKFcmZL+esCF4ysK3KJ/ifPz1oDDjPLWw5BUFEbzEYAQ=="
+      },
+      {
+        "type": "text",
+        "text": "{\"reply\": \"Hi, thanks for texting Stringybark Plumbing. I can't offer free work, but I can book a plumber for your blocked drain in Coburg. How urgent is it, and do you own or rent?\", \"fields\": {\"job_type\": \"blocked drain\", \"suburb\": \"Coburg\"}}"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 2586,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 430,
+      "output_tokens_details": {
+        "thinking_tokens": 326
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

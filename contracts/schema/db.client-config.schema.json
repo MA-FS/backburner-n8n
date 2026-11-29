@@ -1,0 +1,581 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "tenant_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"
+    },
+    "client_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,62}$"
+    },
+    "display_name": {
+      "type": "string"
+    },
+    "vertical": {
+      "type": "string",
+      "enum": [
+        "plumbing",
+        "dental"
+      ]
+    },
+    "agent_name": {
+      "type": "string"
+    },
+    "sender_name": {
+      "type": "string"
+    },
+    "timezone": {
+      "type": "string",
+      "pattern": "^[A-Za-z]+\\/[A-Za-z_]+$"
+    },
+    "sms_provider": {
+      "type": "string",
+      "enum": [
+        "ghl",
+        "twilio"
+      ]
+    },
+    "crm": {
+      "type": "string",
+      "enum": [
+        "ghl",
+        "hubspot"
+      ]
+    },
+    "sms_number": {
+      "type": "string",
+      "pattern": "^\\+614[0-9]{8}$"
+    },
+    "ghl_location_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "ghl_calendar_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "ghl_pipeline_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "servicem8_enabled": {
+      "type": "boolean"
+    },
+    "model_agent": {
+      "type": "string"
+    },
+    "model_classify": {
+      "type": "string"
+    },
+    "prompt_pack": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+@[0-9]+$"
+    },
+    "hours": {
+      "type": "object",
+      "properties": {
+        "conversational": {
+          "type": "object",
+          "properties": {
+            "days": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "mon",
+                  "tue",
+                  "wed",
+                  "thu",
+                  "fri",
+                  "sat",
+                  "sun"
+                ]
+              }
+            },
+            "start": {
+              "type": "string",
+              "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+            },
+            "end": {
+              "type": "string",
+              "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+            }
+          },
+          "required": [
+            "days",
+            "start",
+            "end"
+          ]
+        },
+        "reactivation": {
+          "type": "object",
+          "properties": {
+            "days": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "mon",
+                  "tue",
+                  "wed",
+                  "thu",
+                  "fri",
+                  "sat",
+                  "sun"
+                ]
+              }
+            },
+            "start": {
+              "type": "string",
+              "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+            },
+            "end": {
+              "type": "string",
+              "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+            }
+          },
+          "required": [
+            "days",
+            "start",
+            "end"
+          ]
+        },
+        "business": {
+          "type": "object",
+          "properties": {
+            "days": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "mon",
+                  "tue",
+                  "wed",
+                  "thu",
+                  "fri",
+                  "sat",
+                  "sun"
+                ]
+              }
+            },
+            "start": {
+              "type": "string",
+              "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+            },
+            "end": {
+              "type": "string",
+              "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+            }
+          },
+          "required": [
+            "days",
+            "start",
+            "end"
+          ]
+        }
+      },
+      "required": [
+        "conversational",
+        "reactivation",
+        "business"
+      ]
+    },
+    "service_area": {
+      "type": "object",
+      "properties": {
+        "postcodes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9]{4}$"
+          }
+        },
+        "suburbs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "postcodes",
+        "suburbs"
+      ]
+    },
+    "price_book": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "price_cents": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "from": {
+            "default": false,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "code",
+          "label",
+          "price_cents"
+        ]
+      }
+    },
+    "on_call": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "mobile": {
+          "type": "string",
+          "pattern": "^\\+614[0-9]{8}$"
+        },
+        "safety_scripts": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "enum": [
+              "burst_pipe",
+              "gas_smell",
+              "no_hot_water",
+              "sewage",
+              "other"
+            ]
+          },
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "name",
+        "mobile",
+        "safety_scripts"
+      ]
+    },
+    "limits": {
+      "type": "object",
+      "properties": {
+        "max_agent_turns": {
+          "default": 8,
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "max_segments": {
+          "default": 2,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2
+        },
+        "marketing_touches_per_week": {
+          "default": 2,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "sends_per_minute": {
+          "default": 30,
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "optout_circuit_breaker_rate": {
+          "default": 0.025,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "capacity_pause_utilisation": {
+          "default": 0.85,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "inferred_consent_max_age_days": {
+          "default": {
+            "quote": 180,
+            "service": 548
+          },
+          "type": "object",
+          "properties": {
+            "quote": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            "service": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "quote",
+            "service"
+          ]
+        },
+        "debounce_seconds": {
+          "default": 4,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "turn_lease_seconds": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 9007199254740991
+        },
+        "optout_circuit_breaker_min_sample": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "settings": {
+      "type": "object",
+      "properties": {
+        "vendor_base_urls": {
+          "type": "object",
+          "properties": {
+            "ghl": {
+              "type": "string"
+            },
+            "servicem8": {
+              "type": "string"
+            },
+            "twilio": {
+              "type": "string"
+            },
+            "hubspot": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "ghl",
+            "servicem8",
+            "twilio",
+            "hubspot"
+          ]
+        },
+        "webhook_secrets": {
+          "type": "object",
+          "properties": {
+            "twilio_auth_token": {
+              "type": "string"
+            },
+            "hubspot_client_secret": {
+              "type": "string"
+            },
+            "retell_api_key": {
+              "type": "string"
+            },
+            "servicem8_webhook_secret": {
+              "type": "string"
+            },
+            "lead_form_secret": {
+              "type": "string"
+            }
+          }
+        },
+        "webhook_sandbox": {
+          "type": "boolean"
+        },
+        "retell_agent_id": {
+          "type": "string"
+        },
+        "hubspot_portal_id": {
+          "type": "string"
+        },
+        "crm_owner_ids": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "ghl": {
+                "type": "string"
+              },
+              "hubspot": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "lead_forms": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "consent": {
+                "type": "string",
+                "enum": [
+                  "express_checkbox",
+                  "none"
+                ]
+              }
+            },
+            "required": [
+              "consent"
+            ]
+          }
+        },
+        "ghl_api_version": {
+          "type": "string"
+        },
+        "twilio_account_sid": {
+          "type": "string"
+        },
+        "twilio_status_callback_url": {
+          "type": "string"
+        },
+        "hubspot_pipeline_id": {
+          "type": "string"
+        },
+        "review_url": {
+          "type": "string"
+        },
+        "llm_base_url": {
+          "type": "string"
+        },
+        "ghl_calendar_api_version": {
+          "type": "string"
+        },
+        "ghl_stage_ids": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "hubspot_stage_ids": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "sms_cost_cents_per_segment": {
+          "type": "number",
+          "minimum": 0
+        },
+        "alert_email": {
+          "type": "string"
+        },
+        "ghl_webhook_public_key": {
+          "type": "string"
+        },
+        "booking_slot_minutes": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "lead_owner": {
+          "type": "string"
+        },
+        "legal_name": {
+          "type": "string"
+        },
+        "abn": {
+          "type": "string"
+        },
+        "email_from": {
+          "type": "string"
+        },
+        "review_request_delay_minutes": {
+          "type": "number",
+          "minimum": 0
+        },
+        "synthetic_data": {
+          "type": "boolean"
+        },
+        "templates": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {}
+        },
+        "campaigns": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        }
+      },
+      "required": [
+        "vendor_base_urls",
+        "webhook_secrets",
+        "ghl_api_version"
+      ],
+      "additionalProperties": {}
+    },
+    "active": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "tenant_id",
+    "client_id",
+    "display_name",
+    "vertical",
+    "agent_name",
+    "sender_name",
+    "timezone",
+    "sms_provider",
+    "crm",
+    "sms_number",
+    "ghl_location_id",
+    "ghl_calendar_id",
+    "ghl_pipeline_id",
+    "servicem8_enabled",
+    "model_agent",
+    "model_classify",
+    "prompt_pack",
+    "hours",
+    "service_area",
+    "price_book",
+    "on_call",
+    "limits",
+    "settings",
+    "active"
+  ]
+}

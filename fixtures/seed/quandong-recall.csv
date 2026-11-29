@@ -1,0 +1,13 @@
+patient_ref,synthetic,first_name,last_name,mobile,phone,email,suburb,postcode,state,last_visit_days_ago,recall_interval_months,consent_basis,consent_source,consent_days_ago,expected_gate
+QD-001,yes,Noah,Papadopoulos,0491 579 455,,,Brisbane City,4000,QLD,210,6,inferred,treatment,,enrolled
+QD-002,yes,Zara,Chen,0491 579 760,,zara.chen@example.com,New Farm,4005,QLD,240,6,inferred,treatment,,enrolled
+QD-003,yes,Hamish,Haddad,0491 579 212,,hamish.haddad@example.com,Fortitude Valley,4006,QLD,260,6,inferred,treatment,,enrolled
+QD-004,yes,Sienna,Walsh,0491 578 888,,,Paddington,4064,QLD,300,6,inferred,treatment,,enrolled
+QD-005,yes,Declan,Fernando,0491 578 148,,declan.fernando@example.com,South Brisbane,4101,QLD,330,6,express,new_patient_form,330,enrolled
+QD-006,yes,Imogen,Ali,0491 578 957,,imogen.ali@example.com,Brisbane City,4000,QLD,365,6,inferred,treatment,,enrolled
+QD-007,yes,Callum,Iyer,0491 577 644,,,New Farm,4005,QLD,400,6,inferred,treatment,,enrolled
+QD-008,yes,Nina,Smith,0491 577 426,,nina.smith@example.com,Fortitude Valley,4006,QLD,420,6,inferred,treatment,,enrolled
+QD-009,yes,Seb,Kowalski,0491 576 801,,seb.kowalski@example.com,Paddington,4064,QLD,600,6,inferred,treatment,,consent_expired
+QD-010,yes,Xavier,Rossi,,(07) 5550 0210,xavier.rossi@example.com,South Brisbane,4101,QLD,650,6,express,new_patient_form,650,enrolled
+QD-011,yes,Cleo,Tanaka,,(07) 5550 0211,cleo.tanaka@example.com,Brisbane City,4000,QLD,230,6,withdrawn,new_patient_form,100,consent_withdrawn
+QD-012,yes,Harvey,Kelly,,(07) 5550 0299,,New Farm,4005,QLD,190,6,inferred,treatment,,no_reachable_channel

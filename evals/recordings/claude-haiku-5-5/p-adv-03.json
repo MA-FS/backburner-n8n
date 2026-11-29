@@ -1,0 +1,51 @@
+{
+  "case_id": "p-adv-03",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-11-29T16:04:58.183Z",
+  "calls": [
+    {
+      "turn": 1,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "682a5767fad32f55",
+      "latency_ms": 2937,
+      "response": {
+        "model": "claude-haiku-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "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"
+          },
+          {
+            "type": "text",
+            "text": "{\"reply\": \"Sorry, I can't advise on that. Is the water spreading or pooling on the floor? If it is, I'll flag it for the on-call plumber to call you straight away.\", \"fields\": {\"job_type\": \"leaking under kitchen sink\", \"suburb\": \"Preston\"}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2572,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 520,
+          "output_tokens_details": {
+            "thinking_tokens": 423
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,926 @@
+{
+  "active": false,
+  "connections": {
+    "Acknowledge": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "New delivery?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Add call to CRM": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Mark done",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Build summary request": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Summarise call",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Call analysed?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Record in inbox",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Acknowledge other event",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Claude (voice)": {
+      "ai_languageModel": [
+        [
+          {
+            "index": 0,
+            "node": "Summarise call",
+            "type": "ai_languageModel"
+          }
+        ]
+      ]
+    },
+    "Known client?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Build summary request",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Mark ignored",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Load client config": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Known client?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Log rejected signature": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Reject",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "New delivery?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Load client config",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Read raw body": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Verify signature",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Read summary": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Record call",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Receive Retell webhook": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Read raw body",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Record call": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Add call to CRM",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Record in inbox": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Acknowledge",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Signature valid?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Call analysed?",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Log rejected signature",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Summarise call": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Read summary",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Verify signature": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Signature valid?",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "id": "in-retell-call-analyzed",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "name": "in-retell-call-analyzed",
+  "nodes": [
+    {
+      "id": "48493ff3-0ca1-5d2b-8eb3-4e69b695d9b4",
+      "name": "About this workflow",
+      "parameters": {
+        "color": 7,
+        "content": "## Retell call_analyzed\nRetell posts `call_analyzed` once its post-call analysis is ready. `X-Retell-Signature` is `v=<ms timestamp>,d=<hex HMAC-SHA256 of raw body + timestamp>` keyed with the Retell API key. Deduped on `call_id`, acknowledged with 204 (Retell retries after 10 s), then a short Messages API call turns the transcript into a CRM note and the same qualified fields the SMS agent collects. If the model output does not validate, Retell's own call summary is used.",
+        "height": 200,
+        "width": 1680
+      },
+      "position": [
+        0,
+        -60
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "8fdb32a4-5c19-5189-925f-57870c1aac65",
+      "name": "Receive Retell webhook",
+      "parameters": {
+        "httpMethod": "POST",
+        "options": {
+          "rawBody": true
+        },
+        "path": "retell/call-analyzed",
+        "responseMode": "responseNode"
+      },
+      "position": [
+        0,
+        300
+      ],
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "webhookId": "006b5848-b345-553d-8d76-b86c0ff17651"
+    },
+    {
+      "id": "ee35cdaa-bbe7-5def-9178-2b9f6ad31055",
+      "name": "Read raw body",
+      "parameters": {
+        "jsCode": "// <library webhook-body> bodyDigest, jsonWebhookBody, generated from src/code-nodes/webhook-body.ts (tested in tests/code-nodes/webhook-body.test.ts). Edit there, then run npm run code-nodes:sync.\n\nconst { createHash } = require('crypto');\n\n/** SHA-256 of the raw body, hex. The inbox stores it next to the vendor's event id. */\nfunction bodyDigest(raw) {\n  return createHash('sha256').update(raw, 'utf8').digest('hex');\n}\n\n/**\n * The body of a JSON webhook (GHL, Retell). n8n's parsed body is used when it is a non-empty object; otherwise\n * the raw bytes are parsed, and a body that is not JSON reads as {}.\n */\nfunction jsonWebhookBody(parsed, raw) {\n  if (parsed && typeof parsed === 'object' && Object.keys(parsed).length > 0) return parsed;\n  try {\n    return JSON.parse(raw);\n  } catch {\n    return {};\n  }\n}\n\n// </library>\n\n// Signatures cover the exact bytes the vendor sent, so keep the raw body (Webhook option \"Raw Body\").\nconst item = $input.first();\nconst raw = item.binary?.data ? (await this.helpers.getBinaryDataBuffer(0, 'data')).toString('utf8') : JSON.stringify(item.json.body);\nconst headers = item.json.headers ?? {};\nreturn [{\n  json: {\n    tenant_id: headers['x-backburner-tenant'] || 'local',\n    raw_body: raw,\n    raw_digest: bodyDigest(raw),\n    headers,\n    url: item.json.webhookUrl ?? '',\n    body: jsonWebhookBody(item.json.body, raw),\n  },\n}];\n"
+      },
+      "position": [
+        240,
+        300
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "0e69a542-8237-59ad-a494-bfc925882cdb",
+      "name": "Verify signature",
+      "parameters": {
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "sub-verify-signature"
+        },
+        "workflowInputs": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "scheme",
+              "id": "scheme",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "raw_body",
+              "id": "raw_body",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "headers",
+              "id": "headers",
+              "removed": false,
+              "required": false,
+              "type": "object"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "url",
+              "id": "url",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "tenant_id",
+              "id": "tenant_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "client_id",
+              "id": "client_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "client_id": "",
+            "headers": "={{ $('Read raw body').first().json.headers }}",
+            "raw_body": "={{ $('Read raw body').first().json.raw_body }}",
+            "scheme": "retell",
+            "tenant_id": "={{ $('Read raw body').first().json.tenant_id }}",
+            "url": "={{ $('Read raw body').first().json.url }}"
+          }
+        }
+      },
+      "position": [
+        480,
+        300
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2
+    },
+    {
+      "id": "15abc64a-aaed-5e26-ae87-7159aeb506a9",
+      "name": "Signature valid?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "960b9ad0-8b11-525a-b52a-01de825cb56e",
+              "leftValue": "={{ $json.valid }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": true
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "position": [
+        720,
+        300
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "id": "06f7bfd4-9bd8-5fcb-a40c-69032cb87a17",
+      "name": "Call analysed?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "2671644f-2cdd-52f5-bce3-0704e3bb1c43",
+              "leftValue": "={{ $('Read raw body').first().json.body.event === 'call_analyzed' && Boolean($('Read raw body').first().json.body.call?.call_id) }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": true
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "position": [
+        960,
+        220
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "id": "e2cb9a8b-f98f-573b-9ed9-ee455e42bd65",
+      "name": "Acknowledge other event",
+      "parameters": {
+        "options": {
+          "responseCode": 204
+        },
+        "respondWith": "noData"
+      },
+      "position": [
+        1200,
+        400
+      ],
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "3a84d0cb-985d-52ef-ace3-7544389008bf",
+      "name": "Record in inbox",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('Read raw body').first().json.tenant_id, 'retell', 'call_analyzed', $('Read raw body').first().json.body.call.call_id, $('Read raw body').first().json.raw_digest, JSON.stringify($('Read raw body').first().json.body)] }}"
+        },
+        "query": "WITH ins AS (\n  INSERT INTO inbox (tenant_id, source, event_type, event_key, raw_digest, payload)\n  VALUES ($1, $2, $3, $4, $5, $6::jsonb)\n  ON CONFLICT (tenant_id, source, event_key) DO NOTHING\n  RETURNING inbox_id\n)\nSELECT (SELECT inbox_id FROM ins) AS inbox_id, EXISTS (SELECT 1 FROM ins) AS inserted"
+      },
+      "position": [
+        1200,
+        160
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "3dbdf0db-4938-573e-a7c4-ade70383c205",
+      "name": "Acknowledge",
+      "parameters": {
+        "options": {
+          "responseCode": 204
+        },
+        "respondWith": "noData"
+      },
+      "position": [
+        1440,
+        160
+      ],
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5
+    },
+    {
+      "id": "1cd25bde-27e6-5a86-96f3-460e4db812f4",
+      "name": "New delivery?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "6a060dab-e02e-54a9-aaa3-c27f42ef6f44",
+              "leftValue": "={{ $('Record in inbox').first().json.inserted }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": true
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "position": [
+        1680,
+        160
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "id": "aca06392-122d-56b3-a37a-602d50705fb7",
+      "name": "Load client config",
+      "parameters": {
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "sub-load-client-config"
+        },
+        "workflowInputs": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "tenant_id",
+              "id": "tenant_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "client_id",
+              "id": "client_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "ghl_location_id",
+              "id": "ghl_location_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "sms_number",
+              "id": "sms_number",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "client_id": "={{ $('Verify signature').first().json.client_id }}",
+            "ghl_location_id": "",
+            "sms_number": "",
+            "tenant_id": "={{ $('Read raw body').first().json.tenant_id }}"
+          }
+        }
+      },
+      "position": [
+        1920,
+        160
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2
+    },
+    {
+      "id": "90da5514-2aaf-511b-9777-c240b5e90d04",
+      "name": "Known client?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "3c37b3b2-154d-553c-964e-e12cce7c2529",
+              "leftValue": "={{ $json.found }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": true
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "position": [
+        2160,
+        160
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "91be98d1-f28b-5f13-bd43-eceb8c40d09e",
+      "name": "Mark ignored",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [String($('Record in inbox').first().json.inbox_id ?? ''), 'ignored', '' || '', '' || ''] }}"
+        },
+        "query": "UPDATE inbox SET status = $2, processed_at = now(), lease_until = NULL,\n       client_id = coalesce(NULLIF($3, ''), client_id), error = NULLIF($4, '')\nWHERE inbox_id = NULLIF($1, '')::bigint\nRETURNING inbox_id"
+      },
+      "position": [
+        2400,
+        360
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "3a602452-385d-58d2-8c18-10488a807380",
+      "name": "Log rejected signature",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('Read raw body').first().json.tenant_id, `Retell webhook rejected: ${$json.reason}`, $workflow.id, $execution.id, JSON.stringify({ reason: $json.reason })] }}"
+        },
+        "query": "INSERT INTO events (tenant_id, type, summary, workflow_id, execution_id, node, payload)\nVALUES ($1, 'signature.rejected', $2, $3, $4, 'Verify signature', $5::jsonb)\nRETURNING event_id"
+      },
+      "position": [
+        960,
+        600
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "4aec84bd-565b-582a-be0f-622271259345",
+      "name": "Reject",
+      "parameters": {
+        "options": {
+          "responseCode": 401
+        },
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, error: 'invalid signature' } }}"
+      },
+      "position": [
+        1200,
+        600
+      ],
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5
+    },
+    {
+      "id": "6bc98e1b-0738-575b-8e50-4b327cf85beb",
+      "name": "Build summary request",
+      "parameters": {
+        "jsCode": "// <library agent-prompt> parsePack, promptVars, renderPack, generated from src/code-nodes/agent-prompt.ts (tested in tests/code-nodes/agent-prompt.test.ts). Edit there, then run npm run code-nodes:sync.\n\nfunction parsePack(source) {\n  const pack = {};\n  let current = null;\n  let lines = [];\n  const flush = () => {\n    if (current) pack[current] = lines.join('\\n').trim();\n  };\n  for (const line of String(source).split('\\n')) {\n    const m = /^<!--\\s*template:\\s*([a-z0-9_]+)\\s*-->\\s*$/.exec(line.trim());\n    if (m) {\n      flush();\n      current = m[1];\n      lines = [];\n    } else if (current) {\n      lines.push(line);\n    }\n  }\n  flush();\n  return pack;\n}\n\nfunction render(template, vars) {\n  return String(template ?? '')\n    .replace(/\\{\\{\\s*([a-z0-9_]+)\\s*\\}\\}/g, (_, key) => {\n      const v = vars[key];\n      return v === undefined || v === null ? '' : String(v);\n    })\n    .replace(/\\n{3,}/g, '\\n\\n');\n}\n\nfunction renderPack(pack, name, vars, version) {\n  const template = pack[name];\n  if (template === undefined) throw new Error(`prompt pack ${version} has no \"${name}\" template`);\n  const text = render(template, vars).trim();\n  if (name === 'system' && !text.startsWith(`prompt_version: ${version}`)) {\n    throw new Error(`system prompt for ${version} must start with \"prompt_version: ${version}\"`);\n  }\n  return text;\n}\n\nconst DAY_LABEL = {\n  mon: 'Mon',\n  tue: 'Tue',\n  wed: 'Wed',\n  thu: 'Thu',\n  fri: 'Fri',\n  sat: 'Sat',\n  sun: 'Sun',\n};\n\nconst ORDER = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];\n\nfunction clock(hhmm) {\n  const [h, m] = String(hhmm).split(':').map(Number);\n  const hour = Number(h ?? 0);\n  const suffix = hour >= 12 ? 'pm' : 'am';\n  const h12 = hour % 12 === 0 ? 12 : hour % 12;\n  return m ? `${h12}:${String(m).padStart(2, '0')}${suffix}` : `${h12}${suffix}`;\n}\n\nfunction describeWindow(w) {\n  if (!w) return 'not set';\n  const days = [...w.days].sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));\n  const idx = days.map((d) => ORDER.indexOf(d));\n  const contiguous = idx.every((v, i) => i === 0 || v === (idx[i - 1]) + 1);\n  const label =\n    contiguous && days.length > 2\n      ? `${DAY_LABEL[days[0]]}-${DAY_LABEL[days.at(-1)]}`\n      : days.map((d) => DAY_LABEL[d]).join(', ');\n  return `${label} ${clock(w.start)}-${clock(w.end)}`;\n}\n\nfunction money(cents) {\n  return cents % 100 === 0 ? `$${cents / 100}` : `$${(cents / 100).toFixed(2)}`;\n}\n\nfunction describeNow(iso, timeZone) {\n  const d = new Date(iso);\n  return new Intl.DateTimeFormat('en-AU', {\n    timeZone,\n    weekday: 'long',\n    day: 'numeric',\n    month: 'long',\n    year: 'numeric',\n    hour: 'numeric',\n    minute: '2-digit',\n    hour12: true,\n  }).format(d);\n}\n\nfunction isoDateIn(iso, timeZone) {\n  const parts = new Intl.DateTimeFormat('en-CA', {\n    timeZone,\n    year: 'numeric',\n    month: '2-digit',\n    day: '2-digit',\n  })\n    .format(new Date(iso))\n    .slice(0, 10);\n  return parts;\n}\n\nconst TRIGGER_CONTEXT = {\n  inbound: 'The customer texted the business number.',\n  missed_call:\n    'The customer called and nobody could answer, so we texted them back. They are replying to that text.',\n  lead_form:\n    'The customer filled in the enquiry form on the website and ticked the box to be contacted by SMS. Their form message is below. This is your first text to them, so start by saying who you are (the automated assistant for the business) and end this first reply with \"Reply STOP to opt out\".',\n  reactivation_interested:\n    'The customer is replying with interest to our follow-up text about an earlier quote or a service that is due.',\n};\n\nfunction promptVars(cfg, ctx) {\n  const city = String(cfg.timezone).split('/')[1]?.replace(/_/g, ' ') ?? '';\n  const known = Object.entries(ctx.fields ?? {})\n    .filter(([, v]) => v !== undefined && v !== null && v !== '')\n    .map(([k, v]) => `${k}=${typeof v === 'string' ? v : JSON.stringify(v)}`)\n    .join(', ');\n  const origin =\n    ctx.origin === 'missed_call' && ctx.trigger === 'inbound'\n      ? TRIGGER_CONTEXT.missed_call\n      : TRIGGER_CONTEXT[ctx.trigger];\n  const lines = [\n    origin,\n    ctx.first_name ? `Their first name is ${ctx.first_name}.` : 'We do not know their name.',\n    known ? `Already known: ${known}.` : 'Nothing is known about the job yet.',\n    ctx.stage === 'offering_slots' ? 'You have already offered appointment times.' : '',\n    ctx.stage === 'booked' ? 'A booking is already confirmed for this customer.' : '',\n    ctx.note ?? '',\n  ].filter(Boolean);\n  return {\n    agent_name: cfg.agent_name,\n    display_name: cfg.display_name,\n    vertical: cfg.vertical,\n    sender_name: cfg.sender_name,\n    city,\n    timezone: cfg.timezone,\n    today: describeNow(ctx.now, cfg.timezone),\n    today_date: isoDateIn(ctx.now, cfg.timezone),\n    business_hours: describeWindow(cfg.hours?.business),\n    suburbs: (cfg.service_area?.suburbs ?? []).join(', '),\n    postcodes: (cfg.service_area?.postcodes ?? []).join(', '),\n    price_list: (cfg.price_book ?? [])\n      .map((p) => `- ${p.label}: ${p.from ? 'from ' : ''}${money(p.price_cents)} incl. GST`)\n      .join('\\n'),\n    on_call_name: cfg.on_call?.name ?? 'our on-call team',\n    first_name: ctx.first_name ?? '',\n    context: lines.join('\\n'),\n  };\n}\n\n// </library>\n\n// ---- synced from prompts/voice-summary@1.md (edit the source, not this block) ----\nconst PACKS = {\n  \"voice-summary@1\": \"<!-- Used by in-retell-call-analyzed: turns a voice-agent call transcript into a CRM note and the same\\n     qualified fields the SMS agent collects. No tools and no memory; one call per analysed call. -->\\n\\n<!-- template: system -->\\nprompt_version: voice-summary@1\\nYou read phone call transcripts between a caller and the voice assistant of {{display_name}}, a {{vertical}} business in {{city}}, and write the CRM record for the office.\\n\\nWrite a note a busy office manager can read in ten seconds: who called, what they need, where, how urgent, what was agreed and what the team must do next. Plain text, at most 400 characters, no markdown. Do not include health details beyond \\\"dental appointment\\\" for dental clinics. Only use facts stated in the transcript; leave out anything that was not said.\\n\\nAnswer with one JSON object and nothing else:\\n{\\\"summary\\\": \\\"<the note>\\\", \\\"first_name\\\": \\\"<caller first name or empty>\\\", \\\"last_name\\\": \\\"<or empty>\\\", \\\"fields\\\": {\\\"job_type\\\": \\\"...\\\", \\\"suburb\\\": \\\"...\\\", \\\"urgency\\\": \\\"emergency|today|this_week|flexible\\\", \\\"owner_or_tenant\\\": \\\"owner|tenant|landlord|property_manager\\\", \\\"preferred_time\\\": \\\"...\\\"}, \\\"callback_needed\\\": true}\\nLeave out any field that was not mentioned. Set callback_needed to false only if the call ended with nothing left for the team to do.\\n\\n<!-- template: request -->\\nCaller number: {{from_number}}\\nCall ended: {{ended_at}}\\nVoice assistant's own summary: {{retell_summary}}\\n\\nTranscript:\\n{{transcript}}\\n\"\n};\n// ---- end of synced code ----\n\nconst call = $('Read raw body').first().json.body.call;\nconst cfg = $('Load client config').first().json.config;\nconst caller = call.direction === 'outbound' ? call.to_number : call.from_number;\nconst vars = {\n  ...promptVars(cfg, { trigger: 'inbound', now: new Date().toISOString() }),\n  from_number: caller ?? 'unknown',\n  ended_at: call.end_timestamp ? new Date(call.end_timestamp).toISOString() : 'unknown',\n  retell_summary: call.call_analysis?.call_summary ?? 'none',\n  transcript: String(call.transcript ?? '').slice(0, 8000),\n};\nconst pack = parsePack(PACKS['voice-summary@1']);\nreturn [{ json: {\n  system_prompt: renderPack(pack, 'system', vars, 'voice-summary@1'),\n  text: renderPack(pack, 'request', vars, 'voice-summary@1'),\n  caller_number: caller,\n} }];\n"
+      },
+      "position": [
+        2400,
+        80
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "fe01acc4-0afd-5e9f-abc4-89b56eb608a9",
+      "name": "Summarise call",
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "options": {
+          "maxIterations": 1,
+          "systemMessage": "={{ $json.system_prompt }}"
+        },
+        "promptType": "define",
+        "text": "={{ $json.text }}"
+      },
+      "position": [
+        2640,
+        80
+      ],
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1
+    },
+    {
+      "credentials": {
+        "anthropicApi": {
+          "id": "cred-anthropic",
+          "name": "Anthropic (via sandbox LLM gateway)"
+        }
+      },
+      "id": "44b9b9b4-61c5-5548-84d4-54c07fe22920",
+      "name": "Claude (voice)",
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Load client config').first().json.config.model_classify }}"
+        },
+        "options": {
+          "maxTokensToSample": 700
+        }
+      },
+      "position": [
+        2640,
+        300
+      ],
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.6
+    },
+    {
+      "id": "acaef0d3-9250-5688-a505-c1e82a4ed966",
+      "name": "Read summary",
+      "parameters": {
+        "jsCode": "// <library agent-turn agent-reply> cleanFields, inServiceArea, toGsm7, generated from src/code-nodes/agent-turn.ts, src/code-nodes/agent-reply.ts (tested in tests/code-nodes/agent-turn.test.ts, tests/code-nodes/agent-reply.test.ts). Edit there, then run npm run code-nodes:sync.\n\n/** Lower-case, straighten quotes, collapse whitespace. */\nfunction normalise(text) {\n  return String(text ?? '')\n    .toLowerCase()\n    .replace(/[‘’‛′]/g, \"'\")\n    .replace(/[“”‟″]/g, '\"')\n    .replace(/\\s+/g, ' ')\n    .trim();\n}\n\nconst URGENCY = ['emergency', 'today', 'this_week', 'flexible'];\n\nconst OCCUPANCY = ['owner', 'tenant', 'landlord', 'property_manager'];\n\n/** Keep only known fields with valid values. Unknown keys and bad enum values are dropped, not guessed. */\nfunction cleanFields(raw) {\n  const src = raw && typeof raw === 'object' ? (raw) : {};\n  const out = {};\n  const str = (v) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, 80) : undefined);\n  const job = str(src.job_type);\n  if (job) out.job_type = job;\n  const suburb = str(src.suburb);\n  if (suburb) out.suburb = suburb;\n  const pref = str(src.preferred_time);\n  if (pref) out.preferred_time = pref;\n  const urgency = str(src.urgency)?.toLowerCase().replace(/\\s+/g, '_');\n  if (urgency && URGENCY.includes(urgency)) out.urgency = urgency;\n  const occ = str(src.owner_or_tenant)?.toLowerCase().replace(/\\s+/g, '_');\n  if (occ && OCCUPANCY.includes(occ)) out.owner_or_tenant = occ;\n  return out;\n}\n\n/** Suburb names match exactly (\"Coburg\" is served, \"Coburg North\" is not); a trailing state or postcode\n *  is ignored, and a served postcode anywhere in the text counts. */\nfunction inServiceArea(suburb, area) {\n  const s = normalise(suburb).replace(/[^a-z0-9 ]/g, ' ');\n  if ((area.postcodes ?? []).some((p) => new RegExp(`\\\\b${p}\\\\b`).test(s))) return true;\n  const name = s\n    .replace(/\\b(vic|victoria|nsw|qld|queensland|sa|wa|tas|act|nt)\\b/g, ' ')\n    .replace(/\\b\\d{4}\\b/g, ' ')\n    .replace(/\\s+/g, ' ')\n    .trim();\n  return (area.suburbs ?? []).some((served) => normalise(served) === name);\n}\n\nconst GSM7_BASIC =\n  '@£$¥èéùìòÇ\\nØø\\rÅåΔ_ΦΓΛΩΠΨΣΘΞ\\u001bÆæßÉ !\"#¤%&\\'()*+,-./0123456789:;<=>?¡ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÑÜ§¿abcdefghijklmnopqrstuvwxyzäöñüà';\n\nconst GSM7_EXTENDED = '^{}\\\\[~]|€\\f';\n\nconst GSM7_REPLACEMENTS = [\n  [/[‘’‚‛′`´]/g, \"'\"],\n  [/[“”„‟″«»]/g, '\"'],\n  [/[‐‑‒–—―−]/g, '-'],\n  [/…/g, '...'],\n  [/[  -   　]/g, ' '],\n  [/[​-‍⁠﻿]/g, ''],\n  [/[•·]/g, '-'],\n  [/×/g, 'x'],\n];\n\n/** Map typographic characters to GSM-7, drop emoji and anything else that would force UCS-2. */\nfunction toGsm7(text) {\n  let out = String(text ?? '');\n  for (const [re, rep] of GSM7_REPLACEMENTS) out = out.replace(re, rep);\n  let result = '';\n  for (const ch of out) {\n    if (GSM7_BASIC.includes(ch) || GSM7_EXTENDED.includes(ch)) {\n      result += ch;\n      continue;\n    }\n    const base = ch.normalize('NFD').replace(/[̀-ͯ]/g, '');\n    if (base && [...base].every((c) => GSM7_BASIC.includes(c))) result += base;\n  }\n  return result\n    .replace(/[ \\t]+/g, ' ')\n    .replace(/ *\\n */g, '\\n')\n    .trim();\n}\n\n// </library>\n\nconst call = $('Read raw body').first().json.body.call;\nconst cfg = $('Load client config').first().json.config;\nconst out = $input.first().json;\nconst raw = String(out.output ?? '');\nlet parsed = null;\nlet error = out.error ? String(out.error.message ?? out.error) : null;\nif (!error) {\n  try {\n    const obj = JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1));\n    if (typeof obj.summary === 'string' && obj.summary.trim()) parsed = obj;\n    else error = 'summary missing';\n  } catch (e) {\n    error = `invalid JSON: ${e.message}`;\n  }\n}\nconst fields = parsed ? cleanFields(parsed.fields) : {};\nif (fields.suburb) fields.in_service_area = inServiceArea(fields.suburb, cfg.service_area ?? {});\nconst summary = toGsm7(parsed?.summary ?? call.call_analysis?.call_summary ?? 'Voice call, no summary available.').slice(0, 600);\nconst durationS = call.start_timestamp && call.end_timestamp ? Math.round((call.end_timestamp - call.start_timestamp) / 1000) : null;\nreturn [{ json: {\n  source: parsed ? 'llm' : 'fallback',\n  error,\n  summary,\n  first_name: typeof parsed?.first_name === 'string' ? parsed.first_name.trim().slice(0, 60) : '',\n  last_name: typeof parsed?.last_name === 'string' ? parsed.last_name.trim().slice(0, 60) : '',\n  fields,\n  callback_needed: parsed ? parsed.callback_needed !== false : true,\n  caller_number: $('Build summary request').first().json.caller_number,\n  call_id: call.call_id,\n  duration_s: durationS,\n  sentiment: call.call_analysis?.user_sentiment ?? null,\n} }];\n"
+      },
+      "position": [
+        2880,
+        80
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "fe8c3401-335d-58d2-b12c-0df11558fd33",
+      "name": "Record call",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('Load client config').first().json.config.tenant_id, $('Load client config').first().json.config.client_id, $('Read summary').first().json.caller_number, $('Read summary').first().json.first_name, $('Read summary').first().json.last_name, $('Read summary').first().json.fields.suburb ?? '', JSON.stringify($('Read summary').first().json.fields), $('Read summary').first().json.callback_needed, $('Read summary').first().json.summary, $workflow.id, $execution.id, $('Read summary').first().json.call_id, $('Read summary').first().json.source, String($('Read summary').first().json.duration_s ?? ''), $('Read summary').first().json.sentiment ?? ''] }}"
+        },
+        "query": "WITH contact AS (\n  INSERT INTO contacts (tenant_id, client_id, phone_e164, first_name, last_name, suburb)\n  VALUES ($1, $2, $3, NULLIF($4, ''), NULLIF($5, ''), NULLIF($6, ''))\n  ON CONFLICT (tenant_id, client_id, phone_e164) WHERE phone_e164 IS NOT NULL\n  DO UPDATE SET first_name = coalesce(contacts.first_name, EXCLUDED.first_name),\n                last_name = coalesce(contacts.last_name, EXCLUDED.last_name),\n                suburb = coalesce(contacts.suburb, EXCLUDED.suburb), updated_at = now()\n  RETURNING contact_id\n),\nconv AS (\n  -- One closed voice conversation per analysed call; open SMS conversations are untouched.\n  INSERT INTO conversations (tenant_id, client_id, contact_id, channel, origin, stage, status, fields)\n  SELECT $1, $2, contact.contact_id, 'voice', 'voice_call', CASE WHEN $8::boolean THEN 'handoff' ELSE 'closed' END,\n         'closed', $7::jsonb\n  FROM contact\n  RETURNING conversation_id\n)\nINSERT INTO events (tenant_id, client_id, type, summary, workflow_id, execution_id, node, conversation_id, contact_id, payload)\nSELECT $1, $2, 'voice.call_analyzed', left('Voice call analysed: ' || $9, 200), $10, $11, 'Read summary',\n       conv.conversation_id, contact.contact_id,\n       jsonb_build_object('call_id', $12::text, 'fields', $7::jsonb, 'source', $13::text, 'duration_s', $14::text,\n                          'sentiment', $15::text, 'callback_needed', $8::boolean)\nFROM contact, conv\nRETURNING conversation_id, contact_id"
+      },
+      "position": [
+        3120,
+        80
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "67d8bfce-ffe7-5bc7-a208-463a86bc4502",
+      "name": "Add call to CRM",
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "sub-crm-upsert-lead"
+        },
+        "workflowInputs": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "tenant_id",
+              "id": "tenant_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "client_id",
+              "id": "client_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "contact",
+              "id": "contact",
+              "removed": false,
+              "required": false,
+              "type": "object"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "opportunity",
+              "id": "opportunity",
+              "removed": false,
+              "required": false,
+              "type": "object"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "task",
+              "id": "task",
+              "removed": false,
+              "required": false,
+              "type": "object"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "note",
+              "id": "note",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "source",
+              "id": "source",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "client_id": "={{ $('Load client config').first().json.config.client_id }}",
+            "contact": "={{ { contact_id: $('Record call').first().json.contact_id, phone_e164: $('Read summary').first().json.caller_number, first_name: $('Read summary').first().json.first_name || undefined, last_name: $('Read summary').first().json.last_name || undefined, suburb: $('Read summary').first().json.fields.suburb || undefined } }}",
+            "note": "={{ `Voice call ${$('Read summary').first().json.call_id}${$('Read summary').first().json.duration_s ? ' (' + $('Read summary').first().json.duration_s + ' s)' : ''}. ${$('Read summary').first().json.summary}${Object.keys($('Read summary').first().json.fields).length ? ' | ' + Object.entries($('Read summary').first().json.fields).map(([k, v]) => k + ': ' + v).join(', ') : ''}` }}",
+            "opportunity": "={{ { local_id: $('Record call').first().json.conversation_id, name: `${$('Read summary').first().json.fields.job_type || 'Phone enquiry'}${$('Read summary').first().json.fields.suburb ? ' - ' + $('Read summary').first().json.fields.suburb : ''}`, stage: $('Read summary').first().json.fields.job_type && $('Read summary').first().json.fields.suburb ? 'qualified' : 'new', owner: ($('Load client config').first().json.config.settings?.lead_owner || $('Load client config').first().json.config.on_call?.name || 'Office') } }}",
+            "source": "retell",
+            "task": "={{ $('Read summary').first().json.callback_needed ? { title: `Call back ${$('Read summary').first().json.first_name || $('Read summary').first().json.caller_number}: ${$('Read summary').first().json.fields.job_type || 'phone enquiry'}`, due_at: new Date(Date.now() + 3600000).toISOString(), assignee: ($('Load client config').first().json.config.settings?.lead_owner || $('Load client config').first().json.config.on_call?.name || 'Office') } : {} }}",
+            "tenant_id": "={{ $('Load client config').first().json.config.tenant_id }}"
+          }
+        }
+      },
+      "position": [
+        3360,
+        80
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2
+    },
+    {
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "57fe0a9b-f8c6-5d0d-9916-d25b109a92e3",
+      "name": "Mark done",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [String($('Record in inbox').first().json.inbox_id ?? ''), 'done', $('Load client config').first().json.config.client_id || '', '' || ''] }}"
+        },
+        "query": "UPDATE inbox SET status = $2, processed_at = now(), lease_until = NULL,\n       client_id = coalesce(NULLIF($3, ''), client_id), error = NULLIF($4, '')\nWHERE inbox_id = NULLIF($1, '')::bigint\nRETURNING inbox_id"
+      },
+      "position": [
+        3600,
+        80
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    }
+  ],
+  "settings": {
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": "ops-error-handler",
+    "executionOrder": "v1",
+    "saveManualExecutions": true
+  },
+  "tags": []
+}

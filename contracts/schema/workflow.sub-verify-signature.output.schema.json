@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "scheme": {
+          "type": "string",
+          "enum": [
+            "ghl-ed25519",
+            "twilio-hmac-sha1",
+            "hubspot-v3",
+            "retell",
+            "servicem8",
+            "lead-form"
+          ]
+        },
+        "valid": {
+          "type": "boolean",
+          "const": true
+        },
+        "reason": {
+          "type": "null"
+        },
+        "client_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{1,62}$"
+        },
+        "account": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "scheme",
+        "valid",
+        "reason",
+        "client_id",
+        "account"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "scheme": {
+          "type": "string",
+          "enum": [
+            "ghl-ed25519",
+            "twilio-hmac-sha1",
+            "hubspot-v3",
+            "retell",
+            "servicem8",
+            "lead-form"
+          ]
+        },
+        "valid": {
+          "type": "boolean",
+          "const": false
+        },
+        "reason": {
+          "type": "string"
+        },
+        "client_id": {
+          "type": "null"
+        },
+        "account": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "scheme",
+        "valid",
+        "reason",
+        "client_id",
+        "account"
+      ]
+    }
+  ]
+}

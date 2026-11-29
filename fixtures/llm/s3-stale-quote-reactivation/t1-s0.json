@@ -1,0 +1,50 @@
+{
+  "key": "plumbing@1/b84fd9418edf/t1/s0",
+  "scenario_id": "s3-stale-quote-reactivation",
+  "description": "Scenario 3 (interested reply to a stale-quote follow-up, handed to the qualification agent): turn 1, model call 1 (calls check_availability). Recorded live from claude-sonnet-5-5 at xhigh effort.",
+  "response": {
+    "model": "claude-sonnet-5-5",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "CAQSnwoKEAgUGAI4AUIIdGhpbmtpbmcSDHM0b03QvMPzSNzcaBoM+1oI5jQ160LVJ1XdIjAtXarPdsGHm/L3wDgsqFFY/NfXmQZ/mjkuef3zpYa1ZI14wrgUn4zTM7gL10hLZ78qvAmoVK9WssqXZsBXANJjN0NX/gth73hfh70Maxp2HGI4/GTiXx5IVPIal6eoUGjQezjBxGkZW5oavRYmAP7w8UBA7cRwvbigMcSfRcwA1rHzB83u0Azow32EagSBpJkU2bD77nmudCCuHAF7Fgcn7legkqxTdS4DT2+rsU/JdJrHamnWQWDCy9K42RJ86M864MojvuZe1BOn3S9QQzqnX7oIvLPiuYETn7tcJU9HAnhEWyGfOc/FbjlUsw/Y4FY5qOAify9U8537KIrsxDioNvOG2ryFPwxE08OAJDBaBtLNdhHJk2REpDWPPU4sJDcMuMeCsAqpqhugqlBbqTccWelcnCE3oK76BD9TMzr+gLXojck1+qhGLhO9yiQ8DvZ3pA5SBrVVAq6XRh43oViv2iPfA9Ie6tmDLJwmvhqusF9i26a/20AbMuFK5/WB3wle0qqlYClo+Ha5fU4antad8S0T07cv+Xxk6xFEvON+ddXW4nYyI8Pzo9cJVjYKKN1q+ZT23IDNghWxQQpa8RTVZCt445SK8gDjbEAZ41j/VCPLzbudlXjaLozqTA5tN89x0kNfZprwoXa8ZGfujAHghnQ8hLYzFIL7QFIQ4SAAxY9HG4HeaRHdBwCdO+dEjbf5Y9KkGMY+HPgqlZB90Y1SLv4mrRmUJEPTMWQF2dbWDyIvqKm5UApW+JtqQaJzK8YmIanJ19X/8CsEugT/zu1ja6jd6SHY8BNHqYAAevZKXEUaOJsMU5ucaPjD78DMm2jH/7704NmHciMz1jE7H/X5W5TGDhRqC2t5fnAKSVpxYg/uFxfvWjQnAA3aeVV6hy001vqzBq7LKzEGOgFcmn0gWYEvf8ZVVgm2covPMT4XtvQhhsQ/MaMz2kGy6jz2gZigW9HGfF2Klt8EXi28jPgYvKmdxn0F6wzbMmDu3jsmFOeDynFJc4BoM5ZYE4H8FK6fkHBw/cY17NoHFvN+Mpp8TSCS1M8Ye4ZYZ/BT+Ffsh2tNh9lMh1m5DbxrZwFmkv4KfIm1psreCqMC0nCMaJjLxplN5nfjRdBW7raigwPgIU7fMNUgCmxd/xnHVvN8UjQzVyZkf4CCVVCG/ApaFwkCu6jjP+UrWIFT5Q+RxYlBge5I0xP/+y+h5peGEVSTwyEjjY6Qxylc6MbdAHXKnRBIRmSA/vwUEeclNW2oU8ODyl8W811ruIn0NEfZLOU/4PFi+zWlHYZcGnZZPh/YdPJHPI5VZi55Mkfv/dD3vMpP9Fiv+mrq7isVefevSJOAEPvtsLgTVvDvTRuWID37N71WALJwpAiCu5zgn9pFOZevt1BzAWwYdLcn9Q3A2/RV1eauMkS/f3zgyrI5k/eSD+7Nm795CVbGWrbbZozbpTuP8si5+mGfv1pWjS6dPcXB4bk5qHM7+EM5+6mERkwb/rBkce2rwgBlgOuUAlq45NC4vY/mbsmvI2Ak4xb1pGIhi6MsQpal6nGlS0pqUIvnwYh/INqwgpmtkbhhY1kTmlwNjSGxRQkkLjilWEIt1YFLJ/Y9RUszYOM87kxzysRhfhfLpEX/kBTK1zcr8HClBd16l4KBQrKlB1ESA+/3cfrOOrFqMAgSUwznAHVw9Ldx8zAYAQ=="
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_013rjEyyCAKin6Xa6A8R6sh9",
+        "name": "check_availability",
+        "input": {
+          "date_from": "2026-12-07",
+          "date_to": "2026-12-11"
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 2596,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 416,
+      "output_tokens_details": {
+        "thinking_tokens": 332
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

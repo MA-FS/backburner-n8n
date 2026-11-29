@@ -1,0 +1,285 @@
+{
+  "case_id": "p-book-03",
+  "model": "claude-sonnet-5-5",
+  "recorded_at": "2026-11-29T15:58:28.366Z",
+  "calls": [
+    {
+      "turn": 1,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "81e5a658fba7b2ed",
+      "latency_ms": 2204,
+      "response": {
+        "model": "claude-sonnet-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQSlgcKEAgUGAI4AUIIdGhpbmtpbmcSDHsR17SDNdjqbs9VPxoM973m8zFthtT1w1hsIjDK1NFSBnR/PsvTKY3Z5nBxbr+GVaKEh3bROak2+7hYKRKU0wHRKl8tRqFgjShkYi8qswYuklE/+D5oVPcqDZao+97Bnt3hmf+Nr3/z8PWFVQbBV6FB3FMl4wX1mg0q/QV1iwoRoxZlqrmLLwT8Qg/v2XSK6auRICKYCns88PEzsBGeGyEDUIb3xp+n2xICXtkZHzvA7QndpSdFpT+S26Wu8tbU4GkZuUxQqhCe/Ak4gzwRYYGPgC4IWV+oxoyivnyLWMli4lxaf1kxFeYRkk43UsNM38prGQelp5dYojU6JReJNp/Vga5UmwDHZbbbCcwPbAL2DX2k0FZxzdsyBPIh213SyEfGpcD7BEWt0cSNHEbl7EHyMA8Z3G9LausGdLdA2h+v0J/im9gVbXOB/AYRXsBGb5Ut/JAwH8Fj+Tf4E7yR2Lm4J+SYeO265Sadh8DwYIC0Abf+xD0qHWgU+hHwBKi+7txeeQdscY19l316T8uMmGuVBY8xJ29YiIstv5rYgu/w76JeauVaguoVHgOciv1mhuNwS5z29iUGQE8YExHwFEbgoQJ+EpWTYnt1RsDPK+ChjaBJdVjpDEQaBDILPsYbmHCsbLmRRQM1KIs9waA3ASj/KbJq5U4Z282hsXqD2DCnqXltIJf8jh5zfW/4bUWd9aoWo/hlPw04/VpyQvGJSlsXKiGjaI5KsHdzC3tSq7o8vvFMWD00KdUGrJ7aJ5WEV3/JKvAfe2bhftNzFweFdvMcJGwuvibIjW8c6Xwqu3Qhps2gsrk+Inn/KCj4i0jo2Oo20h059LVxcLkBDrM7RKatUg5HRyUaA2qSKYNkU2dvf5UkvltRX1enQOFXOQd74tUxKWlBOCMqCFCWlRgd1sM9DZMvFwMEdbxA4MgeWsAWx/M4mK5kfEZ2PLy7D7muPtBe0KXtDt9sN/Dh51hWp25oYLJMdkDLLjJFSz9rM/qd6vwdCuuJDuFBHb5ZCUV+icwSsRttk5a/bXjtayHyl+ShbdAnKdG4sFaV78daYqjGT5s4TYPfBtXI9gzPNFKVXOmue3IyiuSpPwiiwE9Z1LfnTZD7KWKzEtDvkHHu4nA0Th4NVKucvItVeTkKCKL5Eskf7V2+1vDYe5umoSCNHgwE54aYhRJnfTinRnttuND2bo0YAQ=="
+          },
+          {
+            "type": "text",
+            "text": "{\"reply\": \"Thanks, we can help with that in Thornbury. Do you own the place or rent? And what days or times suit you for a plumber to come?\", \"fields\": {\"job_type\": \"dripping tap in bathroom\", \"suburb\": \"Thornbury\", \"urgency\": \"flexible\"}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2571,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 225,
+          "output_tokens_details": {
+            "thinking_tokens": 127
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    },
+    {
+      "turn": 2,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "0f4bd6b1cce31f2c",
+      "latency_ms": 5694,
+      "response": {
+        "model": "claude-sonnet-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQSnAYKEAgUGAI4AUIIdGhpbmtpbmcSDNamJWQt9v88ETYQDRoMG0OWBLELaHEGiuInIjBvCY8xnN1dKfepzLAXhcEXq495ydk9PF9byPwbNN5Y/UOG2kW+jeKrQ3ElZItROo4quQUSG061VvUwRuFsUNq16wnQIov6afGQKaZ23pNmsBKO4HLI6+VWP/Hik46Horl6wc3oYLbnWlkGluWs0P8HnIAchXQMO4/SCH1RhQS0gJmcvdb8HN4o7WOmDfCZrZyO3c441peu8ToRucRLfVVgmLwYMo+GTpo9zw+AEojjhdHa+CVGUDgFxfdSwLUBkkfF6Jljh/usZvrdd5bRjHNhp4RnFW3Gim5UKoKjrOMXx3bUnx2J/grwQKVcLVQJ3HBwWlomgfFJBDgHygkjIKymLEMSrbvn7owSEdUwQQqq3m1KLTyItyphF2lcgxTGvlFX7/1gKoFC4zqumt7L1NJZduvZfppcjR+rO4zh15rnmfHQTGLJoAEbiRuVnA+Pjb8M71zgQTGsc+qKRRC/fP09kIJy1gC8vN3qjIp7X50Q0+DQsQUEV1nzxJ1dFyoz4M0uqtzhLPUWp0r5T55uHiiGWT4qpNGWIzzFd65l2qe2mpWqKjRdWSlYTwbNZC0Hu5yBhDsR11/jAZjaieflTavMvtSZ3QJMkLzyO61+xfQMidhRFS8JhR0HuQSaqh6hbrvCEk/SvpvTLkTDDuQhXD5ILZ8uXTWi+2OzwhUqMYmhvCZ7CGRMwMh7cGzL+ZGuJtEq5yHrKFDgfiwj+aPpHb1X5up7fhY/j79Nhd5ukZI0RCgTK3Ntt/H96jYBEYHYUSHV/gJZQYs2GnWIti9+o0Z1tYVB2hc4dhj+f4MVPygB23QA734rhsnXNEvjo4vgDCEylX6B86HOoBwo7jzFsLysslxFZ6k0ikgTGNyY7Rz0jzgzZdf/m3UdIHbyejWwYBYLlPiVAo13LvLOHzrLtUSGuPwfn9XEvj1XPr4Lph7RLsbnliHil9ja8h9FGUPmlS5ofbizF9tzVoKxiSssNxzmBSMlEk18rQEbH5pdGAE="
+          },
+          {
+            "type": "tool_use",
+            "id": "toolu_01CyNFjYcJubGLBNHrVtG4hU",
+            "name": "check_availability",
+            "input": {
+              "date_from": "2026-12-01",
+              "date_to": "2026-12-06"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2713,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 163,
+          "output_tokens_details": {
+            "thinking_tokens": 79
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    },
+    {
+      "turn": 2,
+      "step": 1,
+      "kind": "agent",
+      "request_sha": "87f13d5f47815d2e",
+      "latency_ms": 3089,
+      "response": {
+        "model": "claude-sonnet-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQSkQgKEAgUGAI4AUIIdGhpbmtpbmcSDFiBZVgapx9VrB9ffxoMExwL8rEGANMOxyrlIjCHbrsg/f84UnHjNFXnNNP+0njJQo0iBETFjl3bnvA6G1/GCpYZeGIhtlZ31QT/qYEqrgeCVnJxJL9wMhRVRJyqBg/ddOWCdMs1QitvsvBxlp3JGarNLAHjmBs8szE1KhocUbvixYxBRVTJyfgj25QIBOYvPf6bAbouIlsd60cmbbcZ38/yb9z4ntUSoFxCD+dbsewrU+EqLb1OHO35FafJ8NIUn4FQOc6GGQ3a0pZZgF7Dy9G9LKki19BcVx0cjQ51ZVS1+ZEZcxfCsLrR0aakifHQq4ijyQ3Dldo3na9XPSaeE2Ny7m3MlzfK0jBYQqx7W1ryIkf+kAoO+XbGOnT3RPfK5O+KaCAMUJDGZPk115IcAv+HsXMqfLzdh0rhcCel5Km93vJrDsyF42ApBFwlooP1axpNODzVsVUD8sAA64ighGHuCK90DBpHkAk0HRAke8iG0tentpHsfyE3Y33AYbh7xshgAy56KuSaAyp/wJKllgTcUZ0PiCUi1to88rawp+uhboV790Wgz9e536iuxr8/CYEDmyRzznUGQvl/Gk/jNe8Tjvjd/TnnVDtEJ2ooppL+I7Kj/TSlzj9EFK6oD5+j0oJUfEobbWrse2cBFqkOjramsVNwVhRodJFGtdgF2It2mS+rMTri7Irh+PHtR5DI3N2NYTG2CZpf/y6w/z4RKSzLc/1P2sN3b1B26uxoeJ6Y8l+tF1zG4FKrAY4AxnL2mEHhm6zlffkH90yu85qMvm9MThC++UfJL2VR3XH2/rGrMYVB1CMMUjJ0x3zhQyGWFJhEGWXOuiaA2db2OL5/oPkxoNHd9cCiGS5jgH6X2xzEYoc2xVSGOJEkKTTddQKWIo9sWURduLCLLlPb4CF0TUcvPz4wp6vzqoN0V1vRiWo7Oejt1N/KLsGodgBYW7LJdIyQE6yOkszLHC9srAug2geun3t8GbNymnMilVoNXOOPXhrpp1FHF/PCl5ZPtE8nGrCco4ZsZuqHzazjia2gIkE5gyEGNMaoOiecYaGrNV0nvD2+WCnPhknQe7joZqnOgQs3iVEQmeHF4IaCxzcizSOVcD9OOwa3d+9SnOsptWMO/pVM4SycuAbR/UXEI8ciOKTGZnwvfKvi9IReJTRVmWCfXNpwlllMihY0G2XRPCASkGesJF/XhHoy0mjTNGvbsIgIyLXVArwE0h6sFZARVsRP/1Oe6mAiIcJRKOss038dneumct+9bXo5VZHdjbHNHcqg2Md/TTvPXobUUGFNRiRcwSmtvLShReskpOqWaXeVVyke7Y6oM8BJhhFgV4E09MrdQONoMIuoQBcZ0bUYAQ=="
+          },
+          {
+            "type": "text",
+            "text": "{\"reply\":\"Thanks. I have Tue 1 Dec, 1-3pm, Wed 2 Dec, 9-11am, or Wed 2 Dec, 1-3pm. Those are arrival windows. Which one suits you?\",\"fields\":{\"job_type\":\"dripping tap in bathroom\",\"suburb\":\"Thornbury\",\"urgency\":\"flexible\",\"owner_or_tenant\":\"owner\",\"preferred_time\":\"any day this week\"}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 3250,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 340,
+          "output_tokens_details": {
+            "thinking_tokens": 189
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    },
+    {
+      "turn": 3,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "b299ebe72552f1cc",
+      "latency_ms": 1273,
+      "response": {
+        "model": "claude-sonnet-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_01BnxSPdxT3T687Q28vdQVeU",
+            "name": "book_slot",
+            "input": {
+              "slot_start": "2026-12-01T13:00:00+11:00",
+              "slot_end": "2026-12-01T15:00:00+11:00"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 3362,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 105,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    },
+    {
+      "turn": 3,
+      "step": 1,
+      "kind": "agent",
+      "request_sha": "ecba309721dc8d6e",
+      "latency_ms": 945,
+      "response": {
+        "model": "claude-sonnet-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_01DRQtshBYVMZR7UVxiF4S3v",
+            "name": "handoff",
+            "input": {
+              "reason": "other",
+              "summary": "Booked (bk-eval-1)"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 3547,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 81,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    },
+    {
+      "turn": 3,
+      "step": 2,
+      "kind": "agent",
+      "request_sha": "952304f4aaa5e0ae",
+      "latency_ms": 2242,
+      "response": {
+        "model": "claude-sonnet-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQSoAcKEAgUGAI4AUIIdGhpbmtpbmcSDCDjZXM5RuzsR19ljRoMEiNfjofErFND5gU4IjBepMYvMNFpjXp68XusD2kmGJTE990zqxQ2n5kjk05F/2MkM4NBvTm+4tpdd/dAjJ4qvQaSY7WEWluSV6riUYoFmZP4XVWnq6jXl+WtGucd7IEOr/lWFjIE5baD429qcr1vBTJYWSSSCHjiBbukvToFuDfJyBmvGhTn5FpCTkZSRYb+QeevjIB/iYf5VnZfKgLil2LdvV6Bchm4hjkSOjh2Srr7wBKiS9nIZR/9cN9yTLaxh5wgZe1RrjF7RETEfBMvOrWEsLa2GvzLWAX+JTx9xnkyDBBjpAvDvFlQUUgGh0Ao0OlVXnW0dcREIgLqLgzKMVfMmA4q7exGF7ll4y2SoYam/pb0v1l3etteSLhSc7QrsSRbJy2pDYjFmsFYkVwre3Ks3avezAQkTHa/uU/c1xurtGeyQN7iWTH4GXQdTKSMd31uzYL7DX1+sbEHnKqw84QaZi20q2If6jiHqa/nxxric+SnzacQLFhJdOgI4TPsk/C3uUWCH2kGBQO2lsz3qw0m6mvRI9Klj0Lmvff8qRaXvOIHCjfYkhJB65HYLoprHPX4cNQ4uGozNgneGmCgWoKYfz7ozKG0SjWzl0rGyE3nkE/8fRqhGT5ZIZoUkymQ42Sc3sewCKnpIsxOzzD1e8Q3dtizTygRjrpuI7qrYTPmZRtL8fXOA+P8dsAhAMJpgPC8lqt0qWVldHoC8fM32oEhr8Vt8K894MTe9O4su/vfggeEGJmXcqZ0urPVKzk/EajKYZB2xNRkTI6pZnYnTtY+lY7ZFAZGkr+F0Gu3EU8Fw/qj7CSA7AKMcyVtRTkgS4NNp7EWS3oEIDwOSQJ3Kk861CUQrE0ezvlzwLB+js5cxqJ2AJPlaFizCWsnoY4IpaI3ord1oANngRMUFiwjrts+euWWIeowFWFaZLu9ZmTDXekp0+iSNqdclquejqQ9KqjOx/ZTCvX2DIeyPkwomjWI7A/b1KaiZlMm2oOpEV5cv90l/a3M0F8NydlooNh9RY8P9Cb+AR7A3PPxy4Yi5PkmtG8D/2mvgor0PLY9/OSqBP6SdD7/Z3LiveWqg9qqNSygYd2IWww1TObS7B5AXclwaBtFsBUmQR03+jLYX+4oQ+OSp7XvKOKCTObaX6UOdPeU+zDgmsSkJHRo3ib5Qra8x0otc/J0bj6R5PHXGAE="
+          },
+          {
+            "type": "text",
+            "text": "{\"reply\":\"You're booked in for Tue 1 Dec, 1-3pm, for the dripping bathroom tap in Thornbury. The plumber will arrive some time in that window. Cheers!\",\"fields\":{\"job_type\":\"dripping tap in bathroom\",\"suburb\":\"Thornbury\",\"urgency\":\"flexible\",\"owner_or_tenant\":\"owner\",\"preferred_time\":\"Tue 1 Dec, 1-3pm\"}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 3707,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 262,
+          "output_tokens_details": {
+            "thinking_tokens": 113
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    }
+  ]
+}

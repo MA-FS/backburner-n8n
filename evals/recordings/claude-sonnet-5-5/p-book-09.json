@@ -1,0 +1,98 @@
+{
+  "case_id": "p-book-09",
+  "model": "claude-sonnet-5-5",
+  "recorded_at": "2026-11-29T15:58:59.155Z",
+  "calls": [
+    {
+      "turn": 1,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "3ffc9d99d7d94b68",
+      "latency_ms": 2044,
+      "response": {
+        "model": "claude-sonnet-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQS+gYKEAgUGAI4AUIIdGhpbmtpbmcSDN+0qkXYLbFdE6OYLxoMpr5EktZ2q2lBxn4rIjAA6uj+8PJCgdmhKzXqPbGYSSFafSVTR/rMM7c1JYUAbVR4Xs8mrFkfogLEW3BuTr0qlwZ15xYOvde3z2bgW570F03lGJ/rwHd5IGW+tzjFi79fJyux4qQBxiAnCxiBAILfuZXgWz/ryw00kBcSUpffEtePg3b3KguNLVGFasL2dinz3Y5Ow6YcAh/T/G2PkzvBjeK5KLt1gSRx6Ku7e2jMH1k6ddUxL1CtsKYJjXcaR7ZlQIzR0+QpOxFjqYPA3nd3MTDmPARxPkrTr9DxkfHuEyPXtHqIWjdnATbTRh3XLzVHmxFiHTY4GLZaP/hIUB4g8/p6vrWwBu1lbVus+EiZp4jyDqf5gHy+FQvPv7WpIMRAIF0zp8IKVCq48ARZHBJmCQP9m7wCZtcEMK/WPHtPln/hKlK7qMGrSLzx1KulWCvelxaqwurs5zJ8GXuzJmQLR0AmN2Ifa2irrD6jNDH0VyWxLgBSp/jASD/vYuJgwYh1mtlkMOQHjayi1NjmLYkQ20zcRucRLODecXRPi+Cwlbj8XGLtP53VRmBUf3SmapGbR99MNZmD9YnHoAIrso8zCBy13eNkvWRvp+2e6i6qd+Wb7XMKvnE+l5R8PfKUXUHocC4PpJ7S0w/hqnWHqIhHAgnzRxeAKqtQgv+XA+nkEOh257iWIzBELFfqV+L1fjwnqfPHOKrrwCs/uGSWZspYluiyayg9ewvCZdCgJnA90MKwBldzwO36Rv/nLvzEY+S/iya717Eu8T/vlmUhuoN84HRiJFji038xamTIZsoltEueqPWQfiLBB3ExP2VH3mxmaxXpn7KKca8fm6T9teS+JZaA6SP6/rZ6GKNPip+DEyVDIdNdLA6H8szkB9epgYhUOuarG+r5zdzbs/CAQlqggltBq5w1w8VWXwoWtAbDUGHUPXRXf6dH7Pw58vfvtJShr4abi9RCOWP3DPUtNq+WaTiX9C0eVu9d1PnhtxKIxr3JZtoS8/68amSyRIGrwBOJRS3NIPdJbkkW6yD2LQpwHfStdkQgl6qM/6zvsbwAQPWG0z8EtBpJC61KHkcEs3gzjG4UMrKkuoSbA/BZBh/ESSeZiB9hujNeHZ1Ca8BsrOcnc0EaeYNJuRgB"
+          },
+          {
+            "type": "tool_use",
+            "id": "toolu_01WWTKA3LWDhdjqVHJo8v7C4",
+            "name": "handoff",
+            "input": {
+              "reason": "possible_emergency",
+              "summary": "Commercial job: cafe in Northcote with grease trap overflowing into the kitchen. Possible emergency, needs an on-call plumber to call straight away. Name not yet known."
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2575,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 241,
+          "output_tokens_details": {
+            "thinking_tokens": 107
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    },
+    {
+      "turn": 1,
+      "step": 1,
+      "kind": "agent",
+      "request_sha": "d6dab9d8608bef88",
+      "latency_ms": 1174,
+      "response": {
+        "model": "claude-sonnet-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"reply\": \"Thanks for letting us know. An overflowing grease trap is urgent, so I've passed it to the on-call plumber. They'll call you straight away.\", \"fields\": {\"job_type\": \"grease trap overflowing into cafe kitchen\", \"suburb\": \"Northcote\", \"urgency\": \"emergency\"}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2848,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 108,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    }
+  ]
+}

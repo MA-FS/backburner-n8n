@@ -1,0 +1,2833 @@
+{
+  "active": false,
+  "connections": {
+    "Apply send policy": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Route by decision",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Begin dispatch": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Ready to send?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Claim business key": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Claim outcome",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Claim outcome": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Begin dispatch",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Build result",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Build result",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Load attempts to reconcile",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Classify carrier response": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Route by carrier outcome",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Dispatch decision": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Route by SMS provider",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Release for the window",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Record blocked send",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Build result",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Fetch GHL messages": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Match provider record",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Fetch Twilio messages": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Match provider record",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Find GHL conversation": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Fetch GHL messages",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Load attempts to reconcile": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Look up the earlier attempt",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Load client config": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Load compliance state",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Load compliance state": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Apply send policy",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Log retry": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Release for retry",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Look up the earlier attempt": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Find GHL conversation",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Fetch Twilio messages",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Match provider record": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Reconciled?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Needs GHL contact?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Upsert GHL contact",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Claim business key",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Queue for the window?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Queue held message",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Build result",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Queue held message": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Build result",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Ready to send?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Dispatch decision",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Reconciled?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Record sent message",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Log retry",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Needs GHL contact?",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Record failed send",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Record unknown outcome",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Record blocked send": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Build result",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Record carrier rejection": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Build result",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Record failed send": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Recorded by this claim?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Record held send": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Queue for the window?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Record sent message": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Build result",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Record unknown outcome": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Recorded by this claim?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Recorded by this claim?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Report incident",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Build result",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Release for later": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Record held send",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Release for retry": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Wait before retry",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Release for the window": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Record held send",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Remember GHL contact": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Claim business key",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Report incident": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Build result",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Route by SMS provider": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Send via GHL Conversations",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Send via Twilio",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Route by carrier outcome": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Record sent message",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Log retry",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Release for later",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Load attempts to reconcile",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Record carrier rejection",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Record failed send",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Route by decision": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Needs GHL contact?",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Build result",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Record held send",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Record blocked send",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Build result",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Load attempts to reconcile",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Send via GHL Conversations": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Classify carrier response",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Send via Twilio": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Classify carrier response",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Upsert GHL contact": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Remember GHL contact",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Fail GHL contact upsert",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Wait before retry": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Begin dispatch",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "When called by another workflow": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Load client config",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "id": "sub-send-sms",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "name": "sub-send-sms",
+  "nodes": [
+    {
+      "id": "4dd99f78-0adf-5eca-a3dc-79447529d4ee",
+      "name": "About this workflow",
+      "parameters": {
+        "color": 5,
+        "content": "## sub-send-sms: the only path to a carrier\nEvery SMS in Backburner goes through here, whoever wrote it (agent, campaign, emergency script). Compliance is applied at send time and again immediately before every carrier attempt. The business key is claimed, and every attempt is recorded with exactly what it handed the carrier; an attempt whose answer was lost is matched at the provider against that record before anything is resent, and an inconclusive lookup stays **unknown** (not resent). The limit: a provider record that appears only after the lookup could still lead to a second send.\n\n**In:** tenant_id, client_id, contact_id, to, body, purpose, conversation_id, business_key, source_workflow, for campaign touches outbox_id + lease_token, for agent replies turn_token. One message per call.\n**Out:** status (sent / duplicate / held / blocked / failed / in_progress / unknown), reason, message_id, provider, provider_sid, segments, encoding, normalised_body, retry_at, queued_outbox_id.",
+        "height": 320,
+        "width": 900
+      },
+      "position": [
+        -80,
+        -200
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "cf00d0aa-645d-561b-a2f6-4eeef96f7546",
+      "name": "Note: 1. Load context",
+      "parameters": {
+        "color": 7,
+        "content": "## 1. Load context\nClient config (adapter, hours, limits), then the contact's compliance state in one query: suppressions, latest SMS consent, marketing sends this week, any earlier message with this business key (whatever state its dispatch reached), provider ids already recorded, and the GHL contact id.",
+        "height": 370,
+        "width": 660
+      },
+      "position": [
+        -10,
+        160
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "2e7b19ef-b79d-532d-b61f-c05e670427ee",
+      "name": "When called by another workflow",
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "tenant_id",
+              "type": "string"
+            },
+            {
+              "name": "client_id",
+              "type": "string"
+            },
+            {
+              "name": "contact_id",
+              "type": "string"
+            },
+            {
+              "name": "to",
+              "type": "string"
+            },
+            {
+              "name": "body",
+              "type": "string"
+            },
+            {
+              "name": "purpose",
+              "type": "string"
+            },
+            {
+              "name": "conversation_id",
+              "type": "string"
+            },
+            {
+              "name": "business_key",
+              "type": "string"
+            },
+            {
+              "name": "source_workflow",
+              "type": "string"
+            },
+            {
+              "name": "outbox_id",
+              "type": "string"
+            },
+            {
+              "name": "lease_token",
+              "type": "string"
+            },
+            {
+              "name": "turn_token",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "position": [
+        0,
+        400
+      ],
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1
+    },
+    {
+      "id": "9adbd81f-a333-5abd-8922-f484487315ee",
+      "name": "Load client config",
+      "parameters": {
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "sub-load-client-config"
+        },
+        "workflowInputs": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "tenant_id",
+              "id": "tenant_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "client_id",
+              "id": "client_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "ghl_location_id",
+              "id": "ghl_location_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "sms_number",
+              "id": "sms_number",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "client_id": "={{ $('When called by another workflow').first().json.client_id }}",
+            "ghl_location_id": "",
+            "sms_number": "",
+            "tenant_id": "={{ $('When called by another workflow').first().json.tenant_id }}"
+          }
+        }
+      },
+      "position": [
+        220,
+        400
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "bb13dc9d-832b-5bd2-ab51-f09bb250bf1b",
+      "name": "Load compliance state",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('When called by another workflow').first().json.tenant_id, $('When called by another workflow').first().json.client_id, $('When called by another workflow').first().json.contact_id ?? '', $('When called by another workflow').first().json.to, $('When called by another workflow').first().json.business_key] }}"
+        },
+        "query": "WITH input AS (\n  SELECT $1::text AS tenant_id, $2::text AS client_id, NULLIF($3, '')::uuid AS contact_id, $4::text AS phone,\n         $5::text AS business_key\n), contact AS (\n  SELECT c.* FROM contacts c, input i\n  WHERE c.tenant_id = i.tenant_id AND c.client_id = i.client_id\n    AND (c.contact_id = i.contact_id OR (i.contact_id IS NULL AND c.phone_e164 = i.phone))\n  LIMIT 1\n)\nSELECT\n  (SELECT to_jsonb(contact) FROM contact) AS contact,\n  COALESCE((SELECT jsonb_agg(s.channel) FROM suppressions s, contact\n            WHERE s.tenant_id = contact.tenant_id AND s.contact_id = contact.contact_id), '[]'::jsonb) AS suppressed_channels,\n  (SELECT ce.basis FROM consent_events ce, contact\n   WHERE ce.tenant_id = contact.tenant_id AND ce.contact_id = contact.contact_id AND ce.channel = 'sms'\n   ORDER BY ce.occurred_at DESC, ce.consent_event_id DESC LIMIT 1) AS consent_basis,\n  (SELECT count(*) FROM messages m, contact\n   WHERE m.tenant_id = contact.tenant_id AND m.contact_id = contact.contact_id AND m.direction = 'outbound'\n     AND m.purpose = 'marketing' AND m.dispatch_state IN ('claimed', 'dispatching', 'retry_wait', 'accepted', 'unknown')\n     AND m.business_key IS DISTINCT FROM (SELECT business_key FROM input)\n     AND m.created_at > now() - interval '7 days')::int AS marketing_sends_last_7_days,\n  -- Any earlier message with this key, in whatever state its dispatch reached.\n  (SELECT to_jsonb(m) || jsonb_build_object('dispatch_until', coalesce(m.dispatch_until,\n            CASE WHEN m.dispatch_state IN ('claimed', 'retry_wait', 'dispatching') THEN m.created_at + interval '2 minutes' END))\n   FROM messages m, input i\n   WHERE m.tenant_id = i.tenant_id AND m.business_key = i.business_key) AS existing_message,\n  -- Provider ids already tied to other messages, so a lookup never mistakes one of them for this send.\n  COALESCE((SELECT jsonb_agg(m.provider_sid) FROM messages m, input i\n            WHERE m.tenant_id = i.tenant_id AND m.provider_sid IS NOT NULL AND m.direction = 'outbound'\n              AND m.business_key IS DISTINCT FROM i.business_key\n              AND m.contact_id = (SELECT contact_id FROM contact)), '[]'::jsonb) AS known_provider_ids,\n  (SELECT cm.external_id FROM crm_mappings cm, contact\n   WHERE cm.tenant_id = contact.tenant_id AND cm.client_id = contact.client_id AND cm.system = 'ghl'\n     AND cm.object = 'contact' AND cm.local_id = contact.contact_id::text) AS ghl_contact_id"
+      },
+      "position": [
+        440,
+        400
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "3afa6f8f-86d1-5f9a-9de5-eb6d2b30c708",
+      "name": "Note: 2. Compliance gate (deterministic)",
+      "parameters": {
+        "color": 3,
+        "content": "## 2. Compliance gate (deterministic)\nAn earlier message with this key: accepted is a **duplicate**, a live claim is **in progress**, an attempt with no recorded answer goes to the provider (5).\nOtherwise: GSM-7 and the segment cap, suppression, consent, the send window in the **recipient's** timezone, the weekly marketing cap. Emergency scripts skip suppression and quiet hours.",
+        "height": 370,
+        "width": 440
+      },
+      "position": [
+        690,
+        160
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "2643a9ed-b2ce-5209-b32d-9ad04d595979",
+      "name": "Apply send policy",
+      "parameters": {
+        "jsCode": "// <library gsm7 send-window send-policy phone> classifyExistingSend, decideSend, prepareSms, toE164Au, generated from src/code-nodes/gsm7.ts, src/code-nodes/send-window.ts, src/code-nodes/send-policy.ts, src/code-nodes/phone.ts (tested in tests/code-nodes/gsm7.test.ts, tests/code-nodes/send-window.test.ts, tests/code-nodes/send-policy.test.ts, tests/code-nodes/phone.test.ts). Edit there, then run npm run code-nodes:sync.\n\n/** GSM 03.38 basic character set (one septet each). */\nconst GSM7_BASIC =\n  '@£$¥èéùìòÇ\\nØø\\rÅåΔ_ΦΓΛΩΠΨΣΘΞÆæßÉ !\"#¤%&\\'()*+,-./0123456789:;<=>?' +\n  '¡ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÑÜ§¿abcdefghijklmnopqrstuvwxyzäöñüà';\n\n/** GSM 03.38 extension table: each costs two septets (escape + character). */\nconst GSM7_EXTENDED = '^{}\\\\[~]|€\\f';\n\n/** Replacements for characters that look like GSM-7 but are not. */\nconst LOOKALIKES = {\n  '\\u2018': \"'\", // left single quote\n  '\\u2019': \"'\", // right single quote / apostrophe\n  '\\u201a': \"'\",\n  '\\u201b': \"'\",\n  '\\u2032': \"'\", // prime\n  '\\u00b4': \"'\", // acute accent\n  '`': \"'\",\n  '\\u201c': '\"', // left double quote\n  '\\u201d': '\"', // right double quote\n  '\\u201e': '\"',\n  '\\u201f': '\"',\n  '\\u2033': '\"',\n  '\\u00ab': '\"',\n  '\\u00bb': '\"',\n  '\\u2010': '-', // hyphen\n  '\\u2011': '-', // non-breaking hyphen\n  '\\u2012': '-', // figure dash\n  '\\u2013': '-', // en dash\n  '\\u2014': '-', // em dash\n  '\\u2015': '-', // horizontal bar\n  '\\u2212': '-', // minus sign\n  '\\u2026': '...', // ellipsis\n  '\\u2022': '-', // bullet\n  '\\u00b7': '-', // middle dot\n  '\\u00a0': ' ', // no-break space\n  '\\u2002': ' ',\n  '\\u2003': ' ',\n  '\\u2009': ' ', // thin space\n  '\\u202f': ' ', // narrow no-break space\n  '\\u200b': '', // zero-width space\n  '\\u200d': '', // zero-width joiner\n  '\\ufeff': '', // byte order mark\n  '\\u2122': '(TM)',\n  '\\u00ae': '(R)',\n  '\\u00a9': '(C)',\n  '\\t': ' ',\n};\n\nconst EMOJI = /[\\p{Extended_Pictographic}\\p{Emoji_Modifier}\\u{1F1E6}-\\u{1F1FF}\\u{FE0F}\\u{FE0E}\\u{20E3}]/gu;\n\nfunction isGsm7Char(ch) {\n  return GSM7_BASIC.includes(ch) || GSM7_EXTENDED.includes(ch);\n}\n\n/** Septets a character costs in GSM-7 (2 for the extension table), or null if it is not GSM-7. */\nfunction gsm7Septets(ch) {\n  if (GSM7_EXTENDED.includes(ch)) return 2;\n  if (GSM7_BASIC.includes(ch)) return 1;\n  return null;\n}\n\n/**\n * Rewrites text so it fits GSM-7 where that is possible without changing its meaning: smart quotes and\n * dashes become ASCII, emoji are dropped, accented letters outside GSM-7 lose their accent. Characters with\n * no safe replacement (for example a name in another script) are kept, and the message falls back to UCS-2.\n */\nfunction normaliseGsm7(text) {\n  let out = '';\n  for (const ch of text.replace(EMOJI, '')) {\n    if (isGsm7Char(ch)) {\n      out += ch;\n    } else if (ch in LOOKALIKES) {\n      out += LOOKALIKES[ch];\n    } else {\n      const stripped = ch.normalize('NFD').replace(/\\p{Mark}/gu, '');\n      out += stripped !== '' && [...stripped].every(isGsm7Char) ? stripped : ch;\n    }\n  }\n  return out\n    .replace(/[ ]{2,}/g, ' ')\n    .replace(/ +([,.!?])/g, '$1')\n    .replace(/ *\\n */g, '\\n')\n    .trim();\n}\n\nfunction smsEncoding(text) {\n  for (const ch of text) if (!isGsm7Char(ch)) return 'UCS-2';\n  return 'GSM-7';\n}\n\n/**\n * Counts segments the way handsets and carriers do. Concatenated messages carry a 6-byte header, so a\n * multi-part GSM-7 segment holds 153 septets (67 UTF-16 units for UCS-2), and an escape sequence or a\n * surrogate pair is never split across two segments.\n */\nfunction countSegments(text) {\n  const encoding = smsEncoding(text);\n  const costs = [];\n  for (const ch of text) costs.push(encoding === 'GSM-7' ? (gsm7Septets(ch) ?? 1) : ch.length);\n  const units = costs.reduce((a, b) => a + b, 0);\n  const single = encoding === 'GSM-7' ? 160 : 70;\n  const multi = encoding === 'GSM-7' ? 153 : 67;\n  if (units === 0) return { encoding, units, segments: 0, remaining: single };\n  if (units <= single) return { encoding, units, segments: 1, remaining: single - units };\n  let segments = 1;\n  let used = 0;\n  for (const cost of costs) {\n    if (used + cost > multi) {\n      segments += 1;\n      used = 0;\n    }\n    used += cost;\n  }\n  return { encoding, units, segments, remaining: multi - used };\n}\n\n/** Normalises a body and checks it against the client's segment cap (1 or 2). */\nfunction prepareSms(body, maxSegments) {\n  const normalised = normaliseGsm7(body);\n  const { encoding, segments } = countSegments(normalised);\n  return { normalised_body: normalised, encoding, segments, within_cap: segments <= maxSegments };\n}\n\n/** IANA timezone for each Australian state and territory (capital city zones). */\nconst STATE_TIMEZONES = {\n  NSW: 'Australia/Sydney',\n  ACT: 'Australia/Sydney',\n  VIC: 'Australia/Melbourne',\n  TAS: 'Australia/Hobart',\n  QLD: 'Australia/Brisbane',\n  SA: 'Australia/Adelaide',\n  NT: 'Australia/Darwin',\n  WA: 'Australia/Perth',\n};\n\n/** The contact's own timezone if stored, else the one implied by their state, else null (unknown). */\nfunction recipientTimezone(contact\n\n ) {\n  if (contact.timezone) return contact.timezone;\n  if (contact.state && STATE_TIMEZONES[contact.state]) return STATE_TIMEZONES[contact.state] ?? null;\n  return null;\n}\n\nconst WEEKDAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];\n\n/** Wall-clock date, weekday and minutes since midnight of an instant in a timezone. */\nfunction localTime(at, timezone) {\n  const parts = new Intl.DateTimeFormat('en-US', {\n    timeZone: timezone,\n    year: 'numeric',\n    month: '2-digit',\n    day: '2-digit',\n    hour: '2-digit',\n    minute: '2-digit',\n    hourCycle: 'h23',\n  }).formatToParts(at);\n  const get = (type) => Number(parts.find((p) => p.type === type)?.value);\n  const year = get('year');\n  const month = get('month');\n  const day = get('day');\n  const weekday = WEEKDAYS[new Date(Date.UTC(year, month - 1, day)).getUTCDay()];\n  return { year, month, day, weekday, minutes: get('hour') * 60 + get('minute') };\n}\n\nfunction offsetMs(at, timezone) {\n  const t = localTime(at, timezone);\n  const asUtc = Date.UTC(t.year, t.month - 1, t.day, Math.floor(t.minutes / 60), t.minutes % 60);\n  return asUtc - Math.floor(at.getTime() / 60000) * 60000;\n}\n\n/** The instant at which the wall clock in `timezone` shows the given date and time. */\nfunction zonedTimeToUtc(\n  year,\n  month,\n  day,\n  minutes,\n  timezone,\n) {\n  const guess = Date.UTC(year, month - 1, day, Math.floor(minutes / 60), minutes % 60);\n  let at = new Date(guess - offsetMs(new Date(guess), timezone));\n  // A second pass settles instants near a daylight-saving change.\n  at = new Date(guess - offsetMs(at, timezone));\n  return at;\n}\n\nfunction hhmmToMinutes(hhmm) {\n  const [h, m] = hhmm.split(':').map(Number);\n  return (h ?? 0) * 60 + (m ?? 0);\n}\n\n/** Is `now` inside the window (start inclusive, end exclusive) in `timezone`? If not, when does it open? */\nfunction checkSendWindow(now, timezone, window) {\n  const at = typeof now === 'string' ? new Date(now) : now;\n  const local = localTime(at, timezone);\n  const start = hhmmToMinutes(window.start);\n  const end = hhmmToMinutes(window.end);\n  const pad = (n) => String(n).padStart(2, '0');\n  const localLabel = `${local.weekday} ${pad(Math.floor(local.minutes / 60))}:${pad(local.minutes % 60)} ${timezone}`;\n  if (window.days.includes(local.weekday) && local.minutes >= start && local.minutes < end) {\n    return { open: true, next_open_at: null, local_time: localLabel };\n  }\n  for (let offset = 0; offset <= 7; offset += 1) {\n    const date = new Date(Date.UTC(local.year, local.month - 1, local.day + offset));\n    const weekday = WEEKDAYS[date.getUTCDay()];\n    if (!window.days.includes(weekday)) continue;\n    if (offset === 0 && local.minutes >= start) continue;\n    const opens = zonedTimeToUtc(\n      date.getUTCFullYear(),\n      date.getUTCMonth() + 1,\n      date.getUTCDate(),\n      start,\n      timezone,\n    );\n    return { open: false, next_open_at: opens.toISOString(), local_time: localLabel };\n  }\n  return { open: false, next_open_at: null, local_time: localLabel };\n}\n\n/**\n * Rules, in order:\n *  1. a business key that already sent is a duplicate (idempotency);\n *  2. an empty body after normalisation is blocked;\n *  3. a suppressed contact is blocked, unless the message is an emergency safety script;\n *  4. withdrawn consent blocks everything but emergencies; marketing also needs consent on record;\n *  5. a body over the client's segment cap is blocked (callers rewrite, the gate never truncates);\n *  6. the send window, in the recipient's timezone: reactivation hours for marketing, conversational hours\n *     otherwise. Marketing to an unknown timezone is held; replies fall back to the business timezone.\n *     Emergencies ignore the window;\n *  7. marketing is held once the weekly per-contact cap is reached.\n */\nfunction decideSend(input) {\n  const sms = prepareSms(input.body, input.max_segments);\n  const emergency = input.purpose === 'emergency';\n  const marketing = input.purpose === 'marketing';\n  const result = (\n    decision,\n    reason,\n    extra = {},\n  ) => ({ decision, reason, retry_at: null, timezone: null, local_time: null, sms, ...extra });\n\n  if (input.already_sent) return result('duplicate', 'business_key_already_sent');\n  if (sms.normalised_body === '') return result('blocked', 'empty_body');\n\n  const suppressed = input.suppressed_channels.some((c) => c === 'all' || c === 'sms');\n  if (suppressed && !emergency) return result('blocked', 'suppressed');\n  if (input.consent_basis === 'withdrawn' && !emergency) return result('blocked', 'consent_withdrawn');\n  if (marketing && input.consent_basis === null) return result('blocked', 'no_consent');\n\n  if (!sms.within_cap) return result('blocked', 'too_many_segments');\n\n  if (!emergency) {\n    const contactTz = recipientTimezone(input.contact ?? {});\n    if (marketing && !contactTz) return result('held', 'unknown_timezone');\n    const timezone = contactTz ?? input.client_timezone;\n    const window = marketing ? input.hours.reactivation : input.hours.conversational;\n    const check = checkSendWindow(input.now, timezone, window);\n    if (!check.open) {\n      return result('held', 'outside_window', {\n        retry_at: check.next_open_at,\n        timezone,\n        local_time: check.local_time,\n      });\n    }\n    if (marketing && input.marketing_sends_last_7_days >= input.marketing_touches_per_week) {\n      return result('held', 'weekly_cap_reached', { timezone, local_time: check.local_time });\n    }\n    return result('send', null, { timezone, local_time: check.local_time });\n  }\n  return result('send', null);\n}\n\n/**\n * What an earlier message with the same business key means for this send:\n *   none         no earlier message, or one that never reached a carrier (failed, refused): claim the key\n *   accepted     the provider accepted it: this send is a duplicate\n *   in_progress  another execution holds the key and its deadline has not passed: leave it alone\n *   reconcile    an attempt went out and no answer was recorded (the worker died mid-call, or the provider\n *                lookup failed): ask the provider before deciding anything\n * A claim whose deadline passed without any attempt (`claimed`, `retry_wait`) is `none`: no request is in\n * flight, so the key can be taken over.\n */\nfunction classifyExistingSend(\n  existing,\n  nowMs,\n) {\n  if (!existing) return 'none';\n  // A row written with only `status` reads as the messages_dispatch_default trigger fills it in: the dispatch\n  // state its status maps to, and a deadline two minutes after it was created.\n  const fromStatus = {\n    queued: 'claimed',\n    sent: 'accepted',\n    delivered: 'accepted',\n    failed: 'failed',\n    blocked: 'rejected',\n  };\n  const state = existing.dispatch_state ?? fromStatus[String(existing.status)] ?? 'failed';\n  const untilRaw =\n    existing.dispatch_until ??\n    (existing.created_at ? new Date(Date.parse(existing.created_at) + 2 * 60_000).toISOString() : null);\n  const live = untilRaw !== null && Date.parse(untilRaw) > nowMs;\n  if (state === 'accepted') return 'accepted';\n  if (state === 'unknown') return 'reconcile';\n  if (state === 'dispatching') return live ? 'in_progress' : 'reconcile';\n  if (state === 'claimed' || state === 'retry_wait') return live ? 'in_progress' : 'none';\n  return 'none';\n}\n\n/** '0491 570 006', '+61 491 570 006', '61491570006', '(03) 5550 1234' -> '+61491570006' / '+61355501234'. */\nfunction toE164Au(input) {\n  if (!input) return null;\n  const trimmed = String(input).trim();\n  const digits = trimmed.replace(/[^0-9]/g, '');\n  if (trimmed.startsWith('+')) return /^[1-9][0-9]{6,14}$/.test(digits) ? `+${digits}` : null;\n  if (/^61[2-478][0-9]{8}$/.test(digits)) return `+${digits}`;\n  if (/^0[2-478][0-9]{8}$/.test(digits)) return `+61${digits.slice(1)}`;\n  return null;\n}\n\n// </library>\n\n// Inputs, client config and compliance state -> one decision. All rules live in the library above.\nconst items = $input.all();\nif (items.length !== 1) {\n  throw new Error('sub-send-sms sends one message per call: set the calling Execute Workflow node to run once for each item');\n}\nconst input = { ...$('When called by another workflow').first().json };\nconst { found, config, now: businessNow } = $('Load client config').first().json;\nconst state = items[0].json;\nconst to = toE164Au(input.to);\nconst maxSegments = config?.limits?.max_segments ?? 2;\nconst prior = classifyExistingSend(state.existing_message ?? null, Date.now());\n\nlet decision;\nconst plain = (d, reason, extra = {}) => ({ decision: d, reason, retry_at: null, timezone: null, local_time: null, sms: prepareSms(input.body ?? '', maxSegments), ...extra });\nif (!found) {\n  decision = plain('blocked', 'unknown_client');\n} else if (!to) {\n  decision = plain('blocked', 'invalid_number');\n} else if (prior === 'accepted') {\n  decision = plain('duplicate', 'business_key_already_sent');\n} else if (prior === 'in_progress') {\n  decision = plain('in_progress', 'business_key_in_progress');\n} else if (prior === 'reconcile') {\n  // An earlier attempt went out and its answer was lost: the provider decides whether it was sent.\n  decision = plain('reconcile', 'earlier_attempt_unanswered');\n} else {\n  decision = decideSend({\n    purpose: input.purpose,\n    body: input.body ?? '',\n    now: businessNow ?? new Date().toISOString(),\n    max_segments: maxSegments,\n    client_timezone: config.timezone,\n    hours: config.hours,\n    contact: state.contact,\n    suppressed_channels: state.suppressed_channels ?? [],\n    consent_basis: state.consent_basis ?? null,\n    marketing_sends_last_7_days: state.marketing_sends_last_7_days ?? 0,\n    marketing_touches_per_week: config.limits.marketing_touches_per_week ?? 2,\n    already_sent: false,\n  });\n}\n\nreturn [{\n  json: {\n    input: { ...input, to: to ?? input.to, contact_id: input.contact_id || state.contact?.contact_id || '' },\n    config,\n    state,\n    provider: config?.sms_provider ?? 'ghl',\n    decision,\n    max_attempts: 3,\n  },\n}];\n"
+      },
+      "position": [
+        700,
+        400
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "0c922b9b-c706-5733-96e9-7c0fa2dda42e",
+      "name": "Route by decision",
+      "parameters": {
+        "options": {},
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "bdde4e16-c8d9-56f4-ae26-d553b2f4ea7e",
+                    "leftValue": "={{ $json.decision.decision }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "send"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "outputKey": "send",
+              "renameOutput": true
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "c5f7576a-9c34-5b8e-adf9-25acbe945e52",
+                    "leftValue": "={{ $json.decision.decision }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "duplicate"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "outputKey": "duplicate",
+              "renameOutput": true
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "6a4f207f-4901-57bd-9494-19b62e3659ee",
+                    "leftValue": "={{ $json.decision.decision }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "held"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "outputKey": "held",
+              "renameOutput": true
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "03cddb14-2ae3-58a0-88d4-19f78434af51",
+                    "leftValue": "={{ $json.decision.decision }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "blocked"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "outputKey": "blocked",
+              "renameOutput": true
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "764e536a-2349-4f9c-b306-92dad8aeda44",
+                    "leftValue": "={{ $json.decision.decision }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "in_progress"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "outputKey": "in_progress",
+              "renameOutput": true
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "3273d72b-5d53-4ee0-8ac6-f95f44dddb1c",
+                    "leftValue": "={{ $json.decision.decision }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "reconcile"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "outputKey": "reconcile",
+              "renameOutput": true
+            }
+          ]
+        }
+      },
+      "position": [
+        920,
+        400
+      ],
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2
+    },
+    {
+      "id": "124462c9-7ae5-5809-913b-b9c0c40ee111",
+      "name": "Note: Held or blocked",
+      "parameters": {
+        "color": 3,
+        "content": "### Held or blocked\nWritten to the ledger with the reason and the recipient's local time; nothing reaches a carrier. A held reply from the agent (or a carrier asking for a long wait) is queued in the outbox for when it may next go, under the same business key, so it is sent later instead of dropped.",
+        "height": 490,
+        "width": 660
+      },
+      "position": [
+        4670,
+        1160
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "154d1848-636c-54a3-be06-42e4582859ba",
+      "name": "Record held send",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ (() => { const p = $('Apply send policy').first().json; const h = $json.decision ?? $json; const s = p.decision.sms; return [p.input.tenant_id, p.input.client_id, p.input.contact_id, 'send_held', h.reason, s.segments, p.input.business_key, JSON.stringify({ to: p.input.to, segments: s.segments, business_key: p.input.business_key, purpose: p.input.purpose, source_workflow: p.input.source_workflow, timezone: h.timezone ?? p.decision.timezone, local_time: h.local_time ?? p.decision.local_time, retry_at: h.retry_at ?? null }), 'sms.held', `SMS to ${p.input.to} held: ${String(h.reason).replace(/_/g, ' ')}`, $workflow.id, $execution.id, 'Record held send', p.input.conversation_id ?? '', 'held', h.retry_at ?? '']; })() }}"
+        },
+        "query": "WITH led AS (\n  INSERT INTO ledger (tenant_id, client_id, contact_id, kind, channel, reason, segments, ref, detail)\n  VALUES ($1, $2, NULLIF($3, '')::uuid, $4, 'sms', $5, $6, $7, $8::jsonb)\n  RETURNING ledger_id\n), ev AS (\n  INSERT INTO events (tenant_id, client_id, type, summary, workflow_id, execution_id, node, conversation_id, contact_id, payload)\n  VALUES ($1, $2, $9, $10, $11, $12, $13, NULLIF($14, '')::uuid, NULLIF($3, '')::uuid, $8::jsonb)\n  RETURNING event_id\n)\nSELECT jsonb_build_object('status', $15::text, 'reason', $5::text, 'message_id', NULL, 'provider_sid', NULL,\n                          'retry_at', NULLIF($16, '')) AS outcome,\n       (SELECT ledger_id FROM led) AS ledger_id, (SELECT event_id FROM ev) AS event_id"
+      },
+      "position": [
+        4680,
+        1520
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "9c208151-f726-52b9-ac01-18baa0e41d04",
+      "name": "Record blocked send",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ (() => { const p = $('Apply send policy').first().json; const h = $json.decision ?? $json; const s = p.decision.sms; return [p.input.tenant_id, p.input.client_id, p.input.contact_id, 'send_blocked', h.reason, s.segments, p.input.business_key, JSON.stringify({ to: p.input.to, segments: s.segments, business_key: p.input.business_key, purpose: p.input.purpose, source_workflow: p.input.source_workflow, timezone: h.timezone ?? p.decision.timezone, local_time: h.local_time ?? p.decision.local_time, retry_at: h.retry_at ?? null }), 'sms.blocked', `SMS to ${p.input.to} blocked: ${String(h.reason).replace(/_/g, ' ')}`, $workflow.id, $execution.id, 'Record blocked send', p.input.conversation_id ?? '', 'blocked', h.retry_at ?? '']; })() }}"
+        },
+        "query": "WITH led AS (\n  INSERT INTO ledger (tenant_id, client_id, contact_id, kind, channel, reason, segments, ref, detail)\n  VALUES ($1, $2, NULLIF($3, '')::uuid, $4, 'sms', $5, $6, $7, $8::jsonb)\n  RETURNING ledger_id\n), ev AS (\n  INSERT INTO events (tenant_id, client_id, type, summary, workflow_id, execution_id, node, conversation_id, contact_id, payload)\n  VALUES ($1, $2, $9, $10, $11, $12, $13, NULLIF($14, '')::uuid, NULLIF($3, '')::uuid, $8::jsonb)\n  RETURNING event_id\n)\nSELECT jsonb_build_object('status', $15::text, 'reason', $5::text, 'message_id', NULL, 'provider_sid', NULL,\n                          'retry_at', NULLIF($16, '')) AS outcome,\n       (SELECT ledger_id FROM led) AS ledger_id, (SELECT event_id FROM ev) AS event_id"
+      },
+      "position": [
+        4680,
+        1360
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "c0d7bfb6-de2d-5682-b0dd-229764e04009",
+      "name": "Note: 3. Claim the business key",
+      "parameters": {
+        "color": 4,
+        "content": "## 3. Claim the business key\nGHL sends by contact id, so a new recipient is upserted into GHL first (after 3 tries the execution stops with its tenant in the message for ops-error-handler). Then the outbound row is claimed with a token and a deadline. A row that never reached a carrier, or a claim whose deadline passed with no attempt in flight, is claimed again, and the old token's next dispatch is refused. A key with an accepted attempt is never claimed again.",
+        "height": 450,
+        "width": 1100
+      },
+      "position": [
+        1170,
+        160
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "365e8cd3-774e-5073-bf08-f2a000e7bbc6",
+      "name": "Needs GHL contact?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "b644c7e1-d8b4-5a33-b86d-eea2551072c4",
+              "leftValue": "={{ $('Apply send policy').first().json.provider }}",
+              "operator": {
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "ghl"
+            },
+            {
+              "id": "b6803789-d7e6-5906-a089-07d079fdcfac",
+              "leftValue": "={{ $('Apply send policy').first().json.state.ghl_contact_id }}",
+              "operator": {
+                "operation": "empty",
+                "singleValue": true,
+                "type": "string"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        1180,
+        400
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "cred-ghl",
+          "name": "GoHighLevel private integration"
+        }
+      },
+      "id": "143af80c-5b0d-55bf-ba15-e6104b004794",
+      "maxTries": 3,
+      "name": "Upsert GHL contact",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "x-backburner-tenant",
+              "value": "={{ $('When called by another workflow').first().json.tenant_id }}"
+            }
+          ]
+        },
+        "jsonBody": "={{ JSON.stringify({ locationId: $('Apply send policy').first().json.config.ghl_location_id, phone: $('Apply send policy').first().json.input.to, source: 'backburner' }) }}",
+        "method": "POST",
+        "options": {
+          "timeout": 15000
+        },
+        "sendBody": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "url": "={{ $('Apply send policy').first().json.config.settings.vendor_base_urls.ghl }}/contacts/upsert"
+      },
+      "position": [
+        1400,
+        280
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "waitBetweenTries": 2000
+    },
+    {
+      "id": "de51876c-785f-511e-968e-02839e7d5b09",
+      "name": "Fail GHL contact upsert",
+      "parameters": {
+        "errorMessage": "={{ (() => { const e = $json.error; const msg = typeof e === 'string' ? e : (e?.message ?? 'request failed'); const code = typeof e === 'object' ? (e?.httpCode ?? e?.status ?? '') : ''; const p = $('Apply send policy').first().json; return `'Upsert GHL contact' failed: ${msg}${code ? ` (HTTP ${code})` : ''} [tenant=${p.input.tenant_id} client=${p.input.client_id} workflow=${$workflow.id}]`; })() }}",
+        "errorType": "errorMessage"
+      },
+      "position": [
+        1620,
+        480
+      ],
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "2f1fa74f-c942-583c-aada-eec0143feadb",
+      "name": "Remember GHL contact",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('Apply send policy').first().json.input.tenant_id, $('Apply send policy').first().json.input.client_id, $('Apply send policy').first().json.input.contact_id, $json.contact.id] }}"
+        },
+        "query": "WITH m AS (\n  INSERT INTO crm_mappings (tenant_id, client_id, system, object, local_id, external_id)\n  SELECT $1, $2, 'ghl', 'contact', $3, $4 WHERE $3 <> ''\n  ON CONFLICT (tenant_id, client_id, system, object, local_id)\n  DO UPDATE SET external_id = EXCLUDED.external_id, updated_at = now()\n  RETURNING external_id\n)\nSELECT $4::text AS ghl_contact_id, EXISTS (SELECT 1 FROM m) AS stored"
+      },
+      "position": [
+        1620,
+        280
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "b7756d36-51e6-5aa1-afb9-13230d769e96",
+      "name": "Claim business key",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ (() => { const p = $('Apply send policy').first().json; return [p.input.tenant_id, p.input.client_id, p.input.conversation_id ?? '', p.input.contact_id, p.input.purpose, p.decision.sms.normalised_body, p.provider, p.decision.sms.segments, p.decision.sms.encoding, p.input.source_workflow === 'sub-agent-turn' ? 'agent' : 'template', p.input.business_key, $('Match provider record').isExecuted && $('Match provider record').last().json.route === 'take_over' ? ($('Match provider record').last().json.dispatch_token ?? '') : '']; })() }}"
+        },
+        "query": "-- Claim the business key before any carrier call. A row that never reached a carrier (failed, refused) or a\n-- claim whose deadline passed with no attempt in flight is claimed again with a new token; the old token\n-- can no longer dispatch. So is an attempt that a provider lookup confirmed never arrived. A key with any\n-- attempt the provider accepted is never claimed again. A row without a deadline (written before dispatch\n-- tracking) expires two minutes after it was created.\nWITH not_at_provider AS (\n  -- The lookup that sent us here found none of this claim's unanswered attempts at the provider.\n  UPDATE send_attempts a SET outcome = 'not_at_provider', settled_at = clock_timestamp()\n  FROM messages m\n  WHERE NULLIF($12, '') IS NOT NULL AND m.tenant_id = $1 AND m.business_key = $11\n    AND a.message_id = m.message_id AND a.dispatch_token = NULLIF($12, '')::uuid AND a.outcome IN ('in_flight', 'unknown')\n  RETURNING a.attempt_id\n), claim AS (\n  INSERT INTO messages (tenant_id, client_id, conversation_id, contact_id, direction, channel, purpose, body,\n                        provider, segments, encoding, status, author, business_key,\n                        dispatch_state, dispatch_token, dispatch_until)\n  VALUES ($1, $2, NULLIF($3, '')::uuid, NULLIF($4, '')::uuid, 'outbound', 'sms', $5, $6, $7, $8, $9, 'queued', $10, $11,\n          'claimed', gen_random_uuid(), now() + interval '2 minutes')\n  ON CONFLICT (tenant_id, business_key) WHERE business_key IS NOT NULL\n  DO UPDATE SET status = 'queued', body = EXCLUDED.body, error_code = NULL, provider_sid = NULL, created_at = now(),\n                dispatch_state = 'claimed', dispatch_token = gen_random_uuid(),\n                dispatch_until = now() + interval '2 minutes', dispatch_attempts = 0,\n                dispatched_at = NULL, dispatched_business_at = NULL\n  WHERE NOT EXISTS (SELECT 1 FROM send_attempts a WHERE a.message_id = messages.message_id AND a.outcome = 'accepted')\n    AND (messages.dispatch_state IN ('failed', 'rejected')\n     OR (messages.dispatch_state IN ('claimed', 'retry_wait')\n         AND coalesce(messages.dispatch_until, messages.created_at + interval '2 minutes') < now())\n     -- An unanswered attempt the provider confirmed it never received (looked up just now, by its token).\n     OR (messages.dispatch_token = NULLIF($12, '')::uuid AND (messages.dispatch_state = 'unknown'\n         OR (messages.dispatch_state = 'dispatching'\n             AND coalesce(messages.dispatch_until, messages.created_at + interval '2 minutes') < now()))))\n  RETURNING message_id, dispatch_token\n), existing AS (\n  SELECT m.*, coalesce(m.dispatch_until, m.created_at + interval '2 minutes') AS deadline\n  FROM messages m WHERE m.tenant_id = $1 AND m.business_key = $11\n)\nSELECT (SELECT message_id FROM claim) AS message_id,\n       (SELECT dispatch_token FROM claim) AS dispatch_token,\n       EXISTS (SELECT 1 FROM claim) AS claimed,\n       (SELECT to_jsonb(e) - 'deadline' FROM existing e) AS existing,\n       (SELECT count(*) FROM not_at_provider)::int AS attempts_not_at_provider,\n       CASE WHEN EXISTS (SELECT 1 FROM claim) THEN 'claimed'\n            WHEN (SELECT dispatch_state FROM existing) = 'accepted' THEN 'duplicate'\n            WHEN (SELECT dispatch_state FROM existing) = 'unknown'\n              OR ((SELECT dispatch_state FROM existing) = 'dispatching' AND (SELECT deadline FROM existing) < now())\n              THEN 'reconcile'\n            ELSE 'in_progress' END AS outcome"
+      },
+      "position": [
+        1840,
+        400
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "781c2006-6aa5-5433-9d32-25a6837b43dd",
+      "name": "Note: 4. Each attempt: fence and window",
+      "parameters": {
+        "color": 6,
+        "content": "## 4. Each attempt: fence and window\n**Begin dispatch** runs immediately before every attempt, retries included: it takes the contact's fence (the same lock opt-outs take), re-reads the claim token, the outbox lease, the turn's ownership (agent replies), suppression and consent as of now, records the attempt (body, number, token) and marks it in flight with a 25 s deadline. An opt-out that arrives now waits for this attempt's answer, up to that deadline. The window is checked again on the business clock.",
+        "height": 730,
+        "width": 790
+      },
+      "position": [
+        2290,
+        0
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "18fe7e82-44b3-5dca-aa7a-03cbbaf999a2",
+      "name": "Route by SMS provider",
+      "parameters": {
+        "options": {},
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "11ea24cf-b499-5e61-b8f3-97f5fd4a2443",
+                    "leftValue": "={{ $('Apply send policy').first().json.provider }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "ghl"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "outputKey": "ghl",
+              "renameOutput": true
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "8764ffcf-1aee-563c-9763-8c8a070baa85",
+                    "leftValue": "={{ $('Apply send policy').first().json.provider }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "twilio"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "outputKey": "twilio",
+              "renameOutput": true
+            }
+          ]
+        }
+      },
+      "position": [
+        3100,
+        400
+      ],
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2
+    },
+    {
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "cred-ghl",
+          "name": "GoHighLevel private integration"
+        }
+      },
+      "id": "312ac19d-ab21-5186-a626-dfd8f6f64cd3",
+      "name": "Send via GHL Conversations",
+      "notes": "Errors use the regular output: the response is classified",
+      "notesInFlow": true,
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-04-15"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "x-backburner-tenant",
+              "value": "={{ $('Apply send policy').first().json.input.tenant_id }}"
+            }
+          ]
+        },
+        "jsonBody": "={{ (() => { const p = $('Apply send policy').first().json; const gate = $('Begin dispatch').last().json.gate; const id = $('Remember GHL contact').isExecuted ? $('Remember GHL contact').first().json.ghl_contact_id : p.state.ghl_contact_id; return JSON.stringify({ type: 'SMS', contactId: id, message: gate.body, fromNumber: p.config.sms_number, toNumber: p.input.to }); })() }}",
+        "method": "POST",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          },
+          "timeout": 15000
+        },
+        "sendBody": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "url": "={{ $('Apply send policy').first().json.config.settings.vendor_base_urls.ghl }}/conversations/messages"
+      },
+      "position": [
+        3320,
+        300
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2
+    },
+    {
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "cred-twilio",
+          "name": "Twilio account"
+        }
+      },
+      "id": "e7dab70a-0a63-588c-8a0d-805fc7e14b78",
+      "name": "Send via Twilio",
+      "notes": "Errors use the regular output: the response is classified",
+      "notesInFlow": true,
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "To",
+              "value": "={{ $('Apply send policy').first().json.input.to }}"
+            },
+            {
+              "name": "From",
+              "value": "={{ $('Apply send policy').first().json.config.sms_number }}"
+            },
+            {
+              "name": "Body",
+              "value": "={{ $('Begin dispatch').last().json.gate.body }}"
+            },
+            {
+              "name": "StatusCallback",
+              "value": "={{ $('Apply send policy').first().json.config.settings.twilio_status_callback_url ?? '' }}"
+            }
+          ]
+        },
+        "contentType": "form-urlencoded",
+        "genericAuthType": "httpBasicAuth",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "x-backburner-tenant",
+              "value": "={{ $('Apply send policy').first().json.input.tenant_id }}"
+            }
+          ]
+        },
+        "method": "POST",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          },
+          "timeout": 15000
+        },
+        "sendBody": true,
+        "sendHeaders": true,
+        "url": "={{ $('Apply send policy').first().json.config.settings.vendor_base_urls.twilio }}/2010-04-01/Accounts/{{ $('Apply send policy').first().json.config.settings.twilio_account_sid }}/Messages.json"
+      },
+      "position": [
+        3320,
+        500
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2
+    },
+    {
+      "id": "bfc58e04-456b-536a-b914-0830287b64d5",
+      "name": "Classify carrier response",
+      "parameters": {
+        "jsCode": "// <library carrier> classifyCarrierResponse, generated from src/code-nodes/carrier.ts (tested in tests/code-nodes/carrier.test.ts). Edit there, then run npm run code-nodes:sync.\n\n/** Longest wait a sender sits out inside one execution; anything longer is handed back to the outbox. */\nconst IN_EXECUTION_WAIT_MAX_MS = 30_000;\n\nfunction header(headers, name) {\n  for (const [key, value] of Object.entries(headers ?? {})) {\n    if (key.toLowerCase() === name.toLowerCase()) return String(value);\n  }\n  return null;\n}\n\nfunction asObject(body) {\n  if (body && typeof body === 'object') return body;\n  if (typeof body === 'string') {\n    try {\n      const parsed = JSON.parse(body);\n      return parsed && typeof parsed === 'object' ? parsed : {};\n    } catch {\n      return {};\n    }\n  }\n  return {};\n}\n\n/** The provider's own Retry-After (seconds or an HTTP date) in ms, uncapped; null when it sent none. */\nfunction retryAfterMs(headers, nowMs) {\n  const retryAfter = header(headers, 'retry-after');\n  if (retryAfter === null) return null;\n  const seconds = Number(retryAfter);\n  if (Number.isFinite(seconds)) return Math.max(0, seconds * 1000);\n  const at = Date.parse(retryAfter);\n  return Number.isFinite(at) ? Math.max(0, at - nowMs) : null;\n}\n\n/**\n * Delay before attempt `attempt + 1`. A Retry-After header (seconds or an HTTP date) wins; GHL sends none\n * but reports X-RateLimit-Remaining / X-RateLimit-Interval-Milliseconds, so an exhausted 10-second window is\n * waited out. Otherwise exponential backoff with full jitter, capped.\n */\nfunction backoffMs(\n  attempt,\n  headers,\n  nowMs,\n  random = Math.random,\n  baseMs = 1000,\n  capMs = 30000,\n) {\n  const retryAfter = header(headers, 'retry-after');\n  if (retryAfter !== null) {\n    const seconds = Number(retryAfter);\n    if (Number.isFinite(seconds)) return Math.min(Math.max(0, seconds * 1000), capMs);\n    const at = Date.parse(retryAfter);\n    if (Number.isFinite(at)) return Math.min(Math.max(0, at - nowMs), capMs);\n  }\n  if (header(headers, 'x-ratelimit-remaining') === '0') {\n    const interval = Number(header(headers, 'x-ratelimit-interval-milliseconds') ?? 10000);\n    return Math.min(Number.isFinite(interval) ? interval : 10000, capMs);\n  }\n  const ceiling = Math.min(capMs, baseMs * 2 ** Math.max(0, attempt - 1));\n  return Math.round(ceiling / 2 + (random() * ceiling) / 2);\n}\n\n/** Classifies a GHL `POST /conversations/messages` or Twilio `POST .../Messages.json` response. */\nfunction classifyCarrierResponse(\n  provider,\n  response,\n  attempt,\n  maxAttempts,\n  nowMs,\n  random = Math.random,\n) {\n  const raw = Number(response.statusCode);\n  // No status at all: the request failed on our side (client timeout, connection reset) after it may have\n  // reached the provider. That is ambiguous, never a rejection.\n  const status = Number.isFinite(raw) ? raw : 0;\n  const body = asObject(response.body);\n  const base = { provider_sid: null, retry_after_ms: 0, suppress: false, http_status: status };\n\n  if (status >= 200 && status < 300) {\n    const sid = provider === 'ghl' ? (body.messageId ?? null) : (body.sid ?? null);\n    // Accepted, but without an id the message cannot be tied to this request: look it up.\n    if (!sid) return { ...base, outcome: 'unknown', reason: 'carrier_response_without_id' };\n    if (provider === 'twilio' && body.status === 'failed') {\n      return { ...base, outcome: 'failed', reason: `carrier_error_${body.error_code ?? 'unknown'}` };\n    }\n    return { ...base, outcome: 'sent', reason: null, provider_sid: String(sid) };\n  }\n\n  // Twilio: the handset replied STOP to this sender. Never retry, and suppress locally.\n  if (provider === 'twilio' && Number(body.code) === 21610) {\n    return { ...base, outcome: 'rejected', reason: 'carrier_error_21610', suppress: true };\n  }\n  // 409: the provider already has something for this request, so the first attempt may have gone out.\n  if (status === 409) return { ...base, outcome: 'unknown', reason: 'carrier_conflict' };\n\n  // 429: refused before anything happened, so a retry cannot double-send.\n  if (status === 429) {\n    const asked = retryAfterMs(response.headers, nowMs);\n    if (asked !== null && asked > IN_EXECUTION_WAIT_MAX_MS) {\n      return { ...base, outcome: 'defer', reason: 'carrier_rate_limited', retry_after_ms: asked };\n    }\n    if (attempt < maxAttempts) {\n      return {\n        ...base,\n        outcome: 'retry',\n        reason: 'carrier_rate_limited',\n        retry_after_ms: backoffMs(attempt, response.headers, nowMs, random),\n      };\n    }\n    return { ...base, outcome: 'failed', reason: 'carrier_rate_limited_retries_exhausted' };\n  }\n\n  // Timeouts and server errors are ambiguous: the provider may have accepted the message.\n  if (status === 408 || status >= 500 || status === 0) {\n    return {\n      ...base,\n      outcome: 'unknown',\n      reason: `carrier_http_${status}`,\n      retry_after_ms: backoffMs(attempt, response.headers, nowMs, random),\n    };\n  }\n  const code = provider === 'twilio' && body.code ? `carrier_error_${body.code}` : `carrier_http_${status}`;\n  return { ...base, outcome: 'rejected', reason: code };\n}\n\n// </library>\n\nconst p = $('Apply send policy').first().json;\nconst g = $('Begin dispatch').last().json.gate;\nconst attempt = Number(g.attempt ?? 1);\nconst outcome = classifyCarrierResponse(p.provider, $input.first().json, attempt, p.max_attempts, Date.now());\nreturn [{ json: { ...outcome, stage: 'attempt', attempt, max_attempts: p.max_attempts, message_id: g.message_id, dispatch_token: g.dispatch_token, attempt_id: g.attempt_id ?? null, business_now: g.business_now } }];\n"
+      },
+      "position": [
+        3540,
+        400
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "5490e814-d899-58e9-92db-4bc7f196bbdd",
+      "name": "Route by carrier outcome",
+      "parameters": {
+        "options": {},
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "00b7c763-7790-4232-be89-8112b66a22a1",
+                    "leftValue": "={{ $json.outcome }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "sent"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "outputKey": "sent",
+              "renameOutput": true
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "04e38cc8-dc43-4e00-96f9-f667dbc1dac6",
+                    "leftValue": "={{ $json.outcome }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "retry"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "outputKey": "retry",
+              "renameOutput": true
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "4311e8f7-2ef5-4789-9bc2-f11b2a41049d",
+                    "leftValue": "={{ $json.outcome }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "defer"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "outputKey": "defer",
+              "renameOutput": true
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "d64382cf-f4b9-4f76-887c-2e899f21c719",
+                    "leftValue": "={{ $json.outcome }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "unknown"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "outputKey": "unknown",
+              "renameOutput": true
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "9c1d3149-7b72-4edc-b353-acf8bc5feefc",
+                    "leftValue": "={{ $json.outcome }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "rejected"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "outputKey": "rejected",
+              "renameOutput": true
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "1a922b14-0676-407e-b08a-77f32ee222bf",
+                    "leftValue": "={{ $json.outcome }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "failed"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "outputKey": "failed",
+              "renameOutput": true
+            }
+          ]
+        }
+      },
+      "position": [
+        3760,
+        400
+      ],
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "2cffd794-7de4-562e-9ebf-a9c2899d96c3",
+      "name": "Log retry",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ (() => { const p = $('Apply send policy').first().json; const o = $json; const why = o.stage === 'reconcile' ? `${p.provider.toUpperCase()} has no record of attempt ${o.attempt}` : `${p.provider.toUpperCase()} returned ${o.http_status}`; return [p.input.tenant_id, p.input.client_id, `${why}; retrying in ${(o.retry_after_ms / 1000).toFixed(1)} s (attempt ${o.attempt} of ${o.max_attempts})`, $workflow.id, $execution.id, p.input.conversation_id ?? '', p.input.contact_id, JSON.stringify({ http_status: o.http_status, reason: o.reason, attempt: o.attempt, retry_after_ms: o.retry_after_ms, evidence: o.stage === 'reconcile' ? 'not_at_provider' : 'refused' }), o.message_id, o.dispatch_token, Math.round(o.retry_after_ms), String(o.attempt_id ?? ''), o.stage === 'reconcile' ? 'not_at_provider' : 'retry']; })() }}"
+        },
+        "query": "WITH ev AS (\n  INSERT INTO events (tenant_id, client_id, type, summary, workflow_id, execution_id, node, conversation_id, contact_id, payload)\n  VALUES ($1, $2, 'vendor.retry', $3, $4, $5, 'Classify carrier response', NULLIF($6, '')::uuid, NULLIF($7, '')::uuid, $8::jsonb)\n  RETURNING event_id\n)\nSELECT (SELECT event_id FROM ev) AS event_id, $9::text AS message_id, $10::text AS dispatch_token, $11::int AS retry_after_ms,\n       NULLIF($12, '') AS attempt_id, $13::text AS attempt_outcome"
+      },
+      "position": [
+        3980,
+        560
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "559b4e4a-1b98-51ff-bfa3-ced90e93bcac",
+      "name": "Wait before retry",
+      "parameters": {
+        "amount": "={{ Math.max(0.1, $json.retry_after_ms / 1000) }}",
+        "resume": "timeInterval",
+        "unit": "seconds"
+      },
+      "position": [
+        4420,
+        560
+      ],
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "webhookId": "450368f6-daaa-5a9e-945c-26d1a8e8b728"
+    },
+    {
+      "id": "bed2458a-f507-5294-ab15-b2ccf0f7fa3d",
+      "name": "Note: 5. Reconcile an unanswered attempt",
+      "parameters": {
+        "color": 2,
+        "content": "## 5. Reconcile an unanswered attempt\nEvery unanswered attempt of the key is loaded with what it actually handed over. GHL: the contact's conversation, then its messages; Twilio: messages to this number from the client's number. Found (an attempt's own body and number, after it began, not recorded elsewhere): it was sent, record it. Not found, and the lookup conclusive: retry, or take over the expired claim. Lookup failed, the GHL contact is unknown, or a full page could hide it: **unknown**, the key stays taken, an incident opens and nothing is resent.",
+        "height": 550,
+        "width": 1460
+      },
+      "position": [
+        2330,
+        760
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "e3df6fdd-ebe6-5641-9c80-1524cb564730",
+      "name": "Record sent message",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ (() => { const p = $('Apply send policy').first().json; const o = $json; const s = p.decision.sms; const ready = $('Ready to send?').isExecuted ? $('Ready to send?').last().json : null; return [p.input.tenant_id, o.message_id, o.dispatch_token ?? '', String(o.attempt_id ?? ''), o.provider_sid, p.config.settings.sms_cost_cents_per_segment ?? null, JSON.stringify({ to: p.input.to, segments: s.segments, outside_window: p.input.purpose === 'emergency' ? null : false, business_key: p.input.business_key, purpose: p.input.purpose, source_workflow: p.input.source_workflow, provider: p.provider, provider_sid: o.provider_sid, attempts: o.attempt, reconciled: o.stage === 'reconcile', encoding: s.encoding, timezone: ready?.timezone ?? p.decision.timezone, local_time: ready?.local_time ?? p.decision.local_time }), `SMS sent to ${p.input.to} via ${p.provider === 'ghl' ? 'GHL' : 'Twilio'} (${s.segments} segment${s.segments === 1 ? '' : 's'}, ${s.encoding})${o.stage === 'reconcile' ? ': found at the provider after an unanswered attempt' : ''}`, $workflow.id, $execution.id]; })() }}"
+        },
+        "query": "-- The provider has the message. Recorded whichever claim now holds the key (an acceptance is a fact); a second\n-- acceptance for a key that was already accepted is recorded as a duplicate, never over the first.\nWITH s AS (\n  SELECT settle_dispatch($1, $2::uuid, NULLIF($3, '')::uuid, NULLIF($4, '')::bigint, 'accepted', $5) AS r\n), led AS (\n  INSERT INTO ledger (tenant_id, client_id, contact_id, kind, channel, segments, cost_cents, ref, detail)\n  SELECT r->>'tenant_id', r->>'client_id', (r->>'contact_id')::uuid, 'send', 'sms', (r->>'segments')::int,\n         (r->>'segments')::int * $6::numeric, r->>'message_id',\n         $7::jsonb || jsonb_build_object('body', r->>'body', 'duplicate', (r->>'duplicate')::boolean)\n  FROM s WHERE (r->>'newly_accepted')::boolean OR (r->>'duplicate')::boolean\n  RETURNING ledger_id\n), conv AS (\n  UPDATE conversations c SET last_outbound_at = now(), updated_at = now()\n  FROM s WHERE (s.r->>'newly_accepted')::boolean AND c.conversation_id = (s.r->>'conversation_id')::uuid\n  RETURNING c.conversation_id\n), ev AS (\n  INSERT INTO events (tenant_id, client_id, type, summary, workflow_id, execution_id, node, conversation_id, contact_id, payload)\n  SELECT r->>'tenant_id', r->>'client_id', 'sms.sent',\n         CASE WHEN (r->>'duplicate')::boolean THEN left('A second carrier acceptance for the same message: ' || $8, 200) ELSE $8 END,\n         $9, $10, 'Record sent message', (r->>'conversation_id')::uuid, (r->>'contact_id')::uuid,\n         $7::jsonb || jsonb_build_object('body', r->>'body', 'duplicate', (r->>'duplicate')::boolean)\n  FROM s WHERE (r->>'newly_accepted')::boolean OR (r->>'duplicate')::boolean\n  RETURNING event_id\n)\nSELECT jsonb_build_object('status', 'sent', 'reason', CASE WHEN (s.r->>'duplicate')::boolean THEN 'duplicate_acceptance' END,\n                          'message_id', s.r->>'message_id', 'provider_sid', $5::text, 'retry_at', NULL) AS outcome,\n       (SELECT ledger_id FROM led) AS ledger_id, (SELECT event_id FROM ev) AS event_id, s.r AS settled\nFROM s"
+      },
+      "position": [
+        4680,
+        400
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "d6f99cbe-4987-51bf-9cbb-86dbac55016c",
+      "name": "Record carrier rejection",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ (() => { const p = $('Apply send policy').first().json; const o = $json; return [p.input.tenant_id, o.message_id, o.dispatch_token, String(o.attempt_id ?? ''), o.reason, o.suppress, JSON.stringify({ business_key: p.input.business_key, http_status: o.http_status, provider: p.provider }), `Carrier refused SMS to ${p.input.to}: ${o.reason}${o.suppress ? ' (recipient opted out at the carrier; suppressed)' : ''}`, $workflow.id, $execution.id]; })() }}"
+        },
+        "query": "-- Refused for good, fenced by this claim's token. A carrier opt-out (Twilio 21610) is a fact about the recipient,\n-- so it becomes a local suppression even if a newer claim now holds the key.\nWITH s AS (\n  SELECT settle_dispatch($1, $2::uuid, $3::uuid, NULLIF($4, '')::bigint, 'rejected', NULL, $5) AS r\n), sup AS (\n  INSERT INTO suppressions (tenant_id, client_id, contact_id, channel, reason, source_message_id)\n  SELECT r->>'tenant_id', r->>'client_id', (r->>'contact_id')::uuid, 'sms', 'carrier_block', (r->>'message_id')::uuid\n  FROM s WHERE $6::boolean AND r->>'contact_id' IS NOT NULL\n  ON CONFLICT (tenant_id, contact_id, channel) DO NOTHING\n  RETURNING suppression_id\n), led AS (\n  INSERT INTO ledger (tenant_id, client_id, contact_id, kind, channel, reason, segments, ref, detail)\n  SELECT r->>'tenant_id', r->>'client_id', (r->>'contact_id')::uuid, 'send_blocked', 'sms', $5, (r->>'segments')::int,\n         r->>'message_id', $7::jsonb FROM s WHERE (r->>'applied')::boolean\n  UNION ALL\n  SELECT r->>'tenant_id', r->>'client_id', (r->>'contact_id')::uuid, 'suppression_applied', 'sms', 'carrier_block', NULL,\n         r->>'message_id', $7::jsonb\n  FROM s WHERE EXISTS (SELECT 1 FROM sup)\n  RETURNING ledger_id\n), ev AS (\n  INSERT INTO events (tenant_id, client_id, type, summary, workflow_id, execution_id, node, conversation_id, contact_id, payload)\n  SELECT r->>'tenant_id', r->>'client_id', 'sms.blocked', $8, $9, $10, 'Record carrier rejection',\n         (r->>'conversation_id')::uuid, (r->>'contact_id')::uuid, $7::jsonb\n  FROM s WHERE (r->>'applied')::boolean\n  RETURNING event_id\n)\nSELECT jsonb_build_object('status', CASE WHEN NOT (s.r->>'applied')::boolean THEN CASE WHEN s.r->>'state' = 'accepted' THEN 'duplicate' ELSE 'in_progress' END\n                                         WHEN $6::boolean THEN 'blocked' ELSE 'failed' END,\n                          'reason', CASE WHEN (s.r->>'applied')::boolean THEN $5::text ELSE 'outcome_superseded' END,\n                          'message_id', s.r->>'message_id', 'provider_sid', NULL, 'retry_at', NULL) AS outcome,\n       (SELECT count(*) FROM led) AS ledger_rows, (SELECT event_id FROM ev) AS event_id, s.r AS settled\nFROM s"
+      },
+      "position": [
+        4680,
+        580
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "a13dc405-86df-54e8-b66f-d999b7e379c3",
+      "name": "Record failed send",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ (() => { const p = $('Apply send policy').first().json; const o = $json; return [p.input.tenant_id, o.message_id, o.dispatch_token, String(o.attempt_id ?? ''), o.reason, `SMS to ${p.input.to} failed after ${o.attempt} attempts (${o.reason})`, $workflow.id, $execution.id, JSON.stringify({ to: p.input.to, purpose: p.input.purpose, business_key: p.input.business_key, http_status: o.http_status, attempts: o.attempt, provider: p.provider })]; })() }}"
+        },
+        "query": "-- Retries are exhausted and every attempt is known not to have taken effect: release the key (fenced by this\n-- claim's token; an accepted key is never changed).\nWITH s AS (\n  SELECT settle_dispatch($1, $2::uuid, $3::uuid, NULLIF($4, '')::bigint, 'failed', NULL, $5) AS r\n), ev AS (\n  INSERT INTO events (tenant_id, client_id, type, summary, workflow_id, execution_id, node, conversation_id, contact_id, payload)\n  SELECT r->>'tenant_id', r->>'client_id', 'sms.failed', $6, $7, $8, 'Record failed send', (r->>'conversation_id')::uuid,\n         (r->>'contact_id')::uuid, $9::jsonb FROM s WHERE (r->>'applied')::boolean\n  RETURNING event_id\n)\nSELECT jsonb_build_object('status', CASE WHEN (s.r->>'applied')::boolean THEN 'failed' ELSE CASE WHEN s.r->>'state' = 'accepted' THEN 'duplicate' ELSE 'in_progress' END END,\n                          'reason', CASE WHEN (s.r->>'applied')::boolean THEN $5::text ELSE 'outcome_superseded' END,\n                          'message_id', s.r->>'message_id', 'provider_sid', NULL, 'retry_at', NULL) AS outcome,\n       (SELECT event_id FROM ev) AS event_id, (s.r->>'applied')::boolean AS recorded, s.r AS settled\nFROM s"
+      },
+      "position": [
+        4680,
+        760
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "7110d735-ca2e-5fc3-9b0c-157bb34976c4",
+      "name": "Report incident",
+      "parameters": {
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ops-error-handler"
+        },
+        "workflowInputs": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "tenant_id",
+              "id": "tenant_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "client_id",
+              "id": "client_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "workflow_id",
+              "id": "workflow_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "workflow_name",
+              "id": "workflow_name",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "execution_id",
+              "id": "execution_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "node",
+              "id": "node",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "message",
+              "id": "message",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "http_code",
+              "id": "http_code",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "detail",
+              "id": "detail",
+              "removed": false,
+              "required": false,
+              "type": "object"
+            }
+          ],
+          "value": {
+            "client_id": "={{ $('Apply send policy').first().json.input.client_id }}",
+            "detail": "={{ { business_key: $('Apply send policy').first().json.input.business_key, attempts: $('Classify carrier response').isExecuted ? $('Classify carrier response').last().json.attempt : 0, outcome: $json.outcome.status } }}",
+            "execution_id": "={{ $execution.id }}",
+            "http_code": "={{ $('Classify carrier response').isExecuted ? String($('Classify carrier response').last().json.http_status) : '' }}",
+            "message": "={{ $json.outcome.reason }}",
+            "node": "={{ $('Apply send policy').first().json.provider === 'ghl' ? 'Send via GHL Conversations' : 'Send via Twilio' }}",
+            "tenant_id": "={{ $('Apply send policy').first().json.input.tenant_id }}",
+            "workflow_id": "={{ $workflow.id }}",
+            "workflow_name": "={{ $workflow.name }}"
+          }
+        }
+      },
+      "position": [
+        5120,
+        850
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2
+    },
+    {
+      "id": "ed7820cb-3b24-54d7-b39d-f5cc8a959f12",
+      "name": "Note: 6. Record the outcome",
+      "parameters": {
+        "color": 7,
+        "content": "## 6. Record the outcome\nEvery outcome goes through `settle_dispatch`: a failure, rejection, unknown or retry applies only under the claim token that made the attempt and from the state it expects; an accepted key is never changed. An acceptance is a fact, so it is recorded whichever claim holds the key (a second one is flagged as a duplicate).\nSent: carrier id, accepted time on both clocks, a ledger `send` row with segments (and cost when the client's rate is configured), a trace event. Rejected: recorded, and a carrier opt-out becomes a local suppression. Retries exhausted with evidence nothing went out: the key is released for a later retry and an incident is reported.",
+        "height": 1070,
+        "width": 660
+      },
+      "position": [
+        4670,
+        0
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "856898a6-96cb-58b9-999f-e8dd4bfb8211",
+      "name": "Build result",
+      "parameters": {
+        "jsCode": "// One result shape whichever path ran (see workflows/workflows.md).\nconst p = $('Apply send policy').first().json;\nconst ran = (name) => {\n  try {\n    return $(name).last().json;\n  } catch {\n    return null;\n  }\n};\nconst recorded = ['Queue held message', 'Record sent message', 'Record carrier rejection', 'Record unknown outcome', 'Record failed send', 'Record held send', 'Record blocked send']\n  .map((name) => ran(name)?.outcome)\n  .find(Boolean);\nlet outcome = recorded;\nif (!outcome) {\n  const claim = ran('Claim business key');\n  const ready = ran('Ready to send?');\n  const existing = claim?.existing ?? p.state.existing_message ?? null;\n  const duplicate = claim?.outcome === 'duplicate' || p.decision.decision === 'duplicate';\n  // Another execution holds the key (or took it over first): the caller tries again later.\n  const reason = duplicate ? 'business_key_already_used' : ready?.action === 'lost' ? ready.reason : 'business_key_in_progress';\n  outcome = { status: duplicate ? 'duplicate' : 'in_progress', reason, message_id: existing?.message_id ?? null, provider_sid: duplicate ? existing?.provider_sid ?? null : null, retry_at: null };\n}\nreturn [{\n  json: {\n    status: outcome.status,\n    reason: outcome.reason ?? null,\n    message_id: outcome.message_id ?? null,\n    provider: p.provider,\n    provider_sid: outcome.provider_sid ?? null,\n    segments: p.decision.sms.segments,\n    encoding: p.decision.sms.encoding,\n    normalised_body: p.decision.sms.normalised_body,\n    retry_at: outcome.retry_at ?? null,\n    queued_outbox_id: outcome.queued_outbox_id ?? null,\n  },\n}];\n"
+      },
+      "position": [
+        5640,
+        400
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "da79d982-cec3-4f20-8f9b-d6bfca9da44a",
+      "name": "Queue for the window?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "09b763c1-53bb-42a9-a2d9-ad90a3ffc65b",
+              "leftValue": "={{ (() => { const p = $('Apply send policy').first().json; return p.input.source_workflow !== 'campaign-outbox-drain' && p.input.purpose !== 'marketing' && Boolean($json.outcome?.retry_at) && Boolean(p.input.contact_id); })() }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        4900,
+        1520
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "1bae9dd6-a326-42af-8a5c-c6dfd60edc16",
+      "name": "Queue held message",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ (() => { const p = $('Apply send policy').first().json; return [p.input.tenant_id, p.input.client_id, p.input.contact_id, p.input.business_key, p.input.purpose === 'transactional' ? 'transactional' : 'conversational', JSON.stringify({ body: p.decision.sms.normalised_body, conversation_id: p.input.conversation_id ?? '', source_workflow: p.input.source_workflow }), $json.outcome.retry_at, p.input.to, p.config.timezone, $workflow.id, $execution.id, p.input.conversation_id ?? '', JSON.stringify($json.outcome)]; })() }}"
+        },
+        "query": "-- A reply held for the window (or a carrier asking to wait) is not dropped: it goes to the outbox, due when it\n-- may next go, and the drain sends it through this workflow again under the same business key.\nWITH q AS (\n  INSERT INTO outbox (tenant_id, client_id, contact_id, business_key, channel, purpose, template, payload, due_at)\n  VALUES ($1, $2, $3::uuid, $4, 'sms', $5, 'held-sms', $6::jsonb, $7::timestamptz)\n  ON CONFLICT (tenant_id, business_key) DO NOTHING\n  RETURNING outbox_id, due_at\n), ev AS (\n  INSERT INTO events (tenant_id, client_id, type, summary, workflow_id, execution_id, node, conversation_id, contact_id, payload)\n  SELECT $1, $2, 'sms.queued', left(format('Held SMS to %s queued for %s', $8::text, to_char(q.due_at AT TIME ZONE $9, 'Dy DD Mon HH24:MI')), 200),\n         $10, $11, 'Queue held message', NULLIF($12, '')::uuid, $3::uuid,\n         jsonb_build_object('outbox_id', q.outbox_id, 'due_at', q.due_at, 'business_key', $4::text, 'to', $8::text)\n  FROM q\n  RETURNING 1\n)\nSELECT (SELECT outbox_id FROM q) AS outbox_id,\n       $13::jsonb || jsonb_build_object('queued_outbox_id', (SELECT outbox_id FROM q)) AS outcome"
+      },
+      "position": [
+        5120,
+        1520
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "6c04a711-f2c0-4cb8-a846-87f83a088d19",
+      "name": "Claim outcome",
+      "parameters": {
+        "options": {},
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "fa71609c-cb18-43cb-b59f-8eceaea4955b",
+                    "leftValue": "={{ $json.outcome }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "claimed"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "outputKey": "claimed",
+              "renameOutput": true
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "95836d98-be8a-4f39-b309-9e5d7c16d78d",
+                    "leftValue": "={{ $json.outcome }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "duplicate"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "outputKey": "duplicate",
+              "renameOutput": true
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "d1b988c9-145d-463b-a269-decbaef8c140",
+                    "leftValue": "={{ $json.outcome }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "in_progress"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "outputKey": "in_progress",
+              "renameOutput": true
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "cfbe7b70-4906-4c2d-9d5b-3482d3d48264",
+                    "leftValue": "={{ $json.outcome }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "reconcile"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "outputKey": "reconcile",
+              "renameOutput": true
+            }
+          ]
+        }
+      },
+      "position": [
+        2060,
+        400
+      ],
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "9704f33a-4aea-4c0c-a676-23ab2d6dc298",
+      "name": "Begin dispatch",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ (() => { const p = $('Apply send policy').first().json; const c = $('Claim business key').last().json; return [p.input.tenant_id, c.message_id, c.dispatch_token, p.input.purpose, String(p.input.outbox_id ?? ''), String(p.input.lease_token ?? ''), p.input.to, String(p.input.turn_token ?? '')]; })() }}"
+        },
+        "query": "-- Immediately before each carrier attempt: take the contact's fence, re-read the claim token, the outbox lease\n-- (for campaign touches), the conversation turn's ownership (agent replies), suppression and consent as of now,\n-- record the attempt (the exact body and number handed to the carrier) and mark it in flight. An opt-out for\n-- this contact waits until the attempt has an answer (see db/migrations/0005_send_attempts.sql).\nSELECT begin_dispatch($1, $2::uuid, $3::uuid, $4, NULLIF($5, '')::bigint, NULLIF($6, '')::uuid, 25, $7,\n                      NULLIF($8, '')::uuid)\n       || jsonb_build_object('message_id', $2::text, 'dispatch_token', $3::text) AS gate"
+      },
+      "position": [
+        2300,
+        400
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "3567023b-dcdc-4f6c-a61c-6840946eacf9",
+      "name": "Ready to send?",
+      "parameters": {
+        "jsCode": "// <library send-window> checkSendWindow, recipientTimezone, generated from src/code-nodes/send-window.ts (tested in tests/code-nodes/send-window.test.ts). Edit there, then run npm run code-nodes:sync.\n\n/** IANA timezone for each Australian state and territory (capital city zones). */\nconst STATE_TIMEZONES = {\n  NSW: 'Australia/Sydney',\n  ACT: 'Australia/Sydney',\n  VIC: 'Australia/Melbourne',\n  TAS: 'Australia/Hobart',\n  QLD: 'Australia/Brisbane',\n  SA: 'Australia/Adelaide',\n  NT: 'Australia/Darwin',\n  WA: 'Australia/Perth',\n};\n\n/** The contact's own timezone if stored, else the one implied by their state, else null (unknown). */\nfunction recipientTimezone(contact\n\n ) {\n  if (contact.timezone) return contact.timezone;\n  if (contact.state && STATE_TIMEZONES[contact.state]) return STATE_TIMEZONES[contact.state] ?? null;\n  return null;\n}\n\nconst WEEKDAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];\n\n/** Wall-clock date, weekday and minutes since midnight of an instant in a timezone. */\nfunction localTime(at, timezone) {\n  const parts = new Intl.DateTimeFormat('en-US', {\n    timeZone: timezone,\n    year: 'numeric',\n    month: '2-digit',\n    day: '2-digit',\n    hour: '2-digit',\n    minute: '2-digit',\n    hourCycle: 'h23',\n  }).formatToParts(at);\n  const get = (type) => Number(parts.find((p) => p.type === type)?.value);\n  const year = get('year');\n  const month = get('month');\n  const day = get('day');\n  const weekday = WEEKDAYS[new Date(Date.UTC(year, month - 1, day)).getUTCDay()];\n  return { year, month, day, weekday, minutes: get('hour') * 60 + get('minute') };\n}\n\nfunction offsetMs(at, timezone) {\n  const t = localTime(at, timezone);\n  const asUtc = Date.UTC(t.year, t.month - 1, t.day, Math.floor(t.minutes / 60), t.minutes % 60);\n  return asUtc - Math.floor(at.getTime() / 60000) * 60000;\n}\n\n/** The instant at which the wall clock in `timezone` shows the given date and time. */\nfunction zonedTimeToUtc(\n  year,\n  month,\n  day,\n  minutes,\n  timezone,\n) {\n  const guess = Date.UTC(year, month - 1, day, Math.floor(minutes / 60), minutes % 60);\n  let at = new Date(guess - offsetMs(new Date(guess), timezone));\n  // A second pass settles instants near a daylight-saving change.\n  at = new Date(guess - offsetMs(at, timezone));\n  return at;\n}\n\nfunction hhmmToMinutes(hhmm) {\n  const [h, m] = hhmm.split(':').map(Number);\n  return (h ?? 0) * 60 + (m ?? 0);\n}\n\n/** Is `now` inside the window (start inclusive, end exclusive) in `timezone`? If not, when does it open? */\nfunction checkSendWindow(now, timezone, window) {\n  const at = typeof now === 'string' ? new Date(now) : now;\n  const local = localTime(at, timezone);\n  const start = hhmmToMinutes(window.start);\n  const end = hhmmToMinutes(window.end);\n  const pad = (n) => String(n).padStart(2, '0');\n  const localLabel = `${local.weekday} ${pad(Math.floor(local.minutes / 60))}:${pad(local.minutes % 60)} ${timezone}`;\n  if (window.days.includes(local.weekday) && local.minutes >= start && local.minutes < end) {\n    return { open: true, next_open_at: null, local_time: localLabel };\n  }\n  for (let offset = 0; offset <= 7; offset += 1) {\n    const date = new Date(Date.UTC(local.year, local.month - 1, local.day + offset));\n    const weekday = WEEKDAYS[date.getUTCDay()];\n    if (!window.days.includes(weekday)) continue;\n    if (offset === 0 && local.minutes >= start) continue;\n    const opens = zonedTimeToUtc(\n      date.getUTCFullYear(),\n      date.getUTCMonth() + 1,\n      date.getUTCDate(),\n      start,\n      timezone,\n    );\n    return { open: false, next_open_at: opens.toISOString(), local_time: localLabel };\n  }\n  return { open: false, next_open_at: null, local_time: localLabel };\n}\n\n// </library>\n\n// The fence said yes (or why not). The window is checked again on the business clock as of this attempt,\n// so a retry that waited past the window's end is held, not sent.\nconst g = $json.gate;\nconst p = $('Apply send policy').first().json;\nlet action = 'send';\nlet reason = null;\nlet retry_at = null;\nlet timezone = p.decision.timezone;\nlet local_time = p.decision.local_time;\nif (!g.ok) {\n  action = ['claim_lost', 'outbox_lease_lost', 'turn_lost'].includes(g.reason) ? 'lost' : 'blocked';\n  reason = g.reason;\n} else if (p.input.purpose !== 'emergency') {\n  timezone = recipientTimezone(p.state.contact ?? {}) ?? p.config.timezone;\n  const win = p.input.purpose === 'marketing' ? p.config.hours.reactivation : p.config.hours.conversational;\n  const check = checkSendWindow(g.business_now, timezone, win);\n  local_time = check.local_time;\n  if (!check.open) {\n    action = 'held';\n    reason = 'outside_window';\n    retry_at = check.next_open_at;\n  }\n}\nreturn [{ json: { action, reason, retry_at, timezone, local_time, message_id: g.message_id, dispatch_token: g.dispatch_token, attempt: Number(g.attempt ?? 0), attempt_id: g.attempt_id ?? null, business_now: g.business_now } }];\n"
+      },
+      "position": [
+        2520,
+        400
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "7dd3ae1e-462e-485d-ba7c-099ec5c47672",
+      "name": "Dispatch decision",
+      "parameters": {
+        "options": {},
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "8126b3e2-4628-4b82-8688-339ab9bc68af",
+                    "leftValue": "={{ $json.action }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "send"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "outputKey": "send",
+              "renameOutput": true
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "7c5fbe08-1fea-4ae0-8b03-0183e7f4fde2",
+                    "leftValue": "={{ $json.action }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "held"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "outputKey": "held",
+              "renameOutput": true
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "b223071a-2806-4279-a2c4-fe485ec9bbf7",
+                    "leftValue": "={{ $json.action }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "blocked"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "outputKey": "blocked",
+              "renameOutput": true
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "872a620e-ec51-4d50-b844-31936f9af6f3",
+                    "leftValue": "={{ $json.action }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "lost"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "outputKey": "lost",
+              "renameOutput": true
+            }
+          ]
+        }
+      },
+      "position": [
+        2740,
+        400
+      ],
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "8c1335b2-3afb-4519-a084-50b93f92020e",
+      "name": "Release for the window",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('Apply send policy').first().json.input.tenant_id, $json.message_id, $json.dispatch_token, String($json.attempt_id ?? ''), $json.reason, $json.retry_at ?? '', $json.timezone ?? '', $json.local_time ?? ''] }}"
+        },
+        "query": "-- The window closed between the claim and the attempt: nothing went out, the claim is given up.\nWITH s AS (\n  SELECT settle_dispatch($1, $2::uuid, $3::uuid, NULLIF($4, '')::bigint, 'released', NULL, $5) AS r\n)\nSELECT s.r->>'message_id' AS message_id, $5::text AS reason, NULLIF($6, '') AS retry_at, $7::text AS timezone,\n       $8::text AS local_time\nFROM s"
+      },
+      "position": [
+        2960,
+        560
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "d67e3c9e-b860-49ba-bf81-8d35842d86b6",
+      "name": "Release for retry",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('Apply send policy').first().json.input.tenant_id, $json.message_id, $json.dispatch_token, $json.attempt_id ?? '', $json.retry_after_ms, $json.attempt_outcome] }}"
+        },
+        "query": "-- A retry is due: the key stays with this claim (retry_wait) until the next attempt begins.\nWITH s AS (\n  SELECT settle_dispatch($1, $2::uuid, $3::uuid, NULLIF($4, '')::bigint, 'retry_wait', NULL, NULL, $5::int, $6) AS r\n)\nSELECT s.r->>'message_id' AS message_id, $5::int AS retry_after_ms FROM s"
+      },
+      "position": [
+        4200,
+        560
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "36703d81-fc01-4c28-8010-9f6b5b4f20bb",
+      "name": "Release for later",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('Apply send policy').first().json.input.tenant_id, $json.message_id, $json.dispatch_token, String($json.attempt_id ?? ''), $json.reason, $json.business_now, Math.round($json.retry_after_ms)] }}"
+        },
+        "query": "-- The carrier asked for a longer wait than an execution should sit out: nothing went out, the claim is given up\n-- and the caller re-queues it for then.\nWITH s AS (\n  SELECT settle_dispatch($1, $2::uuid, $3::uuid, NULLIF($4, '')::bigint, 'released', NULL, $5) AS r\n)\nSELECT s.r->>'message_id' AS message_id, $5::text AS reason,\n       to_char(($6::timestamptz + make_interval(secs => $7::numeric / 1000)) AT TIME ZONE 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"') AS retry_at\nFROM s"
+      },
+      "position": [
+        3980,
+        220
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "411c5153-3407-44e3-b47e-95c621adc8ce",
+      "name": "Look up the earlier attempt",
+      "parameters": {
+        "options": {},
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "071b44bb-ee18-4c13-ab6b-13e109916ad5",
+                    "leftValue": "={{ $('Apply send policy').first().json.provider }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "ghl"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "outputKey": "ghl",
+              "renameOutput": true
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "d8eea2e5-510c-48a0-a5dc-d48f86300107",
+                    "leftValue": "={{ $('Apply send policy').first().json.provider }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "twilio"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "outputKey": "twilio",
+              "renameOutput": true
+            }
+          ]
+        }
+      },
+      "position": [
+        2560,
+        1080
+      ],
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2
+    },
+    {
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "cred-ghl",
+          "name": "GoHighLevel private integration"
+        }
+      },
+      "id": "0e7c9236-48ae-418f-b0b5-ed23c1f92070",
+      "name": "Find GHL conversation",
+      "notes": "Errors use the regular output: a failed lookup is unknown",
+      "notesInFlow": true,
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-04-15"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "x-backburner-tenant",
+              "value": "={{ $('When called by another workflow').first().json.tenant_id }}"
+            }
+          ]
+        },
+        "method": "GET",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          },
+          "timeout": 15000
+        },
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "locationId",
+              "value": "={{ $('Apply send policy').first().json.config.ghl_location_id }}"
+            },
+            {
+              "name": "contactId",
+              "value": "={{ ($('Remember GHL contact').isExecuted ? $('Remember GHL contact').first().json.ghl_contact_id : $('Apply send policy').first().json.state.ghl_contact_id) || 'none' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "sendQuery": true,
+        "url": "={{ $('Apply send policy').first().json.config.settings.vendor_base_urls.ghl }}/conversations/search"
+      },
+      "position": [
+        2780,
+        980
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2
+    },
+    {
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "cred-ghl",
+          "name": "GoHighLevel private integration"
+        }
+      },
+      "id": "a3bb35fb-9af8-4507-a8c3-93bd21e4d6a5",
+      "name": "Fetch GHL messages",
+      "notes": "Errors use the regular output: a failed lookup is unknown",
+      "notesInFlow": true,
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-04-15"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "x-backburner-tenant",
+              "value": "={{ $('When called by another workflow').first().json.tenant_id }}"
+            }
+          ]
+        },
+        "method": "GET",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          },
+          "timeout": 15000
+        },
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "limit",
+              "value": "50"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "sendQuery": true,
+        "url": "={{ $('Apply send policy').first().json.config.settings.vendor_base_urls.ghl }}/conversations/{{ $json.body?.conversations?.[0]?.id ?? 'none' }}/messages"
+      },
+      "position": [
+        3140,
+        980
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2
+    },
+    {
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "cred-twilio",
+          "name": "Twilio account"
+        }
+      },
+      "id": "b187ff8e-349f-49c8-b030-f2699ad488ba",
+      "name": "Fetch Twilio messages",
+      "notes": "Errors use the regular output: a failed lookup is unknown",
+      "notesInFlow": true,
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "x-backburner-tenant",
+              "value": "={{ $('When called by another workflow').first().json.tenant_id }}"
+            }
+          ]
+        },
+        "method": "GET",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          },
+          "timeout": 15000
+        },
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "To",
+              "value": "={{ $('Apply send policy').first().json.input.to }}"
+            },
+            {
+              "name": "From",
+              "value": "={{ $('Apply send policy').first().json.config.sms_number }}"
+            },
+            {
+              "name": "PageSize",
+              "value": "50"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "sendQuery": true,
+        "url": "={{ $('Apply send policy').first().json.config.settings.vendor_base_urls.twilio }}/2010-04-01/Accounts/{{ $('Apply send policy').first().json.config.settings.twilio_account_sid }}/Messages.json"
+      },
+      "position": [
+        3140,
+        1180
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2
+    },
+    {
+      "id": "01aa0cc1-a4b2-4251-b051-990a9235062c",
+      "name": "Match provider record",
+      "parameters": {
+        "jsCode": "// <library carrier> reconcileSend, generated from src/code-nodes/carrier.ts (tested in tests/code-nodes/carrier.test.ts). Edit there, then run npm run code-nodes:sync.\n\nfunction asObject(body) {\n  if (body && typeof body === 'object') return body;\n  if (typeof body === 'string') {\n    try {\n      const parsed = JSON.parse(body);\n      return parsed && typeof parsed === 'object' ? parsed : {};\n    } catch {\n      return {};\n    }\n  }\n  return {};\n}\n\n/**\n * Outbound messages from a provider lookup: GHL `GET /conversations/{id}/messages` ({ messages: { messages } })\n * or Twilio `GET .../Messages.json?To=&From=` ({ messages }).\n */\nfunction providerMessages(\n  provider,\n  response,\n) {\n  const status = Number(response.statusCode);\n  if (!(status >= 200 && status < 300)) return null;\n  const body = asObject(response.body);\n  if (provider === 'ghl') {\n    const page = body.messages;\n    const list = page && typeof page === 'object' ? (page).messages : undefined;\n    if (!Array.isArray(list)) return null;\n    return list.map((m) => ({\n      id: String(m.id ?? ''),\n      to: m.toNumber ?? m.to ?? null,\n      body: String(m.body ?? ''),\n      at: m.dateAdded ?? null,\n      outbound: m.direction === 'outbound',\n    }));\n  }\n  const list = body.messages;\n  if (!Array.isArray(list)) return null;\n  return list.map((m) => ({\n    id: String(m.sid ?? ''),\n    to: m.to ?? null,\n    body: String(m.body ?? ''),\n    at: m.date_created ?? null,\n    outbound: String(m.direction ?? '').startsWith('outbound'),\n  }));\n}\n\n/**\n * Did one of a message's unanswered attempts reach the provider? Each attempt is matched on what it actually\n * handed over (its own body and recipient, from send_attempts), never on the text of the call doing the\n * lookup: a retry whose wording changed must still recognise the original. A provider message matches when it\n * is outbound, not already recorded against another message, has an attempt's body and recipient, and was\n * created no earlier than that attempt began (less a minute of clock skew).\n *\n * The answer is only `not_found` when the lookup is conclusive: the provider answered, and the page it\n * returned reaches back past the earliest attempt (a full page of newer messages could hide it). Anything\n * else is `inconclusive`, and the caller must treat the outcome as unknown (no resend).\n */\nfunction reconcileSend(\n  provider,\n  lookup,\n  expected\n\n   ,\n) {\n  const none = { attempt_id: null, provider_sid: null };\n  if (provider === 'ghl' && expected.contactKnown === false) {\n    return { result: 'inconclusive', ...none, reason: 'provider_contact_unknown' };\n  }\n  const skew = expected.skewMs ?? 60_000;\n  const attempts = expected.attempts.filter((a) => a && typeof a.body === 'string');\n  if (attempts.length === 0) return { result: 'inconclusive', ...none, reason: 'no_attempt_on_record' };\n  if (provider === 'ghl' && lookup.search) {\n    const status = Number(lookup.search.statusCode);\n    if (!(status >= 200 && status < 300))\n      return { result: 'inconclusive', ...none, reason: 'provider_lookup_failed' };\n    const conversations = asObject(lookup.search.body).conversations;\n    if (!Array.isArray(conversations))\n      return { result: 'inconclusive', ...none, reason: 'provider_lookup_failed' };\n    // GHL files every outbound SMS under the contact's conversation: no conversation, no message.\n    if (conversations.length === 0) return { result: 'not_found', ...none };\n  }\n  const list = lookup.messages ? providerMessages(provider, lookup.messages) : null;\n  if (!list) return { result: 'inconclusive', ...none, reason: 'provider_lookup_failed' };\n  const known = new Set(expected.knownIds.map(String));\n  const startOf = (a) => {\n    const ms = Date.parse(String(a.started_business_at ?? a.started_at ?? ''));\n    return Number.isNaN(ms) ? Number.NEGATIVE_INFINITY : ms;\n  };\n  for (const m of list) {\n    if (!m.outbound || !m.id || known.has(m.id)) continue;\n    const at = m.at ? Date.parse(m.at) : Number.NaN;\n    const hit = attempts.find(\n      (a) =>\n        m.body.trim() === a.body.trim() &&\n        (!m.to || m.to === (a.recipient ?? expected.to)) &&\n        (Number.isNaN(at) || at >= startOf(a) - skew),\n    );\n    if (hit) return { result: 'found', attempt_id: hit.attempt_id, provider_sid: m.id };\n  }\n  // A full page whose every message is newer than the earliest attempt may not reach back far enough.\n  const pageSize = expected.pageSize ?? 50;\n  const earliest = Math.min(...attempts.map(startOf));\n  const times = list.map((m) => (m.at ? Date.parse(m.at) : Number.NaN));\n  if (list.length >= pageSize && times.every((t) => !Number.isNaN(t) && t >= earliest - skew)) {\n    return { result: 'inconclusive', ...none, reason: 'lookup_page_incomplete' };\n  }\n  return { result: 'not_found', ...none };\n}\n\n// </library>\n\nconst p = $('Apply send policy').first().json;\nconst attemptStage = $('Classify carrier response').isExecuted;\nconst last = attemptStage ? $('Classify carrier response').last().json : null;\nconst rec = $('Load attempts to reconcile').last().json;\nconst search = p.provider === 'ghl' && $('Find GHL conversation').isExecuted ? $('Find GHL conversation').last().json : null;\n// Matched on what each attempt actually handed over (send_attempts), never on this call's text.\nconst result = reconcileSend(p.provider, { search, messages: $input.first().json }, {\n  to: p.input.to,\n  attempts: rec.attempts ?? [],\n  knownIds: (p.state.known_provider_ids ?? []).map(String),\n  contactKnown: Boolean($('Remember GHL contact').isExecuted ? $('Remember GHL contact').first().json.ghl_contact_id : p.state.ghl_contact_id),\n});\nconst attempt = attemptStage ? last.attempt : Number(rec.dispatch_attempts ?? 0);\nlet route;\nif (result.result === 'found') route = 'found';\nelse if (result.result === 'inconclusive') route = 'unknown';\nelse if (!attemptStage) route = 'take_over';\nelse route = attempt < p.max_attempts ? 'retry' : 'failed';\nreturn [{ json: {\n  route,\n  stage: 'reconcile',\n  provider_sid: result.provider_sid,\n  attempt_id: result.attempt_id ?? (attemptStage ? last.attempt_id : null),\n  message_id: rec.message_id,\n  // Outcomes are written under the token of the claim that made the attempt (fenced in settle_dispatch).\n  dispatch_token: attemptStage ? last.dispatch_token : rec.dispatch_token,\n  attempt,\n  max_attempts: p.max_attempts,\n  http_status: Number($input.first().json.statusCode ?? 0),\n  reason: result.result === 'found' ? null : result.result === 'inconclusive' ? result.reason : route === 'failed' ? `${last.reason}_retries_exhausted` : attemptStage ? `${last.reason}_not_at_provider` : 'earlier_attempt_not_at_provider',\n  retry_after_ms: attemptStage ? last.retry_after_ms : 0,\n  business_now: attemptStage ? last.business_now : null,\n} }];\n"
+      },
+      "position": [
+        3360,
+        1080
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "2e4a0ab4-3bd9-426b-9c30-f19b00b3ae73",
+      "name": "Reconciled?",
+      "parameters": {
+        "options": {},
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "b420e814-d434-4f31-a30d-21e36ada2224",
+                    "leftValue": "={{ $json.route }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "found"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "outputKey": "found",
+              "renameOutput": true
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "bd3a05da-c482-4591-b7a7-dd0d7da1ba70",
+                    "leftValue": "={{ $json.route }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "retry"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "outputKey": "retry",
+              "renameOutput": true
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "98f065db-a118-438a-ba95-18bc48d3aae6",
+                    "leftValue": "={{ $json.route }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "take_over"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "outputKey": "take_over",
+              "renameOutput": true
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "89046eba-bc70-4f82-a8aa-d1b9c54c80c1",
+                    "leftValue": "={{ $json.route }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "failed"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "outputKey": "failed",
+              "renameOutput": true
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "29e88dd3-5789-4909-80bf-599b8fd653b4",
+                    "leftValue": "={{ $json.route }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "unknown"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "outputKey": "unknown",
+              "renameOutput": true
+            }
+          ]
+        }
+      },
+      "position": [
+        3580,
+        1080
+      ],
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "7dece580-fd79-45bb-af7a-c7ec9a3d655d",
+      "name": "Record unknown outcome",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ (() => { const p = $('Apply send policy').first().json; return [p.input.tenant_id, $json.message_id, $json.dispatch_token ?? '', String($json.attempt_id ?? ''), $json.reason, `SMS to ${p.input.to}: outcome unknown (${$json.reason}); not resent`, $workflow.id, $execution.id, JSON.stringify({ to: p.input.to, business_key: p.input.business_key, provider: p.provider })]; })() }}"
+        },
+        "query": "-- Neither the carrier's answer nor a lookup settled it. The key stays taken, so nothing resends it; a person\n-- checks the provider's log. Fenced by this claim's token: a newer claim's result is left alone.\nWITH s AS (\n  SELECT settle_dispatch($1, $2::uuid, $3::uuid, NULLIF($4, '')::bigint, 'unknown', NULL, $5) AS r\n), ev AS (\n  INSERT INTO events (tenant_id, client_id, type, summary, workflow_id, execution_id, node, conversation_id, contact_id, payload)\n  SELECT r->>'tenant_id', r->>'client_id', 'sms.unknown', $6, $7, $8, 'Record unknown outcome', (r->>'conversation_id')::uuid,\n         (r->>'contact_id')::uuid, $9::jsonb FROM s WHERE (r->>'applied')::boolean\n  RETURNING event_id\n)\nSELECT jsonb_build_object('status', CASE WHEN (s.r->>'applied')::boolean THEN 'unknown' ELSE CASE WHEN s.r->>'state' = 'accepted' THEN 'duplicate' ELSE 'in_progress' END END,\n                          'reason', CASE WHEN (s.r->>'applied')::boolean THEN $5::text ELSE 'outcome_superseded' END,\n                          'message_id', s.r->>'message_id', 'provider_sid', NULL, 'retry_at', NULL) AS outcome,\n       (SELECT event_id FROM ev) AS event_id, (s.r->>'applied')::boolean AS recorded, s.r AS settled\nFROM s"
+      },
+      "position": [
+        4680,
+        940
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "5cbbcdb6-2c9b-4c7d-9e2e-42278134e18a",
+      "name": "Note: 7. One result",
+      "parameters": {
+        "color": 7,
+        "content": "## 7. One result\nWhichever path ran, the caller gets the same shape.",
+        "height": 370,
+        "width": 220
+      },
+      "position": [
+        5630,
+        160
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "25f53c32-e927-46b3-b733-a644e70de0ac",
+      "name": "Load attempts to reconcile",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('Apply send policy').first().json.input.tenant_id, $('Classify carrier response').isExecuted ? $('Classify carrier response').last().json.message_id : (($('Claim business key').isExecuted ? $('Claim business key').last().json.existing?.message_id : null) ?? $('Apply send policy').first().json.state.existing_message?.message_id)] }}"
+        },
+        "query": "-- Every attempt of this message that may have reached the provider (or did), with exactly what it handed over.\n-- A row from before attempts were recorded stands in for its own single attempt.\nSELECT m.message_id, m.dispatch_token, m.dispatch_attempts,\n       CASE WHEN count(a.attempt_id) > 0\n            THEN jsonb_agg(jsonb_build_object('attempt_id', a.attempt_id, 'recipient', a.recipient, 'body', a.body,\n                                              'started_business_at', a.started_business_at, 'started_at', a.started_at)\n                           ORDER BY a.attempt_id) FILTER (WHERE a.attempt_id IS NOT NULL)\n            WHEN NOT EXISTS (SELECT 1 FROM send_attempts x WHERE x.message_id = m.message_id)\n            THEN jsonb_build_array(jsonb_build_object('attempt_id', NULL, 'recipient', NULL, 'body', m.body,\n                                   'started_business_at', coalesce(m.dispatched_business_at, m.created_at)))\n            ELSE '[]'::jsonb END AS attempts\nFROM messages m\nLEFT JOIN send_attempts a ON a.message_id = m.message_id AND a.outcome IN ('in_flight', 'unknown', 'not_at_provider', 'accepted')\nWHERE m.tenant_id = $1 AND m.message_id = $2::uuid\nGROUP BY m.message_id"
+      },
+      "position": [
+        2340,
+        1080
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "2ff86a3e-8ed5-404c-a774-9c3a6774ae5c",
+      "name": "Recorded by this claim?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "4c7b2a64-31f2-4f0e-9a36-2b1a1f5d7e01",
+              "leftValue": "={{ $json.recorded === true }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        4900,
+        850
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "id": "8fb7ef5d-6b71-5500-92dd-cbbb600daaf2",
+      "name": "Note: 4a. Carrier call",
+      "parameters": {
+        "color": 6,
+        "content": "### 4a. Carrier call\nBoth HTTP calls keep the regular output on error, so a timeout or a 5xx reaches **Classify carrier response** as an answer instead of failing the execution. Accepted, rejected and failed are recorded (6). A 429 goes to the retry lane. A timeout, 5xx or 409 is **unknown** and goes to reconciliation (5): the provider is asked before anything is resent. Twilio 21610 suppresses locally.\nAny other node that fails stops the execution, and the error workflow (`ops-error-handler`) opens an incident.",
+        "height": 730,
+        "width": 780
+      },
+      "position": [
+        3090,
+        0
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "ba4197bb-ee24-5509-83c1-36a7e6115446",
+      "name": "Note: 4b. Retry",
+      "parameters": {
+        "color": 6,
+        "content": "### 4b. Retry\nA 429, or a lookup that finds no trace of the attempt, is logged; the claim waits in `retry_wait` for the Retry-After (or the backoff), then the next attempt goes back through **Begin dispatch** and its fence. A wait over 30 s is not sat out here: **Release for later** gives the claim up and the message is queued in the outbox for then.",
+        "height": 730,
+        "width": 750
+      },
+      "position": [
+        3880,
+        0
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    }
+  ],
+  "settings": {
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": "ops-error-handler",
+    "executionOrder": "v1",
+    "saveManualExecutions": true
+  },
+  "tags": []
+}

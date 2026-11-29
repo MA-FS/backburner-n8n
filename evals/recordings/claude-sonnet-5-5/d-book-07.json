@@ -1,0 +1,95 @@
+{
+  "case_id": "d-book-07",
+  "model": "claude-sonnet-5-5",
+  "recorded_at": "2026-11-29T16:00:22.635Z",
+  "calls": [
+    {
+      "turn": 1,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "0ddb862bf3506294",
+      "latency_ms": 2894,
+      "response": {
+        "model": "claude-sonnet-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQS4gkKEAgUGAI4AUIIdGhpbmtpbmcSDAAL51QisJTRuunKOxoMO1+nThMEQCc7hk0WIjAv6yuNLmHMhWDlSlhLgK7LnSc574HTRl/UA1gjnY2/SC1pbY3IyZhyp4alJPhaIg0q/wjtpPINoZdM4vmWQtG/hYWRXNfT69aTzqmqx1eUVS/tZ2KijyleMMfc61IXURnD6vvN1HhvDMP8/1nPhkiOqJ3sv/mZJWTPA9eClbmGRNz05KO26VBc8KaDWIVnw2QhV5RtTQtiBgU/FJaYT4xvxfoZRc9oDzVL3HCvGEw3qopTAITFPXVmA8W6znHxxz/ocz2eliKvSD1xRWO2mnEs1ueltbkAhoXY0sSbnATIURepUZ06DRSh/jT+ZPK5wzB8la5Z9CNIshFUseAddcIazeWlsANuTs3LCsCyqYxklvf5lxZnEBchk7Lqj4XcPTuUjoYyjGP9yyp5bYmTnrn6sn9LP4B0J605B7iMlHWoVfsaIVF7PCA/l2KYTcNblRyLT/FAwZ/kX/FwCp5q4h4OTYKYbuZ2+gcNWaYk6Ql5O35SBGUKf2bwKa5fKgiJaz20xvxz3OBehZbjeVy+6urJ7+ALmKaDB8iUqxZZAE9u8Qnp5wRZaf/ierYTNFhw9ebWfnW9RkjGEJlBRsUSQAxNe/PpcZLvvf7JRYH/cg9Mv7PSLBFtodOxH/YydKTXIzsAksinOb6bN1m1Ov562nwL8JBIg8CQlX0E1G4UCEe2BIeUpGWDpWKLvq7kMiduMdJsYY++R1n2thmdRjlUYgg+GCbLPJ78GPC+C1kZZgea0o4LLPDLiPUiSGwQpPhEFNtvsvdJi5z/zR+zxzDDDv7bvixcel3d0RCd0YL9Kg7luvs9UHdMbU71qPnJBTTaTK3Dbav3cr8st+KhiJ8Ut6U0bZsNqQZyU1aHLhSHHAVFLerFAz+wbfu0oUR2OO3wv0I+e4DpR1dXIhfS7JubSdXSnjJvtRpJQHDBPicHrfuVPVKph1PirROSQ1lSB5TXQCxfcQ25BTJ/4RiiSZraE50jglUKHVMZoAZkeyL3QcMr7Aab9EkGxWFrYLrW7e0Ee95qMyfnwWGEJXlmf5bx+NBdmfHJ0NhBbj/aaYWHFj+NZZiyFRuX3ggLdexCYQ6LU4/bTwDSFXF62q7waDcGLCMitgvkX1yHLAGHVZ9Ob42+YfdxL81Dg0WoBTG7/chmIwAZ+Q7yXCwBXGrRzPf7UFNoGVV8HuLu0iRkRLA3y0ZL779u/QFIBzeS9/ZyhAzD248nlwSL162iS5/y1y/MMyMHGnVata8MAUcFAihlWngo2xieJLZKlAnccBy2QybmK58ftqUvEQ1GewLUbIvZwEHgIRCYMROi/YHy/RL3en5J4a/ZoxvnkrLJHoeoY0Et6SpzdRpehynq6PdvFStXfUNeFHoiRZ0X+BJ3/2+3cvOe16uD12ZUG49nGlqhv8WCD6N5NHdkQr1H5ZmKkpny2eSilmPxG08wuJpdhEf+5rLjv6x5IkbRL/jSbnU+/caGGkLqIqWToh734MJ+MWyC2RDvHz9YQcb2AsBokQKZHrGH+UNeFTFC/s/LGU51YIVGy7BfS/DDchlcUYXwgKmbkEv/3LbiE83iqX+18k8nxr0v7Xbb2PUqcAUO2PLsPFaNU5W5jxgB"
+          },
+          {
+            "type": "text",
+            "text": "{\"reply\": \"Hi, Sam here, the clinic's automated assistant. Yes, I can book that. Have you been to Quandong Street Dental before, and what days or times suit you?\", \"fields\": {}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2291,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 302,
+          "output_tokens_details": {
+            "thinking_tokens": 232
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    },
+    {
+      "turn": 2,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "092bd4931e5dc9e3",
+      "latency_ms": 5778,
+      "response": {
+        "model": "claude-sonnet-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQS7xAKEAgUGAI4AUIIdGhpbmtpbmcSDAK2/OKfQOpieHyaCBoM7wQMDecyCIxWQ8P+IjAzJ2avp11NRsYbTuhU1sM/10rXrQIM55u29aV/5A0t84lXDZQ0at/fEG7UICGmIDAqjBAuU++daHxwrt81HkTRrvtqRkFAzGfIgO2DmHGseesnWkH5dttKIDCyrNoQuRl+Giu8+ZbdYxLiO84naO0BlNaRtml7kgltEL1T/cbxY5+VUsq78ucv3ud+wsJGbRPgsrqDGUAWDUQdkgYDWKPddxv8vA85qlr9RAzyJ1BWCXuEjCjTcLTuBZ05zNPnaJal64eD7T2X/qhQxjMY8Y8/yinf9flXQ9j8OXgn3KlAy71EZ7c1v1jhJ/MTdqpqMRhD1y9mRTbFEtz33HM6xfmo8h71suzTeSanU1xtXW0nU30ePGK+AtKnYEXGQCEaLhMYcYCjvNZL0PZaAxtawVBVu/YIq0am5u1/VexA8vEv8kmEqaOpMQb8PKb2NzHdbEjyiSYJoczu5OAc4H3LXswJUAEc5Puci+34VRHiXfE0Iq2wSmILItpPqBpBXL1w1cI3RnJ6km6NTINBbFVZqLZsvcpS2TcFycWCAAXnYIoJT3dvwCrfZE7K8GRsKTMs9M2FH4OaI0jVkn4My0R6P+pNnA7H4TU8tmDVtZm2o0BIuRMWiBGtOs3yb8768/bLRUe7dDZ9d7Yuhfe7nAZGrCK7qAxnhkoks3WrNJnHLcTnf4PEDUjMl0wHUo5+jZuFLUcYNcp+LcdGFmFLVBx/uzkVL9HYdAlrgU3j0vb9IDvmr9ZRars0YTMX/lMnai9ZFvVB3kzx+Gw11S5SHbXV3iEd1x3gwkpKvwJqGSu5ylLpBAFGBqfX2z4FjYPa8wJdIBLlSxXn14Kuk4/ygdKN+tUQjpha839S6VKyRiBZIK+/hgxbK0XWyHx3/gGpRuE6G9YmnF9DORj33BnufpOBlJx0bYd49mOSbY1DItbFeNJ6D1IZBT8xPgNtla/v5Pg4tTzjfrXLyLZ2C9odDFtWWcc4wG5WRU2S8CcSEV18NRzEUo4cffiiTE4VFj35bJKmrD0p4BGbm09Nfut1FwL1AEA9dw43S0ldT0AqWt6jbtmJjnrGqRF3sjcppw81IXroq1zU2s5IQrxNZ3re6bT6TwlZ++bCZ7aiFg4jFJ1B2N3qzmqSP0fDTrTWNlzJWtoOmNbbJUeWfWhoxQYxiAmHjsGB7EllrfmCTVFdKVlWOtXleaL7z75CcdTiCnFYWB1wgWenyJNGp8Mt7VJ56a3sbygI6lCEX4g7uH/eJkErGs4+RBZURQrCZesoGUNJGyB7utJNOcuxdcN5N1B2vzWPwf+wtCkl/RP4ZDHUpWyabQS64g4iFJ5e8ppEve18mJCuGiZBXxi9NIaDflx2CeDZktQqVefK871eJlqq6m2zMPYF/rJPt7Pzmc4tcozDUMIsQFcVO94L0a9QDdW8r+Tosm6N/rhNtoF3d/RI9pQs98DazvfCxtsMQYvdSQjfiNRVPKeu0Qgz64c7vHWrxZOSHeUSK+gAAf8mGvOtxIdRmEoCDwX8AYjtOYpifqOOOzZU+f5k5evcQx7dVw/HPJ8ilVryoiyDX4X/qs5DqjxQp1PW2FTKalezYoVaUTXN434NE4C0xie1icPTqKRNhb1Ma2wcdvJ2o3shVQ6Mga4fJWqwgC6xvks1qexvVc7VsNSUMeQVv+hbwzZxjk8whrxQaLCE3VWBjRL/BsSKKIH0+t8/Gm2qbq4IurZaIowIIfu+Ek99jUd44Ea4Lo3J5dv2zMmSfuKNmWqJjGf+no8+zGyDRVhvOkH0WupmfQepQl76cTE8Yv1RbbTI3ATxIM8Pjgi9d2r2s0rRCFAPs+/ux9zsy4OutiW5VdreSyftmhhfFve6XPeZ93DIdvxR/P0E9poas8fUA1n59fa5o3irOfbwyIu7xcFmpCFHCoVgoUfJJVtOCCwgLIvqDgZNiw+0zRW0VTdJhtv+dR/Qnt0qRaRf3izAJa3qXk3fRyOtue5iHEk3CQnTetHGFqXUMDal0RnSgNx44fW5vh1czpb7BaRo69HkGvB5uW6t6dlW1eoZXaNLb4FqGeUKNakG5bh2BkONE5GLyK+XYWWxXMACVzJ6mE7X/RXP4wiEllLZw/uQAzSeC1tgMcss/zdWo3gYbRA6S/Z97qeiSx/I+nEIiWR6kXZNwQvou+ZcMXu1l2me/6Arh+oTDgrd+cKfPMPXZB0UPh0bH+s1lj1p+p3N/b95Lnuza+J8m0eulpiCkl2BRQJH63wQX6n7NxfnIw9DfC5rwDhs51epbOZsW/NLs8QC8mPAa8gJjIOBg6c5dbhHxQ81JSYhxJjicl7OhkQWm97idPDyULlJJAJAJZmpnZYzLJqCyXUiN3GZyKz8cOFAiwTz4qNAkXG1pzCyGLJUEmoq/PfwEvFACK49If3lG7NXAXlkpGbA8AWOzWwGPBjuESfgJK0uc7zRdW/W3bw8SMy3y8dZNcIQ3sEDuukZ/IpOg6UtB+x90f5+mvE/TbfUqJLtDajG2QOUdbtcf4l1tuHs/87OotUNlGQhrHeN4xG3DfK5hq7hLZbkIIHidcp9eUY0rmotsvwdYi1OSEfz3dds3u16Gng7euAjtrC5XnJMZO+c/shXxtzUIbxYzRRcKy0laR5JzgbPb5lq+hrkUPyvvxAskIqMGADxwKaB3eCstAjm4KV8ldOJ/cJpjxc0vUyu7S79hGlGOuN8LxcONL/y0KVRrtd9dzKkeInstXvVVdKpRZaJ2dQKZWt3HLrs0sxNDNw+uMazrEKaHXQMmLAmlVJpixhbPa2trbxPTTkr3Ah1p7RumHs7vfsUFDopBhgB"
+          },
+          {
+            "type": "text",
+            "text": "{\"reply\":\"Thanks! Have you been to Quandong Street Dental before? That tells me whether to book a check-up and clean or a new patient consult. Then I'll look at Monday times.\",\"fields\":{\"suburb\":\"Brisbane City\",\"preferred_time\":\"Monday\"}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2373,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 675,
+          "output_tokens_details": {
+            "thinking_tokens": 580
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    }
+  ]
+}

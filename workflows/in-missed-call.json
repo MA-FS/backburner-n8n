@@ -1,0 +1,1223 @@
+{
+  "active": false,
+  "connections": {
+    "Acknowledge": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "New delivery?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Add lead to CRM": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Mark done",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Known client?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Open conversation",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Mark ignored",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Load client config (GHL)": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Prepare missed call",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Load client config (Twilio)": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Prepare missed call",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Log no text-back": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Add lead to CRM",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Log rejected signature": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Reject",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "New delivery?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Load client config (Twilio)",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Open conversation": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Text them back?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Prepare missed call": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Known client?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Read raw body": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Verify signature",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Receive Twilio call status": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Read raw body",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Record in inbox": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Acknowledge",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Send text-back": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Add lead to CRM",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Signature valid?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Unanswered call?",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Log rejected signature",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Text them back?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Send text-back",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Log no text-back",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Unanswered call?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Record in inbox",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Acknowledge other status",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Verify signature": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Signature valid?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "When routed from the GHL webhook": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Load client config (GHL)",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "id": "in-missed-call",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "name": "in-missed-call",
+  "nodes": [
+    {
+      "id": "1c284564-7cd4-528d-9394-9f8bbeb9f798",
+      "name": "About this workflow",
+      "parameters": {
+        "color": 7,
+        "content": "## Missed call text-back\nTwo ways in: Twilio's voice status callback (`CallStatus` `no-answer` or `busy`), or the GHL webhook handing over an unanswered `CALL`. Either way the caller gets the templated opener from `sub-agent-turn` within seconds, unless we texted them in the last 30 minutes, a person already owns the conversation, or they opted out. The lead lands in the CRM as a new opportunity.",
+        "height": 200,
+        "width": 1680
+      },
+      "position": [
+        0,
+        -60
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "8b0d9be0-6932-5bba-a3a1-2659f5f685be",
+      "name": "Receive Twilio call status",
+      "parameters": {
+        "httpMethod": "POST",
+        "options": {
+          "rawBody": true
+        },
+        "path": "twilio/voice-status",
+        "responseMode": "responseNode"
+      },
+      "position": [
+        0,
+        300
+      ],
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "webhookId": "4095dedb-f50e-564d-884d-badb57e341bb"
+    },
+    {
+      "id": "f761c79a-cd26-5bb7-a5cc-631bc94e5c07",
+      "name": "Read raw body",
+      "parameters": {
+        "jsCode": "// <library webhook-body signatures> bodyDigest, formEncode, parseFormBody, generated from src/code-nodes/webhook-body.ts, src/code-nodes/signatures.ts (tested in tests/code-nodes/webhook-body.test.ts, tests/code-nodes/signatures.test.ts). Edit there, then run npm run code-nodes:sync.\n\nconst { createHash } = require('crypto');\n\n/** SHA-256 of the raw body, hex. The inbox stores it next to the vendor's event id. */\nfunction bodyDigest(raw) {\n  return createHash('sha256').update(raw, 'utf8').digest('hex');\n}\n\n/** Fields as application/x-www-form-urlencoded, in their own order: a body or query string n8n has already\n *  parsed, written back the way it was posted. */\nfunction formEncode(fields) {\n  return Object.entries(fields)\n    .map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(String(v))}`)\n    .join('&');\n}\n\n// n8n's Code node sandbox has no URL or URLSearchParams globals, so form bodies and query strings are parsed here.\nfunction decodeFormComponent(value) {\n  return decodeURIComponent(value.replace(/\\+/g, ' '));\n}\n\n/** application/x-www-form-urlencoded body -> { name: value } (last value wins, as Twilio sends one per name). */\nfunction parseFormBody(raw) {\n  const params = {};\n  for (const pair of raw.split('&')) {\n    if (!pair) continue;\n    const eq = pair.indexOf('=');\n    const name = decodeFormComponent(eq < 0 ? pair : pair.slice(0, eq));\n    params[name] = eq < 0 ? '' : decodeFormComponent(pair.slice(eq + 1));\n  }\n  return params;\n}\n\n// </library>\n\n// Twilio posts application/x-www-form-urlencoded and signs URL + sorted params, so keep the raw body.\nconst item = $input.first();\nconst raw = item.binary?.data\n  ? (await this.helpers.getBinaryDataBuffer(0, 'data')).toString('utf8')\n  : formEncode(item.json.body ?? {});\nconst headers = item.json.headers ?? {};\nreturn [{\n  json: {\n    tenant_id: headers['x-backburner-tenant'] || 'local',\n    raw_body: raw,\n    raw_digest: bodyDigest(raw),\n    headers,\n    url: item.json.webhookUrl ?? '',\n    body: parseFormBody(raw),\n  },\n}];\n"
+      },
+      "position": [
+        240,
+        300
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "3901f490-5743-559d-b727-8b0583167437",
+      "name": "Verify signature",
+      "parameters": {
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "sub-verify-signature"
+        },
+        "workflowInputs": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "scheme",
+              "id": "scheme",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "raw_body",
+              "id": "raw_body",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "headers",
+              "id": "headers",
+              "removed": false,
+              "required": false,
+              "type": "object"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "url",
+              "id": "url",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "tenant_id",
+              "id": "tenant_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "client_id",
+              "id": "client_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "client_id": "",
+            "headers": "={{ $('Read raw body').first().json.headers }}",
+            "raw_body": "={{ $('Read raw body').first().json.raw_body }}",
+            "scheme": "twilio-hmac-sha1",
+            "tenant_id": "={{ $('Read raw body').first().json.tenant_id }}",
+            "url": "={{ $('Read raw body').first().json.url }}"
+          }
+        }
+      },
+      "position": [
+        480,
+        300
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2
+    },
+    {
+      "id": "a3bc3e65-0353-565a-9ca1-53ad538be552",
+      "name": "Signature valid?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "960b9ad0-8b11-525a-b52a-01de825cb56e",
+              "leftValue": "={{ $json.valid }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": true
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "position": [
+        720,
+        300
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "id": "6391cb60-9752-59df-acc7-ff3bd1efaebb",
+      "name": "Unanswered call?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "837193e4-2d8f-5795-b690-da1ff51b98db",
+              "leftValue": "={{ ['no-answer', 'busy'].includes(String($('Read raw body').first().json.body.CallStatus ?? '').toLowerCase()) }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": true
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "position": [
+        960,
+        220
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "id": "15666792-d04b-58bd-ad42-04bba7b4d9f4",
+      "name": "Acknowledge other status",
+      "parameters": {
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "text/xml"
+              }
+            ]
+          }
+        },
+        "respondWith": "text",
+        "responseBody": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Response></Response>"
+      },
+      "position": [
+        1200,
+        380
+      ],
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "a5f31092-fd33-5217-af9d-00cd1e4ba418",
+      "name": "Record in inbox",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('Read raw body').first().json.tenant_id, 'twilio', 'voice_status', `${$('Read raw body').first().json.body.CallSid}:${$('Read raw body').first().json.body.CallStatus}`, $('Read raw body').first().json.raw_digest, JSON.stringify($('Read raw body').first().json.body)] }}"
+        },
+        "query": "WITH ins AS (\n  INSERT INTO inbox (tenant_id, source, event_type, event_key, raw_digest, payload)\n  VALUES ($1, $2, $3, $4, $5, $6::jsonb)\n  ON CONFLICT (tenant_id, source, event_key) DO NOTHING\n  RETURNING inbox_id\n)\nSELECT (SELECT inbox_id FROM ins) AS inbox_id, EXISTS (SELECT 1 FROM ins) AS inserted"
+      },
+      "position": [
+        1200,
+        160
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "8adf1e3b-93be-5344-86d6-295aa94ce80c",
+      "name": "Acknowledge",
+      "parameters": {
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "text/xml"
+              }
+            ]
+          }
+        },
+        "respondWith": "text",
+        "responseBody": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Response></Response>"
+      },
+      "position": [
+        1440,
+        160
+      ],
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5
+    },
+    {
+      "id": "f3bec8a4-be4b-533f-9b1e-4e221f6d33e8",
+      "name": "New delivery?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "6a060dab-e02e-54a9-aaa3-c27f42ef6f44",
+              "leftValue": "={{ $('Record in inbox').first().json.inserted }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": true
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "position": [
+        1680,
+        160
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "id": "b940ddd5-011e-5e12-a622-c276b3a12a3b",
+      "name": "Load client config (Twilio)",
+      "parameters": {
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "sub-load-client-config"
+        },
+        "workflowInputs": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "tenant_id",
+              "id": "tenant_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "client_id",
+              "id": "client_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "ghl_location_id",
+              "id": "ghl_location_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "sms_number",
+              "id": "sms_number",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "client_id": "={{ $('Verify signature').first().json.client_id }}",
+            "ghl_location_id": "",
+            "sms_number": "",
+            "tenant_id": "={{ $('Read raw body').first().json.tenant_id }}"
+          }
+        }
+      },
+      "position": [
+        1920,
+        160
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "a365e9e1-9d69-516f-b184-366642416bd6",
+      "name": "Log rejected signature",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('Read raw body').first().json.tenant_id, `Twilio voice webhook rejected: ${$json.reason}`, $workflow.id, $execution.id, JSON.stringify({ reason: $json.reason })] }}"
+        },
+        "query": "INSERT INTO events (tenant_id, type, summary, workflow_id, execution_id, node, payload)\nVALUES ($1, 'signature.rejected', $2, $3, $4, 'Verify signature', $5::jsonb)\nRETURNING event_id"
+      },
+      "position": [
+        960,
+        520
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "cd5ee258-82d6-58ec-b3a9-079ad676e9cc",
+      "name": "Reject",
+      "parameters": {
+        "options": {
+          "responseCode": 401
+        },
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, error: 'invalid signature' } }}"
+      },
+      "position": [
+        1200,
+        520
+      ],
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5
+    },
+    {
+      "id": "4648c6ee-4402-5fcb-9ed9-b55c4df6d21b",
+      "name": "When routed from the GHL webhook",
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "tenant_id",
+              "type": "string"
+            },
+            {
+              "name": "client_id",
+              "type": "string"
+            },
+            {
+              "name": "phone",
+              "type": "string"
+            },
+            {
+              "name": "provider",
+              "type": "string"
+            },
+            {
+              "name": "event_key",
+              "type": "string"
+            },
+            {
+              "name": "external_contact_id",
+              "type": "string"
+            },
+            {
+              "name": "external_conversation_id",
+              "type": "string"
+            },
+            {
+              "name": "inbox_id",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "position": [
+        1680,
+        640
+      ],
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1
+    },
+    {
+      "id": "714d31db-2991-5458-87d6-60876022c0b1",
+      "name": "Load client config (GHL)",
+      "parameters": {
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "sub-load-client-config"
+        },
+        "workflowInputs": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "tenant_id",
+              "id": "tenant_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "client_id",
+              "id": "client_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "ghl_location_id",
+              "id": "ghl_location_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "sms_number",
+              "id": "sms_number",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "client_id": "={{ $('When routed from the GHL webhook').first().json.client_id }}",
+            "ghl_location_id": "",
+            "sms_number": "",
+            "tenant_id": "={{ $('When routed from the GHL webhook').first().json.tenant_id }}"
+          }
+        }
+      },
+      "position": [
+        1920,
+        640
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2
+    },
+    {
+      "id": "ce5d0a65-3104-57c2-bdfc-58c45647820a",
+      "name": "Prepare missed call",
+      "parameters": {
+        "jsCode": "const fromTwilio = $('Load client config (Twilio)').isExecuted;\nconst loaded = fromTwilio ? $('Load client config (Twilio)').first().json : $('Load client config (GHL)').first().json;\nif (!loaded.found) return [{ json: { known: false } }];\nif (fromTwilio) {\n  const r = $('Read raw body').first().json;\n  return [{ json: {\n    known: true, config: loaded.config, tenant_id: r.tenant_id, phone: r.body.From, provider: 'twilio',\n    event_key: `${r.body.CallSid}:${r.body.CallStatus}`, external_contact_id: '', external_conversation_id: '',\n    inbox_id: String($('Record in inbox').first().json.inbox_id ?? ''),\n  } }];\n}\nconst g = $('When routed from the GHL webhook').first().json;\nreturn [{ json: {\n  known: true, config: loaded.config, tenant_id: g.tenant_id, phone: g.phone, provider: g.provider || 'ghl',\n  event_key: g.event_key, external_contact_id: g.external_contact_id ?? '', external_conversation_id: g.external_conversation_id ?? '',\n  inbox_id: g.inbox_id ?? '',\n} }];\n"
+      },
+      "position": [
+        2160,
+        400
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "4a3af267-ba66-50b1-a8b6-b38270f91917",
+      "name": "Known client?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "134ff136-49cd-512c-bef4-417737189049",
+              "leftValue": "={{ $json.known && /^\\+[1-9][0-9]{6,14}$/.test(String($json.phone ?? '')) }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": true
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "position": [
+        2400,
+        400
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "6da258e2-2cfc-5154-a35f-0d036692c20f",
+      "name": "Open conversation",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('Prepare missed call').first().json.tenant_id, $('Prepare missed call').first().json.config.client_id, $('Prepare missed call').first().json.phone, $('Prepare missed call').first().json.event_key, $('Prepare missed call').first().json.external_contact_id, $('Prepare missed call').first().json.external_conversation_id, $workflow.id, $execution.id, $('Prepare missed call').first().json.provider] }}"
+        },
+        "query": "WITH contact AS (\n  INSERT INTO contacts (tenant_id, client_id, phone_e164)\n  VALUES ($1, $2, $3)\n  ON CONFLICT (tenant_id, client_id, phone_e164) WHERE phone_e164 IS NOT NULL\n  DO UPDATE SET updated_at = now()\n  RETURNING contact_id\n),\nconsent AS (\n  -- Calling the business is inferred consent for a reply about that call.\n  INSERT INTO consent_events (tenant_id, contact_id, channel, basis, source, occurred_at, evidence)\n  SELECT $1, contact.contact_id, 'sms', 'inferred', 'missed_call', now(), jsonb_build_object('event_key', $4::text)\n  FROM contact\n  WHERE NOT EXISTS (SELECT 1 FROM consent_events e\n                    WHERE e.tenant_id = $1 AND e.contact_id = contact.contact_id AND e.channel = 'sms')\n  RETURNING 1\n),\nconv AS (\n  INSERT INTO conversations (tenant_id, client_id, contact_id, channel, origin, ghl_conversation_id)\n  SELECT $1, $2, contact.contact_id, 'sms', 'missed_call', NULLIF($6::text, '') FROM contact\n  ON CONFLICT (tenant_id, contact_id, channel) WHERE status = 'open'\n  DO UPDATE SET updated_at = now(),\n                ghl_conversation_id = coalesce(conversations.ghl_conversation_id, EXCLUDED.ghl_conversation_id)\n  RETURNING conversation_id, stage, last_outbound_at, (xmax = 0) AS opened\n),\nmap AS (\n  INSERT INTO crm_mappings (tenant_id, client_id, system, object, local_id, external_id)\n  SELECT $1, $2, 'ghl', 'contact', contact.contact_id::text, $5 FROM contact WHERE NULLIF($5::text, '') IS NOT NULL\n  ON CONFLICT DO NOTHING\n  RETURNING 1\n),\nstate AS (\n  SELECT contact.contact_id, conv.conversation_id, conv.opened, conv.stage,\n         EXISTS (SELECT 1 FROM suppressions s WHERE s.tenant_id = $1 AND s.contact_id = contact.contact_id\n                 AND s.channel IN ('all', 'sms')) AS suppressed,\n         conv.last_outbound_at IS NOT NULL AND conv.last_outbound_at > now() - interval '30 minutes' AS texted_recently\n  FROM contact, conv\n),\nev AS (\n  INSERT INTO events (tenant_id, client_id, type, summary, workflow_id, execution_id, node, conversation_id, contact_id, payload)\n  SELECT $1, $2, t.type, t.summary, $7, $8, 'Open conversation', state.conversation_id, state.contact_id, t.payload\n  FROM state, (VALUES\n    ('call.missed', 'Missed call from ' || $3 || ' (' || $9 || ')', jsonb_build_object('provider', $9::text, 'event_key', $4::text)),\n    ('conversation.opened', 'New conversation from a missed call', jsonb_build_object('origin', 'missed_call'))\n  ) AS t(type, summary, payload)\n  WHERE t.type = 'call.missed' OR state.opened\n  RETURNING 1\n)\nSELECT state.*,\n       NOT state.suppressed AND NOT state.texted_recently\n         AND state.stage NOT IN ('handoff', 'emergency', 'opted_out') AS should_text\nFROM state"
+      },
+      "position": [
+        2640,
+        320
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "8fadd5f4-c24e-51f6-8f26-edd069f784ea",
+      "name": "Text them back?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "1039a74d-cc6b-5f60-9ea9-f1369b90a4d8",
+              "leftValue": "={{ $json.should_text }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": true
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "position": [
+        2880,
+        320
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "id": "7842d7a9-d21d-5670-9624-d7e4d88e3c00",
+      "name": "Send text-back",
+      "parameters": {
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "sub-agent-turn"
+        },
+        "workflowInputs": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "tenant_id",
+              "id": "tenant_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "client_id",
+              "id": "client_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "conversation_id",
+              "id": "conversation_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "contact_id",
+              "id": "contact_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "inbound_text",
+              "id": "inbound_text",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "inbound_message_ids",
+              "id": "inbound_message_ids",
+              "removed": false,
+              "required": false,
+              "type": "array"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "trigger",
+              "id": "trigger",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "model",
+              "id": "model",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "prompt_version",
+              "id": "prompt_version",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "client_id": "={{ $('Prepare missed call').first().json.config.client_id }}",
+            "contact_id": "={{ $('Open conversation').first().json.contact_id }}",
+            "conversation_id": "={{ $('Open conversation').first().json.conversation_id }}",
+            "inbound_message_ids": "={{ [$('Prepare missed call').first().json.event_key] }}",
+            "inbound_text": "",
+            "model": "={{ $('Prepare missed call').first().json.config.model_agent }}",
+            "prompt_version": "={{ $('Prepare missed call').first().json.config.prompt_pack }}",
+            "tenant_id": "={{ $('Prepare missed call').first().json.tenant_id }}",
+            "trigger": "missed_call"
+          }
+        }
+      },
+      "position": [
+        3120,
+        240
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "cf8d11ab-b12b-5a47-87c3-45f1b5fd7256",
+      "name": "Log no text-back",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('Prepare missed call').first().json.tenant_id, $('Prepare missed call').first().json.config.client_id || '', $workflow.id, $execution.id, 'Open conversation', $('Open conversation').first().json.conversation_id || '', $('Open conversation').first().json.contact_id || '', JSON.stringify([{ type: 'agent.turn_skipped', summary: `No text-back: ${$('Open conversation').first().json.suppressed ? 'contact opted out' : $('Open conversation').first().json.texted_recently ? 'texted in the last 30 minutes' : 'stage ' + $('Open conversation').first().json.stage}`, payload: { suppressed: $('Open conversation').first().json.suppressed, texted_recently: $('Open conversation').first().json.texted_recently, stage: $('Open conversation').first().json.stage } }])] }}"
+        },
+        "query": "INSERT INTO events (tenant_id, client_id, type, summary, workflow_id, execution_id, node, conversation_id, contact_id, payload)\nSELECT $1, NULLIF($2, ''), e.type, left(e.summary, 200), $3, $4, $5, NULLIF($6, '')::uuid, NULLIF($7, '')::uuid, coalesce(e.payload, '{}'::jsonb)\nFROM jsonb_to_recordset($8::jsonb) AS e(type text, summary text, payload jsonb)\nRETURNING event_id"
+      },
+      "position": [
+        3120,
+        420
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "42eca34e-a5c3-56cf-bc5d-7792d47d99c9",
+      "name": "Add lead to CRM",
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "sub-crm-upsert-lead"
+        },
+        "workflowInputs": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "tenant_id",
+              "id": "tenant_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "client_id",
+              "id": "client_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "contact",
+              "id": "contact",
+              "removed": false,
+              "required": false,
+              "type": "object"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "opportunity",
+              "id": "opportunity",
+              "removed": false,
+              "required": false,
+              "type": "object"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "task",
+              "id": "task",
+              "removed": false,
+              "required": false,
+              "type": "object"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "note",
+              "id": "note",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "source",
+              "id": "source",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "client_id": "={{ $('Prepare missed call').first().json.config.client_id }}",
+            "contact": "={{ { contact_id: $('Open conversation').first().json.contact_id, phone_e164: $('Prepare missed call').first().json.phone } }}",
+            "note": "={{ `Missed call at ${new Intl.DateTimeFormat('en-AU', { timeZone: $('Prepare missed call').first().json.config.timezone, dateStyle: 'medium', timeStyle: 'short' }).format(new Date())}. ${$('Send text-back').isExecuted ? 'Texted back automatically.' : 'Not texted back.'}` }}",
+            "opportunity": "={{ { local_id: $('Open conversation').first().json.conversation_id, name: `Missed call ${$('Prepare missed call').first().json.phone}`, stage: 'new' } }}",
+            "source": "missed_call",
+            "task": "={{ {} }}",
+            "tenant_id": "={{ $('Prepare missed call').first().json.tenant_id }}"
+          }
+        }
+      },
+      "position": [
+        3360,
+        320
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2
+    },
+    {
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "570fd800-1507-5e27-913d-5c888c069696",
+      "name": "Mark done",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [String($('Prepare missed call').first().json.inbox_id ?? ''), 'done', $('Prepare missed call').first().json.config.client_id || '', '' || ''] }}"
+        },
+        "query": "UPDATE inbox SET status = $2, processed_at = now(), lease_until = NULL,\n       client_id = coalesce(NULLIF($3, ''), client_id), error = NULLIF($4, '')\nWHERE inbox_id = NULLIF($1, '')::bigint\nRETURNING inbox_id"
+      },
+      "position": [
+        3600,
+        320
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "2b096d95-d455-51c1-a959-7224beb2dd80",
+      "name": "Mark ignored",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [String($('Prepare missed call').first().json.inbox_id ?? ''), 'ignored', '' || '', '' || ''] }}"
+        },
+        "query": "UPDATE inbox SET status = $2, processed_at = now(), lease_until = NULL,\n       client_id = coalesce(NULLIF($3, ''), client_id), error = NULLIF($4, '')\nWHERE inbox_id = NULLIF($1, '')::bigint\nRETURNING inbox_id"
+      },
+      "position": [
+        2640,
+        560
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    }
+  ],
+  "settings": {
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": "ops-error-handler",
+    "executionOrder": "v1",
+    "saveManualExecutions": true
+  },
+  "tags": []
+}

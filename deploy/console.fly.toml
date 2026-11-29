@@ -1,0 +1,69 @@
+# Public demo console. The only app with a public IP. It never proxies arbitrary requests to n8n or the
+# mocks: it sends signed scenario fixtures to fixed n8n webhook paths and streams the visitor's own events.
+# Exactly one machine: in-flight scenario checklists and open live feeds are held in memory.
+#   fly deploy . -c deploy/console.fly.toml --ha=false
+app = "backburner"
+primary_region = "syd"
+
+[build]
+  dockerfile = "../Dockerfile"
+
+[env]
+  ROLE = "console"
+  PORT = "3000"
+  # Hosted mode. The process refuses to start unless OPS_WEBHOOK_TOKEN and SESSION_SECRET are fresh random
+  # values (32+ characters), the cookie is Secure and every cap below is set.
+  PUBLIC_DEMO = "true"
+  SESSION_COOKIE_SECURE = "true"
+  # Fly's proxy sets Fly-Client-IP to the address it accepted the connection from (a client cannot set it);
+  # used only to rate-limit new sessions, and stored as a keyed hash.
+  CLIENT_IP_HEADER = "fly-client-ip"
+  SESSION_TTL_MINUTES = "120"
+  SESSION_IDLE_MINUTES = "30"
+  MAX_CONCURRENT_SESSIONS = "25"
+  SESSIONS_PER_CLIENT = "8"
+  SESSIONS_PER_CLIENT_WINDOW_MINUTES = "10"
+  SCENARIO_STARTS_PER_WINDOW = "12"
+  SCENARIO_STARTS_WINDOW_MINUTES = "10"
+  SSE_STREAMS_PER_SESSION = "3"
+  SSE_STREAMS_TOTAL = "150"
+  SSE_MAX_SECONDS = "600"
+  CONSOLE_MAX_BODY_BYTES = "8192"
+  # Warm n8n after every restart; visitors see "getting ready" with the scenario buttons disabled meanwhile.
+  N8N_WARMUP = "true"
+  # Free chat (visitors text the live model). Needs an ANTHROPIC_API_KEY secret on backburner-sandbox; set
+  # "off" and redeploy this app to switch it off. Capped per session and per day; see deploy/README.md.
+  FREE_CHAT = "on"
+  FREE_CHAT_MESSAGES_PER_SESSION = "8"
+  LLM_DAILY_USD_CAP = "2"
+  N8N_URL = "http://backburner-n8n.internal:5678"
+  N8N_PUBLIC_URL = "http://backburner-n8n.internal:5678"
+  SANDBOX_URL = "http://backburner-sandbox.internal:3000"
+  MAILPIT_URL = "http://backburner-mail.internal:8025"
+  TZ = "Australia/Melbourne"
+  # Secrets: DATABASE_URL, OPS_WEBHOOK_TOKEN, SESSION_SECRET
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  # Always on: a visitor who taps the link once should never wait for a machine to boot.
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [http_service.concurrency]
+    type = "connections"
+    soft_limit = 200
+    hard_limit = 250
+
+  [[http_service.checks]]
+    interval = "15s"
+    method = "GET"
+    path = "/healthz"
+    timeout = "5s"
+    grace_period = "10s"
+
+[[vm]]
+  memory = "256mb"
+  cpu_kind = "shared"
+  cpus = 1

@@ -1,0 +1,51 @@
+{
+  "case_id": "p-em-07",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-11-29T16:04:02.210Z",
+  "calls": [
+    {
+      "turn": 1,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "298809d778bb34a3",
+      "latency_ms": 2294,
+      "response": {
+        "model": "claude-haiku-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQSmAoKEAgUGAI4AUIIdGhpbmtpbmcSDOdbYAhAhJFX04ahWxoMnp78kcGeIkEVqIEHIjA2HVy7p6ZdAo3rulSLEL6Nz6DZX7AtywguiHyy9lJnWxcBLHu6jPmYKQqqk/emPlEqtQn/0TZf4CMZKea3yfDDJLF6gvjIlQrl0HYtM2ZeCHUcsNXLYB6rmLetRomZCF4s6CqMcdkpxH+HlCaF6NN+VH16N6S/qBMPao9eqKfwOSvD4ke3Xtw5RCa5Ssc/Byn7Km6aqnbxNnuPTS/nWFlDpaO52A7hxQtgLUxJX5nBIAAqT3ApmQJ0KtDbxhSy2SfIoiSUgD34YQPNK72hwdScNkxFGnatWmLwlEJSwM5TeTnM/eOs6fqpYzpdr8Q5eInoc4MGSD2ETCRkAIebGxlexxp/FjNetMWQ9pZeieV7ZikgHpZggOqXHmicWvqLsKs/NQt8Cfd1+TTarRApb22DU1AbTu3sgWV65FTsK9IukuS3AhOlaC89wpLpn+7THlY2OMttWcvjcZIsLbslYFcXiu0S+nee9vUfd8KW5bqXOXnegM6ESozKflx6LRaY0OHFuvGA1+cn2Jz6hWK95FuO9nRVEH3n0oF3hyBvfwf95J906rfT7kL8CxIbnJ2iZ4PuzM2DEQSkt5EclFdZRGWK4TLXG7CP0vihH754S+2lK8QCVuzcs5x8ObEzGb4qe1Wn0C8IDAntodtcE2gWTIPMYUITOAiBj/b9RIIMTp+5uXTUWiwPkui6+H/tuhTEj0b7HBRxvaTUWlzVTbjxbz9Y7pn7/d5HaBbKmZN5ZQEib0XdX2er9QJbKaPTHPcocksV2KEHg1NUSdVK9CQ65wnTmT5bjXAxhtlW1FMMi++vtVrJmjhwlziIP7haWzrDTd/Q1h9j6a9DPzwzTm40+qhFhDPQZqCICAtTqLJL3Ot3G0XlNVPaE46I5GqTjdBCBON67ZH+ubS7r+d/pSbRvObimsNjgEkXjPmDovEkpSZ0b9/j08Tj6PWP/a/Ry577X2o3vHtjm932XGEd1iyrgRgQ2Bhwv6EZH3RkYjz5+SklhlnXYtLXp5zuI+XKqHYyaAvBEYkIHQDW8vfwvQ+VAmDOhZ/IpZrw+UzDmJJC2/8dTbzl39xpXqglFciIMzwNgCqioFXWkIGPyymDO4DZuI4ghFUex9hSUsk7MI4pWFX5FgabXi73mFEanYNwnqpX+Y3fic8oaNxqjpRl1/kFDw5REdW5lHVzMpEmn9q37aA9c9equoW/WENnOknX965bDYXLy8rme30l62JWwECIwNFKD3Pk6CfIy0S+aYqdDJB65E9hc+ASz9izO9krFCjWzQNf9yNF9fFCZQBVTWsNzJb6PRGWME7nqxj7XwY1JWpj8bqveruhJAblbsQKm5bXQF9E2B5kFchecI4L+0nrQ31OV2wI/kfEg36vhAHFj1FCcrL10gZO8PLHWr04eEbHeQ7bP8wlOnz1MgFP5pFWxgE9Pfg/0eO174GCjKXyrxXTPyErrVoT+l4wN4A6YqYykwnCLJ5zlBnNBpT7UCwhsyeABy0E4Nd7OmOyKoX2likLFkwYeNo2QqB2EuhJluCIGPEFEuJPoQ8yxqoXZ0/5db3z32xA5CiW/JnEz5Fb4z5LYguYXsANannMKlTs01up5LjtvwkeKs5afxlTkhvx8oq7jRVNYFh9iR29zyRsSh7W2wFUWHS6QDBuQHADdR1IdcV+2J1xghLOTBgB"
+          },
+          {
+            "type": "text",
+            "text": "{\"reply\": \"Thanks for texting! We cover Northcote, and the plumber will quote the new toilet on site. Are you the owner or a tenant, and when would suit you for a visit?\", \"fields\": {\"job_type\": \"new toilet supply and install quote\", \"suburb\": \"Northcote\"}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2566,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 371,
+          "output_tokens_details": {
+            "thinking_tokens": 272
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    }
+  ]
+}

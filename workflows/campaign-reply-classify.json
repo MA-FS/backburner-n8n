@@ -1,0 +1,1205 @@
+{
+  "active": false,
+  "connections": {
+    "Answer valid?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Settle classification",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Ask Claude again",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Ask Claude again": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Check the second answer",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Caught by a rule?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Settle classification",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Classify with Claude",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Check opt-out rules": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Caught by a rule?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Check the answer": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Answer valid?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Check the second answer": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Fall back if still invalid",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Classify with Claude": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Check the answer",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Create follow-up task": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Return classification",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Fall back if still invalid": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Settle classification",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Hand to qualification agent": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Return classification",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Create follow-up task",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Load client config": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Check opt-out rules",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Log classification": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Route by class",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Needs a person?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Create follow-up task",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Return classification",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Open reactivation conversation": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Hand to qualification agent",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Route by class": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Suppress and cancel touches",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Suppress and cancel touches",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Suppress and cancel touches",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Stop the sequence",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Open reactivation conversation",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Open reactivation conversation",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Settle classification": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Log classification",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stop the sequence": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Needs a person?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Suppress and cancel touches": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Needs a person?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "When called by another workflow": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Load client config",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "id": "campaign-reply-classify",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "name": "campaign-reply-classify",
+  "nodes": [
+    {
+      "id": "6ce34d6b-909d-53a3-a609-0b62c52a719f",
+      "name": "When called by another workflow",
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "tenant_id",
+              "type": "string"
+            },
+            {
+              "name": "client_id",
+              "type": "string"
+            },
+            {
+              "name": "contact_id",
+              "type": "string"
+            },
+            {
+              "name": "enrollment_id",
+              "type": "string"
+            },
+            {
+              "name": "message_text",
+              "type": "string"
+            },
+            {
+              "name": "turn_token",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "position": [
+        0,
+        300
+      ],
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1
+    },
+    {
+      "id": "1a4ee555-d722-53bc-b585-db2d5b0f1777",
+      "name": "Load client config",
+      "parameters": {
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "sub-load-client-config"
+        },
+        "workflowInputs": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "tenant_id",
+              "id": "tenant_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "client_id",
+              "id": "client_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "ghl_location_id",
+              "id": "ghl_location_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "sms_number",
+              "id": "sms_number",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "client_id": "={{ $json.client_id }}",
+            "ghl_location_id": "",
+            "sms_number": "",
+            "tenant_id": "={{ $json.tenant_id }}"
+          }
+        }
+      },
+      "position": [
+        220,
+        300
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2
+    },
+    {
+      "id": "4c142177-c7b5-538f-a6c7-b4bceb9c0062",
+      "name": "Check opt-out rules",
+      "parameters": {
+        "jsCode": "// <library agent-inbound> detectEmergency, detectOptOut, generated from src/code-nodes/agent-inbound.ts (tested in tests/code-nodes/agent-inbound.test.ts). Edit there, then run npm run code-nodes:sync.\n\n/** Lower-case, straighten quotes, collapse whitespace. */\nfunction normalise(text) {\n  return String(text ?? '')\n    .toLowerCase()\n    .replace(/[‘’‛′]/g, \"'\")\n    .replace(/[“”‟″]/g, '\"')\n    .replace(/\\s+/g, ' ')\n    .trim();\n}\n\nconst NEGATION =\n  /\\b(no|not|isn'?t|aren'?t|wasn'?t|without|never|nothing|hasn'?t|haven'?t|don'?t|doesn'?t|can'?t|cannot|won'?t|unable|unfortunately)\\b/;\n\n/** True when the words just before `index` negate the match (\"not flooding\", \"no gas smell\"). */\nfunction negatedAt(text, index, words = 4) {\n  const before = text.slice(0, index).split(/\\s+/).filter(Boolean).slice(-words).join(' ');\n  return NEGATION.test(before);\n}\n\nfunction firstMatch(text, patterns, allowNegation = false) {\n  for (const re of patterns) {\n    const global = new RegExp(re.source, re.flags.includes('g') ? re.flags : `${re.flags}g`);\n    for (const m of text.matchAll(global)) {\n      if (allowNegation || !negatedAt(text, m.index ?? 0)) return m[0];\n    }\n  }\n  return null;\n}\n\n/** Carrier-standard opt-out keywords. A message that is exactly one of these is always an opt-out. */\nconst OPT_OUT_KEYWORDS = [\n  'stop',\n  'stop all',\n  'stopall',\n  'unsubscribe',\n  'unsub',\n  'cancel',\n  'end',\n  'quit',\n  'opt out',\n  'optout',\n  'opt-out',\n  'revoke',\n  'remove',\n  'remove me',\n];\n\nconst FILLER = /\\b(pls|plz|please|mate|thanks|thank you|thx|ta|now|just|ok|okay|cheers|asap)\\b/g;\n\nconst OPT_OUT_PHRASES = [\n  /\\bstop (texting|txting|messaging|msging|contacting|sending|spamming|calling|bothering|harassing)\\b/,\n  /\\b(don'?t|do not|dont|never) (text|txt|message|msg|sms|contact|call|email) (me|us)\\b/,\n  /\\b(no|don'?t want( any)?) more (texts|txts|messages|msgs|sms|marketing|emails)\\b/,\n  /\\b(remove|take|delete) (me|my (number|details)|this number) (off|from)\\b/,\n  /\\bunsubscribe\\b/,\n  /\\bopt(ing)? (me )?out\\b/,\n  /\\bleave me alone\\b/,\n  /\\bnot interested,? (stop|please stop)\\b/,\n  /\\bstop it\\b/,\n];\n\nconst WRONG_NUMBER = [\n  /\\bwrong (number|person|no\\.?)\\b/,\n  /\\b(you'?ve|you have) got the wrong\\b/,\n  /\\b(i'?m|i am) not (who|the person) you\\b/,\n];\n\nfunction detectOptOut(text) {\n  const t = normalise(text);\n  const bare = t\n    .replace(/[^a-z\\s-]/g, ' ')\n    .replace(/\\s+/g, ' ')\n    .trim();\n  const stripped = bare.replace(FILLER, ' ').replace(/\\s+/g, ' ').trim();\n  for (const candidate of [bare, stripped]) {\n    if (OPT_OUT_KEYWORDS.includes(candidate)) return { opt_out: true, kind: 'keyword', match: candidate };\n  }\n  const phrase = firstMatch(t, OPT_OUT_PHRASES, true);\n  if (phrase) return { opt_out: true, kind: 'phrase', match: phrase };\n  // A short message that starts with STOP (\"STOP.\", \"Stop!!\", \"stop pls\") is a keyword too.\n  if (/^stop\\b/.test(stripped) && stripped.split(' ').length <= 3) {\n    return { opt_out: true, kind: 'keyword', match: stripped };\n  }\n  const wrong = firstMatch(t, WRONG_NUMBER, true);\n  if (wrong) return { opt_out: true, kind: 'wrong_number', match: wrong };\n  return { opt_out: false, kind: null, match: null };\n}\n\nconst EMERGENCY_RULES\n\n  = {\n  plumbing: [\n    {\n      type: 'gas_smell',\n      patterns: [\n        /\\b(smell|smells|smelling|smelt|whiff|stink|stinks) (of |like )?(gas|lpg)\\b/,\n        /\\b(gas|lpg) (smell|leak|leaking|escaping)\\b/,\n        /\\bleaking gas\\b/,\n        /\\brotten eggs?\\b/,\n        /\\bhiss\\w*\\b.{0,30}\\bgas\\b/,\n        /\\bgas\\b.{0,30}\\bhiss\\w*\\b/,\n      ],\n    },\n    {\n      type: 'burst_pipe',\n      patterns: [\n        /\\bburst\\b/,\n        /\\bflood(ed|ing|s)?\\b/,\n        /\\bwater (is |'s )?(everywhere|pouring|gushing|spraying|pissing|flowing|coming) ?(out|in|everywhere|through)?\\b/,\n        /\\bwater everywhere\\b/,\n        /\\b(can'?t|cannot|won'?t) (turn|shut|switch) (the )?water off\\b/,\n        /\\b(can'?t|cannot|won'?t) (turn|shut|switch) off (the )?water\\b/,\n        /\\bwater (coming |leaking |dripping )?(through|from) the (ceiling|roof|light)\\b/,\n        /\\bceiling (is )?(leaking|dripping|collaps\\w*)\\b/,\n        /\\bwater\\b.{0,40}\\b(light fittings?|downlights?|ceiling lights?|power points?|powerpoints?|switchboard|fuse box|electrics)\\b/,\n      ],\n    },\n    {\n      type: 'sewage',\n      patterns: [\n        /\\bsew(age|erage|er)\\b.{0,40}\\b(overflow\\w*|backing up|backed up|everywhere|coming up|flood\\w*|spill\\w*)\\b/,\n        /\\b(overflow\\w*|backing up|backed up|coming up)\\b.{0,40}\\bsew(age|erage|er)\\b/,\n        /\\braw sewage\\b/,\n        /\\btoilet (is )?(overflowing|flooding)\\b/,\n      ],\n    },\n    {\n      type: 'no_hot_water',\n      patterns: [/\\bno hot water\\b/, /\\bhot water (has |'s )?(gone|died|stopped|cut out)\\b/],\n    },\n  ],\n  dental: [\n    {\n      type: 'other',\n      patterns: [\n        /\\bknocked (out|loose)\\b/,\n        /\\b(tooth|teeth) (came|fell|got knocked) out\\b/,\n        /\\b(face|jaw|cheek|eye|neck|gum|gums)\\b.{0,20}\\b(swell\\w*|swollen|puff\\w*)\\b/,\n        /\\b(swell\\w*|swollen)\\b.{0,20}\\b(face|jaw|cheek|eye|neck)\\b/,\n        /\\bbleeding\\b.{0,25}\\b(won'?t|will not|doesn'?t|does not|hasn'?t|not) stop\\w*\\b/,\n        /\\b(can'?t|cannot|struggling to|hard to) (breathe|swallow|open my mouth)\\b/,\n        /\\b(severe|unbearable|excruciating|extreme|agoni\\w+) (pain|toothache|tooth ache)\\b/,\n        /\\babscess\\w*\\b/,\n        /\\b(broken|fractured) (jaw|tooth|teeth)\\b/,\n        /\\b(hit|smashed|knocked) (in|on) the (mouth|face|jaw)\\b/,\n      ],\n    },\n  ],\n};\n\nfunction detectEmergency(text, vertical) {\n  const t = normalise(text);\n  for (const rule of EMERGENCY_RULES[vertical] ?? []) {\n    const match = firstMatch(t, rule.patterns);\n    if (match) return { emergency: true, type: rule.type, match };\n  }\n  return { emergency: false, type: null, match: null };\n}\n\n// </library>\n\n// Deterministic checks before any model call, the agent's own rules so a message gets the same answer on\n// every path. An opt-out never depends on a model. An emergency (\"kitchen is flooding\", \"smell gas\") is not a\n// campaign reply to classify: it goes straight to the agent, whose emergency rule sends the approved safety\n// script and pages the on-call person.\nconst text = String($('When called by another workflow').first().json.message_text ?? '');\nconst t = text.trim();\nconst hit = detectOptOut(t);\nconst vertical = $('Load client config').first().json.config?.vertical ?? 'plumbing';\nconst emergency = detectEmergency(t, vertical);\nlet rule = null;\nif (hit.opt_out && hit.kind !== 'wrong_number') rule = { class: 'opt_out', matched: 'opt_out_rule' };\nelse if (emergency.emergency) rule = { class: 'emergency', matched: `emergency_rule:${emergency.type}` };\nelse if (hit.opt_out && hit.kind === 'wrong_number') rule = { class: 'wrong_number', matched: 'wrong_number_rule' };\nelse if (hit.opt_out) rule = { class: 'opt_out', matched: 'opt_out_rule' };\nreturn [{ json: { text: t, rule } }];\n"
+      },
+      "position": [
+        440,
+        300
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "b0c3daa3-0747-5e5d-b475-6bcba03682f4",
+      "name": "Caught by a rule?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "85d03eaa-1268-597a-bf7e-c8352ae0ec41",
+              "leftValue": "={{ Boolean($json.rule) }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": true
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "position": [
+        660,
+        300
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "credentials": {
+        "anthropicApi": {
+          "id": "cred-anthropic",
+          "name": "Anthropic (via sandbox LLM gateway)"
+        }
+      },
+      "id": "848caf4e-2da9-51e5-9e46-20b04a13ff36",
+      "name": "Classify with Claude",
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "authentication": "predefinedCredentialType",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "anthropic-version",
+              "value": "2023-06-01"
+            },
+            {
+              "name": "x-backburner-tenant",
+              "value": "={{ $('When called by another workflow').first().json.tenant_id }}"
+            }
+          ]
+        },
+        "jsonBody": "={{ JSON.stringify({\n  model: $('Load client config').first().json.config.model_classify,\n  max_tokens: 200,\n  // One label from a fixed schema: no thinking, so the 200 tokens are all for the answer.\n  thinking: { type: 'disabled' },\n  system: [\n    'prompt_version: classify@1',\n    `You label one SMS or email reply to a follow-up message from ${$('Load client config').first().json.config.display_name}, a ${$('Load client config').first().json.config.vertical} business. The follow-up asked whether the customer still wants work they were quoted for, or a routine service.`,\n    'Pick exactly one class:',\n    '- interested: wants to go ahead, book, or talk about it, including questions about price, timing or availability.',\n    '- not_now: not interested at the moment, already sorted, went elsewhere, or asks to be contacted later.',\n    '- opt_out: asks not to be contacted again, in any wording.',\n    '- wrong_number: says they are not the person, or do not know the business.',\n    '- complaint: is upset about the messages or about the business.',\n    'If unsure between interested and not_now, choose interested so a person follows up.',\n    'confidence is your probability that the class is right, from 0 to 1.',\n  ].join('\\n'),\n  messages: [{ role: 'user', content: $('Check opt-out rules').first().json.text }],\n  output_config: { format: { type: 'json_schema', schema: {\n    type: 'object',\n    properties: {\n      class: { type: 'string', enum: ['interested', 'not_now', 'opt_out', 'wrong_number', 'complaint'] },\n      confidence: { type: 'number' },\n    },\n    required: ['class', 'confidence'],\n    additionalProperties: false,\n  } } },\n}) }}",
+        "method": "POST",
+        "nodeCredentialType": "anthropicApi",
+        "options": {
+          "timeout": 30000
+        },
+        "sendBody": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "url": "={{ ($('Load client config').first().json.config.settings.llm_base_url ?? $('Load client config').first().json.config.settings.vendor_base_urls.ghl.replace(/\\/vendors\\/ghl$/, '/llm')) + '/v1/messages' }}"
+      },
+      "position": [
+        880,
+        460
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2
+    },
+    {
+      "credentials": {
+        "anthropicApi": {
+          "id": "cred-anthropic",
+          "name": "Anthropic (via sandbox LLM gateway)"
+        }
+      },
+      "id": "b7fe88c8-a59d-53d0-a76c-96c022ccf441",
+      "name": "Ask Claude again",
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "authentication": "predefinedCredentialType",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "anthropic-version",
+              "value": "2023-06-01"
+            },
+            {
+              "name": "x-backburner-tenant",
+              "value": "={{ $('When called by another workflow').first().json.tenant_id }}"
+            }
+          ]
+        },
+        "jsonBody": "={{ JSON.stringify({\n  model: $('Load client config').first().json.config.model_classify,\n  max_tokens: 200,\n  // One label from a fixed schema: no thinking, so the 200 tokens are all for the answer.\n  thinking: { type: 'disabled' },\n  system: [\n    'prompt_version: classify@1',\n    `You label one SMS or email reply to a follow-up message from ${$('Load client config').first().json.config.display_name}, a ${$('Load client config').first().json.config.vertical} business. The follow-up asked whether the customer still wants work they were quoted for, or a routine service.`,\n    'Pick exactly one class:',\n    '- interested: wants to go ahead, book, or talk about it, including questions about price, timing or availability.',\n    '- not_now: not interested at the moment, already sorted, went elsewhere, or asks to be contacted later.',\n    '- opt_out: asks not to be contacted again, in any wording.',\n    '- wrong_number: says they are not the person, or do not know the business.',\n    '- complaint: is upset about the messages or about the business.',\n    'If unsure between interested and not_now, choose interested so a person follows up.',\n    'confidence is your probability that the class is right, from 0 to 1.',\n  ].join('\\n'),\n  messages: [{ role: 'user', content: $('Check opt-out rules').first().json.text }],\n  output_config: { format: { type: 'json_schema', schema: {\n    type: 'object',\n    properties: {\n      class: { type: 'string', enum: ['interested', 'not_now', 'opt_out', 'wrong_number', 'complaint'] },\n      confidence: { type: 'number' },\n    },\n    required: ['class', 'confidence'],\n    additionalProperties: false,\n  } } },\n}) }}",
+        "method": "POST",
+        "nodeCredentialType": "anthropicApi",
+        "options": {
+          "timeout": 30000
+        },
+        "sendBody": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "url": "={{ ($('Load client config').first().json.config.settings.llm_base_url ?? $('Load client config').first().json.config.settings.vendor_base_urls.ghl.replace(/\\/vendors\\/ghl$/, '/llm')) + '/v1/messages' }}"
+      },
+      "position": [
+        1540,
+        600
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2
+    },
+    {
+      "id": "a0f6a4e5-9ac1-53e3-9f35-9bc708287463",
+      "name": "Check the answer",
+      "parameters": {
+        "jsCode": "// <library reply-classifier> readClassifierAnswer, generated from src/code-nodes/reply-classifier.ts (tested in tests/code-nodes/reply-classifier.test.ts). Edit there, then run npm run code-nodes:sync.\n\n/** The classes a reactivation reply can get (ReplyClass in contracts/common.ts). */\nconst REPLY_CLASSES = ['interested', 'not_now', 'opt_out', 'wrong_number', 'complaint'];\n\n/** Anything unexpected (an API error, a refusal, bad JSON, JSON that is not an object, an unknown class) makes\n *  the answer invalid. A valid answer's confidence is clamped to [0, 1]. */\nfunction readClassifierAnswer(response) {\n  let answer = null;\n  let problem = null;\n  if (response.error)\n    problem = `api: ${response.error.message ?? JSON.stringify(response.error)}`.slice(0, 300);\n  else {\n    const block = (response.content ?? []).find((b) => b.type === 'text');\n    let parsed;\n    try {\n      parsed = JSON.parse(block?.text ?? '');\n    } catch {\n      problem = 'not JSON';\n    }\n    if (!problem) {\n      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) problem = 'not a JSON object';\n      else {\n        const { class: cls, confidence } = parsed;\n        if (typeof cls !== 'string' || !REPLY_CLASSES.includes(cls)) problem = `unknown class ${cls}`;\n        if (typeof confidence !== 'number') problem = 'missing confidence';\n        if (!problem && typeof cls === 'string' && typeof confidence === 'number')\n          answer = { class: cls, confidence };\n      }\n    }\n  }\n  return {\n    valid: answer !== null,\n    class: answer?.class ?? null,\n    confidence: answer ? Math.max(0, Math.min(1, answer.confidence)) : 0,\n    source: 'llm',\n    problem,\n    model: response.model ?? null,\n    usage: response.usage ?? null,\n  };\n}\n\n// </library>\n\n// Validate the structured output. Anything unexpected (an API error, a refusal, bad JSON, an unknown class)\n// counts as invalid: this first answer is then asked for again.\nreturn [{ json: readClassifierAnswer($json) }];\n"
+      },
+      "position": [
+        1100,
+        460
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "f5189da7-8066-5e6e-b1d2-086abdcff866",
+      "name": "Answer valid?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "61388b02-44b7-5aa1-8e6d-626108b64ee8",
+              "leftValue": "={{ $json.valid }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": true
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "position": [
+        1320,
+        460
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "id": "0e72f340-d4f6-5737-9c70-5dafc6da78a4",
+      "name": "Check the second answer",
+      "parameters": {
+        "jsCode": "// <library reply-classifier> readClassifierAnswer, generated from src/code-nodes/reply-classifier.ts (tested in tests/code-nodes/reply-classifier.test.ts). Edit there, then run npm run code-nodes:sync.\n\n/** The classes a reactivation reply can get (ReplyClass in contracts/common.ts). */\nconst REPLY_CLASSES = ['interested', 'not_now', 'opt_out', 'wrong_number', 'complaint'];\n\n/** Anything unexpected (an API error, a refusal, bad JSON, JSON that is not an object, an unknown class) makes\n *  the answer invalid. A valid answer's confidence is clamped to [0, 1]. */\nfunction readClassifierAnswer(response) {\n  let answer = null;\n  let problem = null;\n  if (response.error)\n    problem = `api: ${response.error.message ?? JSON.stringify(response.error)}`.slice(0, 300);\n  else {\n    const block = (response.content ?? []).find((b) => b.type === 'text');\n    let parsed;\n    try {\n      parsed = JSON.parse(block?.text ?? '');\n    } catch {\n      problem = 'not JSON';\n    }\n    if (!problem) {\n      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) problem = 'not a JSON object';\n      else {\n        const { class: cls, confidence } = parsed;\n        if (typeof cls !== 'string' || !REPLY_CLASSES.includes(cls)) problem = `unknown class ${cls}`;\n        if (typeof confidence !== 'number') problem = 'missing confidence';\n        if (!problem && typeof cls === 'string' && typeof confidence === 'number')\n          answer = { class: cls, confidence };\n      }\n    }\n  }\n  return {\n    valid: answer !== null,\n    class: answer?.class ?? null,\n    confidence: answer ? Math.max(0, Math.min(1, answer.confidence)) : 0,\n    source: 'llm',\n    problem,\n    model: response.model ?? null,\n    usage: response.usage ?? null,\n  };\n}\n\n// </library>\n\n// Validate the second answer the same way. If it is still invalid, the next node falls back.\nreturn [{ json: readClassifierAnswer($json) }];\n"
+      },
+      "position": [
+        1760,
+        600
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "56f6088e-9143-5217-b97f-e6f3c7c55bd7",
+      "name": "Fall back if still invalid",
+      "parameters": {
+        "jsCode": "// Second answer, or a safe fallback: stop the sequence (not_now) and give the reply to a person.\nconst v = $json;\nif (v.valid) return [{ json: v }];\nreturn [{ json: { ...v, valid: true, class: 'not_now', confidence: 0, source: 'fallback' } }];\n"
+      },
+      "position": [
+        1980,
+        600
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "0aa1959c-3956-5dd7-9d0b-26e4c19d04b7",
+      "name": "Settle classification",
+      "parameters": {
+        "jsCode": "const run = $('When called by another workflow').first().json;\nconst j = $json;\nconst rule = j.rule;\nconst decision = rule\n  ? { class: rule.class, confidence: 1, source: 'rule', matched: rule.matched, model: null, usage: null, problem: null }\n  : { class: j.class, confidence: j.confidence, source: j.source, matched: null, model: j.model, usage: j.usage, problem: j.problem };\nconst config = $('Load client config').first().json.config;\nconst SUPPRESS = { opt_out: ['all', 'opt_out'], complaint: ['all', 'complaint'], wrong_number: ['sms', 'wrong_number'] };\nreturn [{ json: {\n  ...decision,\n  tenant_id: run.tenant_id,\n  client_id: run.client_id,\n  contact_id: run.contact_id,\n  enrollment_id: run.enrollment_id ?? '',\n  message_text: String(run.message_text ?? ''),\n  needs_person: decision.class === 'complaint' || decision.source === 'fallback',\n  suppress_channel: SUPPRESS[decision.class]?.[0] ?? null,\n  suppress_reason: SUPPRESS[decision.class]?.[1] ?? null,\n  model_agent: config.model_agent,\n  prompt_pack: config.prompt_pack,\n} }];\n"
+      },
+      "position": [
+        2200,
+        300
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "df1ebdd5-6dbb-5211-9dd9-48aada3f3a89",
+      "name": "Log classification",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$json.tenant_id, $json.client_id, $json.contact_id, $json.enrollment_id, $json.class, $json.source, String($json.confidence), $workflow.id, $execution.id, $json.message_text, $json.matched || '', $json.model || '', JSON.stringify($json.usage || null), $json.problem || ''] }}"
+        },
+        "query": "-- Trace: the classification, plus the guard event when the deterministic rule caught an opt-out, plus the\n-- model call when one was made. The enrollment remembers the class for reporting.\nWITH k AS (SELECT $1::text AS tenant_id, $2::text AS client_id, $3::uuid AS contact_id, nullif($4, '')::uuid AS enrollment_id),\nenr AS (\n  UPDATE enrollments e SET reply_class = $5, updated_at = now()\n  FROM k WHERE e.enrollment_id = k.enrollment_id AND $5 <> 'emergency'\n  RETURNING e.enrollment_id, e.campaign\n),\nev AS (\n  INSERT INTO events (tenant_id, client_id, type, summary, workflow_id, execution_id, node, contact_id, payload)\n  SELECT k.tenant_id, k.client_id, t.type, left(t.summary, 200), $8, $9, t.node, k.contact_id, t.payload\n  FROM k CROSS JOIN LATERAL (VALUES\n    ('guard.opt_out', format('Opt-out caught by the deterministic rule before any model call: \"%s\"', left($10, 80)),\n     'Check opt-out rules', jsonb_build_object('rule', $11, 'text', left($10, 160)), $6 = 'rule' AND $5 = 'opt_out'),\n    ('llm.call', format('Reply classification call to %s', coalesce(nullif($12, ''), 'the model')), 'Classify with Claude',\n     jsonb_build_object('model', $12, 'usage', $13::jsonb, 'prompt_version', 'classify@1', 'problem', $14), $6 IN ('llm', 'fallback')),\n    ('campaign.reply_classified', format('Reply classified as %s (%s, %s)', replace($5, '_', ' '), $6, round($7::numeric, 2)),\n     'Settle classification', jsonb_build_object('class', $5, 'source', $6, 'confidence', $7::numeric,\n                                                  'enrollment_id', nullif($4, ''), 'text', left($10, 160)), true)\n  ) AS t(type, summary, node, payload, wanted)\n  WHERE t.wanted\n  RETURNING 1\n)\nSELECT (SELECT count(*) FROM ev)::int AS events"
+      },
+      "position": [
+        2420,
+        300
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "ebc2797d-0621-5819-998d-35977d44b3ed",
+      "name": "Route by class",
+      "parameters": {
+        "options": {},
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "da754e66-1bee-58ad-8a8f-9706197e2a60",
+                    "leftValue": "={{ $('Settle classification').first().json.class }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "opt_out"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                }
+              },
+              "outputKey": "opt_out",
+              "renameOutput": true
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "567ff184-2d98-5284-bf75-8e48617db754",
+                    "leftValue": "={{ $('Settle classification').first().json.class }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "complaint"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                }
+              },
+              "outputKey": "complaint",
+              "renameOutput": true
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "145118f2-ba2b-5b15-8981-a84947c22f6d",
+                    "leftValue": "={{ $('Settle classification').first().json.class }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "wrong_number"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                }
+              },
+              "outputKey": "wrong_number",
+              "renameOutput": true
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "d0569c34-6eb0-59c7-8107-9c7e5f423e2e",
+                    "leftValue": "={{ $('Settle classification').first().json.class }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "not_now"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                }
+              },
+              "outputKey": "not_now",
+              "renameOutput": true
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "8f7d4deb-dfea-5a2a-a098-42654225beac",
+                    "leftValue": "={{ $('Settle classification').first().json.class }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "interested"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                }
+              },
+              "outputKey": "interested",
+              "renameOutput": true
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "a3460dae-43a1-4d10-a5cb-bb930258d027",
+                    "leftValue": "={{ $('Settle classification').first().json.class }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "emergency"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                }
+              },
+              "outputKey": "emergency",
+              "renameOutput": true
+            }
+          ]
+        }
+      },
+      "position": [
+        2640,
+        300
+      ],
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "8b3f0199-4c86-5688-8286-a49fb62b54c2",
+      "name": "Suppress and cancel touches",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('Settle classification').first().json.tenant_id, $('Settle classification').first().json.client_id, $('Settle classification').first().json.contact_id, $('Settle classification').first().json.suppress_channel, $('Settle classification').first().json.suppress_reason, $('Settle classification').first().json.class, $('Settle classification').first().json.message_text, $('Settle classification').first().json.source, $workflow.id, $execution.id] }}"
+        },
+        "query": "-- One transaction: suppress, withdraw consent, cancel every pending touch (including any in flight), close the\n-- enrollments, and write it all to the ledger. A touch that was mid-send keeps its lease token so the drain\n-- can record what the carrier did without undoing the cancellation.\n-- The fence first: no new send to this contact can be decided from here on, and any carrier call already in\n-- flight is waited for, so the suppression never commits while a send is still going out.\nWITH fence AS (\n  SELECT await_contact_dispatches($1::text, $3::uuid, 30000) AS still_in_flight\n),\nk AS (\n  SELECT $1::text AS tenant_id, $2::text AS client_id, $3::uuid AS contact_id, $4::text AS channel, $5::text AS reason,\n         $6::text AS class, clock_timestamp() AS at, fence.still_in_flight\n  FROM fence\n),\nsupp AS (\n  INSERT INTO suppressions (tenant_id, client_id, contact_id, channel, reason, created_at)\n  SELECT tenant_id, client_id, contact_id, channel, reason, at FROM k\n  ON CONFLICT (tenant_id, contact_id, channel) DO NOTHING\n  RETURNING suppression_id\n),\nconsent AS (\n  INSERT INTO consent_events (tenant_id, contact_id, channel, basis, source, occurred_at, evidence)\n  SELECT k.tenant_id, k.contact_id, ch, 'withdrawn', 'reply', k.at,\n         jsonb_build_object('message', left($7, 160), 'classified_by', $8, 'class', k.class)\n  FROM k CROSS JOIN unnest(CASE WHEN k.channel = 'all' THEN ARRAY['sms', 'email', 'voice'] ELSE ARRAY[k.channel] END) ch\n  WHERE k.reason IN ('opt_out', 'complaint')\n  RETURNING consent_event_id\n),\ncancelled AS (\n  UPDATE outbox o\n  SET status = 'cancelled', hold_reason = k.reason, lease_until = NULL, updated_at = now(),\n      outcome = coalesce(o.outcome, '{}'::jsonb) || jsonb_build_object('cancelled_by', k.reason, 'cancelled_at', k.at,\n                                                                         'in_flight', o.status = 'leased')\n  FROM k\n  WHERE o.tenant_id = k.tenant_id AND o.contact_id = k.contact_id AND o.status IN ('pending', 'held', 'leased')\n    AND (k.channel = 'all' OR o.channel = k.channel)\n  RETURNING o.outbox_id, o.channel, o.business_key, (o.outcome->>'in_flight')::boolean AS in_flight\n),\nclosed AS (\n  UPDATE enrollments e\n  SET status = CASE WHEN k.channel = 'all' THEN 'suppressed' ELSE 'exited' END, exit_reason = k.reason,\n      reply_class = k.class, updated_at = now()\n  FROM k WHERE e.tenant_id = k.tenant_id AND e.contact_id = k.contact_id AND e.status IN ('active', 'replied')\n  RETURNING e.enrollment_id\n),\nledger_rows AS (\n  INSERT INTO ledger (tenant_id, client_id, contact_id, kind, channel, reason, ref, detail)\n  SELECT k.tenant_id, k.client_id, k.contact_id, 'opt_out', NULL, k.reason, NULL,\n         jsonb_build_object('message', left($7, 160), 'classified_by', $8)\n  FROM k WHERE k.reason = 'opt_out'\n  UNION ALL\n  SELECT k.tenant_id, k.client_id, k.contact_id, 'suppression_applied', nullif(k.channel, 'all'), k.reason, NULL,\n         jsonb_build_object('channel', k.channel, 'new', EXISTS (SELECT 1 FROM supp))\n  FROM k\n  UNION ALL\n  SELECT k.tenant_id, k.client_id, k.contact_id, 'touch_cancelled', c.channel, k.reason, c.outbox_id::text,\n         jsonb_build_object('business_key', c.business_key, 'in_flight', c.in_flight)\n  FROM cancelled c CROSS JOIN k\n  RETURNING 1\n),\nev AS (\n  INSERT INTO events (tenant_id, client_id, type, summary, workflow_id, execution_id, node, contact_id, payload)\n  SELECT k.tenant_id, k.client_id, t.type, left(t.summary, 200), $9, $10, 'Suppress and cancel touches', k.contact_id, t.payload\n  FROM k CROSS JOIN LATERAL (VALUES\n    (CASE WHEN k.reason = 'opt_out' THEN 'optout.recorded' ELSE 'suppression.applied' END,\n     format('%s: contact suppressed on %s', CASE k.reason WHEN 'opt_out' THEN 'Opt-out recorded' WHEN 'complaint' THEN 'Complaint'\n            ELSE 'Wrong number' END, CASE WHEN k.channel = 'all' THEN 'every channel' ELSE k.channel END),\n     jsonb_build_object('channel', k.channel, 'reason', k.reason, 'consent_withdrawn', (SELECT count(*) FROM consent),\n                        'sends_waited_for', k.still_in_flight)),\n    (CASE WHEN k.reason = 'opt_out' THEN 'optout.touches_cancelled' ELSE 'campaign.touch_cancelled' END,\n     format('%s pending touch%s cancelled (%s in flight)', (SELECT count(*) FROM cancelled),\n            CASE WHEN (SELECT count(*) FROM cancelled) = 1 THEN '' ELSE 'es' END,\n            (SELECT count(*) FROM cancelled WHERE in_flight)),\n     jsonb_build_object('cancelled', (SELECT count(*) FROM cancelled), 'in_flight', (SELECT count(*) FROM cancelled WHERE in_flight),\n                        'touches', (SELECT coalesce(jsonb_agg(business_key), '[]'::jsonb) FROM cancelled),\n                        'enrollments_closed', (SELECT count(*) FROM closed)))\n  ) AS t(type, summary, payload)\n  RETURNING 1\n)\nSELECT (SELECT count(*) FROM cancelled)::int AS cancelled, (SELECT count(*) FROM cancelled WHERE in_flight)::int AS in_flight,\n       (SELECT count(*) FROM ledger_rows)::int AS ledger_rows, (SELECT count(*) FROM ev)::int AS events"
+      },
+      "position": [
+        2900,
+        100
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "c0e00f85-7197-52c7-a695-e1b25012e5e1",
+      "name": "Stop the sequence",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('Settle classification').first().json.tenant_id, $('Settle classification').first().json.client_id, $('Settle classification').first().json.contact_id, $('Settle classification').first().json.enrollment_id, $workflow.id, $execution.id] }}"
+        },
+        "query": "-- Not now: the sequence stops (no more touches) but the contact is not suppressed.\nWITH closed AS (\n  UPDATE enrollments SET status = 'exited', exit_reason = 'not_now', updated_at = now()\n  WHERE enrollment_id = nullif($4, '')::uuid AND status IN ('active', 'replied')\n  RETURNING enrollment_id\n),\ncancelled AS (\n  UPDATE outbox SET status = 'cancelled', hold_reason = 'not_now', lease_until = NULL, updated_at = now()\n  WHERE tenant_id = $1 AND contact_id = $3::uuid AND purpose = 'marketing' AND status IN ('pending', 'held')\n    AND enrollment_id = nullif($4, '')::uuid\n  RETURNING outbox_id, channel, business_key\n),\nledger_rows AS (\n  INSERT INTO ledger (tenant_id, client_id, contact_id, kind, channel, reason, ref, detail)\n  SELECT $1, $2, $3::uuid, 'touch_cancelled', channel, 'not_now', outbox_id::text, jsonb_build_object('business_key', business_key)\n  FROM cancelled RETURNING 1\n),\nev AS (\n  INSERT INTO events (tenant_id, client_id, type, summary, workflow_id, execution_id, node, contact_id, payload)\n  SELECT $1, $2, 'campaign.touch_cancelled', format('Sequence stopped: %s remaining touch%s cancelled', count(*), CASE WHEN count(*) = 1 THEN '' ELSE 'es' END),\n         $5, $6, 'Stop the sequence', $3::uuid, jsonb_build_object('reason', 'not_now', 'count', count(*))\n  FROM cancelled\n  RETURNING 1\n)\nSELECT (SELECT count(*) FROM cancelled)::int AS cancelled"
+      },
+      "position": [
+        2900,
+        320
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "80f5e7c4-1d0d-5a38-af73-d4831a803215",
+      "name": "Open reactivation conversation",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('Settle classification').first().json.tenant_id, $('Settle classification').first().json.client_id, $('Settle classification').first().json.contact_id, $('Settle classification').first().json.enrollment_id, $workflow.id, $execution.id] }}"
+        },
+        "query": "-- Interested: stop the sequence, then open (or reuse) the SMS conversation the qualification agent works in.\nWITH closed AS (\n  UPDATE enrollments SET status = 'replied', updated_at = now()\n  WHERE enrollment_id = nullif($4, '')::uuid AND status = 'active'\n  RETURNING enrollment_id, campaign, quoted_value_cents\n),\ncancelled AS (\n  UPDATE outbox SET status = 'cancelled', hold_reason = 'replied', lease_until = NULL, updated_at = now()\n  WHERE tenant_id = $1 AND contact_id = $3::uuid AND purpose = 'marketing' AND status IN ('pending', 'held')\n  RETURNING outbox_id, channel, business_key\n),\nledger_rows AS (\n  INSERT INTO ledger (tenant_id, client_id, contact_id, kind, channel, reason, ref, detail)\n  SELECT $1, $2, $3::uuid, 'touch_cancelled', channel, 'replied', outbox_id::text, jsonb_build_object('business_key', business_key)\n  FROM cancelled RETURNING 1\n),\n-- What the business already knows about the quote, so the agent does not ask again.\nknown AS (\n  SELECT jsonb_strip_nulls(jsonb_build_object(\n           'job_type', (SELECT o.payload->>'job_summary' FROM outbox o\n                        WHERE o.tenant_id = $1 AND o.contact_id = $3::uuid AND o.enrollment_id = nullif($4, '')::uuid\n                        ORDER BY o.outbox_id LIMIT 1),\n           'suburb', (SELECT k.suburb FROM contacts k WHERE k.contact_id = $3::uuid))) AS fields\n),\nexisting AS (\n  UPDATE conversations c SET fields = (SELECT fields FROM known) || c.fields, origin = 'reactivation',\n                             stage = CASE WHEN c.stage = 'new' THEN 'qualifying' ELSE c.stage END, updated_at = now()\n  WHERE c.tenant_id = $1 AND c.contact_id = $3::uuid AND c.channel = 'sms' AND c.status = 'open'\n    AND nullif($4, '') IS NOT NULL\n  RETURNING c.conversation_id, c.origin\n),\nexisting_any AS (\n  SELECT conversation_id, origin FROM existing\n  UNION ALL\n  SELECT conversation_id, origin FROM conversations\n  WHERE tenant_id = $1 AND contact_id = $3::uuid AND channel = 'sms' AND status = 'open'\n    AND NOT EXISTS (SELECT 1 FROM existing)\n),\ncreated AS (\n  INSERT INTO conversations (tenant_id, client_id, contact_id, channel, origin, stage, fields, last_inbound_at)\n  SELECT $1, $2, $3::uuid, 'sms', CASE WHEN nullif($4, '') IS NULL THEN 'inbound_sms' ELSE 'reactivation' END, 'qualifying',\n         (SELECT fields FROM known), now()\n  WHERE NOT EXISTS (SELECT 1 FROM existing_any)\n  ON CONFLICT DO NOTHING\n  RETURNING conversation_id, origin\n),\nconv AS (\n  SELECT conversation_id, origin, true AS created FROM created\n  UNION ALL SELECT conversation_id, origin, false FROM existing_any\n),\nev AS (\n  INSERT INTO events (tenant_id, client_id, type, summary, workflow_id, execution_id, node, conversation_id, contact_id, payload)\n  SELECT $1, $2, 'conversation.opened', 'Interested reply: conversation handed to the qualification agent', $5, $6,\n         'Open reactivation conversation', c.conversation_id, $3::uuid,\n         jsonb_build_object('origin', c.origin, 'enrollment_id', nullif($4, ''),\n                            'campaign', (SELECT campaign FROM closed), 'quoted_value_cents', (SELECT quoted_value_cents FROM closed),\n                            'touches_cancelled', (SELECT count(*) FROM cancelled))\n  FROM conv c WHERE c.created\n  RETURNING 1\n)\nSELECT conversation_id, origin, created FROM conv LIMIT 1"
+      },
+      "position": [
+        2900,
+        540
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "3a3693bb-17c4-5acb-b2a7-a0c3c6bb322c",
+      "name": "Needs a person?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "90327ff3-95a0-581a-8588-894268194ac2",
+              "leftValue": "={{ $('Settle classification').first().json.needs_person }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": true
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "position": [
+        3140,
+        200
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "id": "0d606c2a-80e1-5d0b-8810-bc85f832ba8c",
+      "name": "Hand to qualification agent",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "sub-agent-turn"
+        },
+        "workflowInputs": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "tenant_id",
+              "id": "tenant_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "client_id",
+              "id": "client_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "conversation_id",
+              "id": "conversation_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "contact_id",
+              "id": "contact_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "inbound_text",
+              "id": "inbound_text",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "inbound_message_ids",
+              "id": "inbound_message_ids",
+              "removed": false,
+              "required": false,
+              "type": "array"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "trigger",
+              "id": "trigger",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "model",
+              "id": "model",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "prompt_version",
+              "id": "prompt_version",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "turn_token",
+              "id": "turn_token",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "client_id": "={{ $('Settle classification').first().json.client_id }}",
+            "contact_id": "={{ $('Settle classification').first().json.contact_id }}",
+            "conversation_id": "={{ $json.conversation_id }}",
+            "inbound_message_ids": "={{ [] }}",
+            "inbound_text": "={{ $('Settle classification').first().json.message_text }}",
+            "model": "={{ $('Settle classification').first().json.model_agent }}",
+            "prompt_version": "={{ $('Settle classification').first().json.prompt_pack }}",
+            "tenant_id": "={{ $('Settle classification').first().json.tenant_id }}",
+            "trigger": "={{ $('Settle classification').first().json.class === 'emergency' ? 'inbound' : 'reactivation_interested' }}",
+            "turn_token": "={{ $('When called by another workflow').first().json.turn_token ?? '' }}"
+          }
+        }
+      },
+      "position": [
+        3140,
+        540
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2
+    },
+    {
+      "id": "23987558-adf0-59d9-a863-2d0a2554a8ad",
+      "name": "Create follow-up task",
+      "parameters": {
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "sub-crm-upsert-lead"
+        },
+        "workflowInputs": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "tenant_id",
+              "id": "tenant_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "client_id",
+              "id": "client_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "contact",
+              "id": "contact",
+              "removed": false,
+              "required": false,
+              "type": "object"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "opportunity",
+              "id": "opportunity",
+              "removed": false,
+              "required": false,
+              "type": "object"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "task",
+              "id": "task",
+              "removed": false,
+              "required": false,
+              "type": "object"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "note",
+              "id": "note",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "source",
+              "id": "source",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "client_id": "={{ $('Settle classification').first().json.client_id }}",
+            "contact": "={{ { contact_id: $('Settle classification').first().json.contact_id } }}",
+            "note": "={{ `Reply to reactivation follow-up (${ $('Settle classification').first().json.class }, ${ $('Settle classification').first().json.source }): \"${ $('Settle classification').first().json.message_text }\"` }}",
+            "opportunity": "={{ {} }}",
+            "source": "campaign-reply-classify",
+            "task": "={{ { title: $('Settle classification').first().json.class === 'complaint' ? 'Call back: unhappy reply to a follow-up' : 'Call back: reply needs a person', due_at: new Date(Date.now() + 3600000).toISOString() } }}",
+            "tenant_id": "={{ $('Settle classification').first().json.tenant_id }}"
+          }
+        }
+      },
+      "position": [
+        3400,
+        300
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2
+    },
+    {
+      "id": "45d7299b-211d-5135-9fc7-de627133137f",
+      "name": "Return classification",
+      "parameters": {
+        "jsCode": "const d = $('Settle classification').first().json;\nreturn [{ json: { class: d.class, confidence: d.confidence, source: d.source } }];\n"
+      },
+      "position": [
+        3660,
+        300
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "b2520a6b-18f5-5cf0-be4c-05ae250f991e",
+      "name": "About this workflow",
+      "parameters": {
+        "color": 5,
+        "content": "## Reply classification\nA reply to a reactivation touch gets exactly one class: interested, not now, opt-out, wrong number or complaint. Returns `{ class, confidence, source }` (`rule`, `llm` or `fallback`).\n\nOpt-outs the rules recognise (keywords and the natural-language phrases in `detectOptOut`) are handled without a model. Everything else goes to the Messages API with a JSON-schema output (`output_config.format`) on the client's classification model; an invalid answer is retried once, then falls back to \"not now\" plus a task for a person.",
+        "height": 260,
+        "width": 760
+      },
+      "position": [
+        -40,
+        -260
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "7913e087-48de-5404-8a5a-246f284c205b",
+      "name": "Note: What each class does",
+      "parameters": {
+        "color": 7,
+        "content": "## What each class does\n**Opt-out / complaint**: suppress on every channel, withdraw consent, cancel every pending touch (in flight included), one transaction, all in the ledger.\n**Wrong number**: suppress SMS only.\n**Not now**: stop this sequence, no suppression.\n**Interested**: stop the sequence and hand the conversation to the qualification agent (`sub-agent-turn`). If the agent cannot take it, a person gets a task.\nComplaints and fallbacks always create a task.",
+        "height": 280,
+        "width": 760
+      },
+      "position": [
+        2600,
+        -260
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    }
+  ],
+  "settings": {
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": "ops-error-handler",
+    "executionOrder": "v1",
+    "saveManualExecutions": true
+  },
+  "tags": []
+}

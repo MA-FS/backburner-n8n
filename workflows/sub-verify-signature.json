@@ -1,0 +1,150 @@
+{
+  "active": false,
+  "connections": {
+    "Load webhook secrets": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Verify signature",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "When called by another workflow": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Load webhook secrets",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "id": "sub-verify-signature",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "name": "sub-verify-signature",
+  "nodes": [
+    {
+      "id": "c977cf70-1d50-5eb5-a50a-a9a1fe413de7",
+      "name": "About this workflow",
+      "parameters": {
+        "color": 5,
+        "content": "## sub-verify-signature: is this webhook really from the vendor, and for which client?\nRuns before anything is stored. Every scheme is checked over the **raw body** exactly as received (Webhook node option *Raw Body*), never re-serialised JSON.\n\n| scheme | signature | bound to the client by |\n|---|---|---|\n| `ghl-ed25519` | Ed25519, `X-GHL-Signature` | `locationId` |\n| `twilio-hmac-sha1` | HMAC-SHA1 of URL + sorted params | `AccountSid` + the client's number (`To`, or `From` on receipts) |\n| `hubspot-v3` | HMAC-SHA256 of method + URI + body + timestamp, 5 min | `portalId` |\n| `retell` | `v=<ms>,d=<hex>`, 5 min | `call.agent_id` |\n| `servicem8` | unsigned by the vendor: per-client `token` on the callback URL, then always re-fetch | the token |\n| `lead-form` | `t=<s>,v1=<hex>` HMAC-SHA256, 5 min | `client_id` in the signed body |\n\n**Out:** valid, reason, client_id (the bound client), account.",
+        "height": 520,
+        "width": 900
+      },
+      "position": [
+        -80,
+        -60
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "7f40b49c-a8f9-5bac-afba-f3e21340ddb1",
+      "name": "Note: One client, by the signed account id",
+      "parameters": {
+        "color": 7,
+        "content": "## One client, by the signed account id\nThe vendor account named inside the signed payload picks the client, and only that client's credential may verify it: a valid signature for one client never authorises another. The committed fixture key is accepted only for clients with `settings.webhook_sandbox` (the demo). The tenant arrives in a header the signature does not cover, so outside sandbox mode only the `local` tenant is accepted.",
+        "height": 400,
+        "width": 760
+      },
+      "position": [
+        -80,
+        480
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "a2ab7fa4-e544-5e52-8375-3b137422e97f",
+      "name": "When called by another workflow",
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "scheme",
+              "type": "string"
+            },
+            {
+              "name": "raw_body",
+              "type": "string"
+            },
+            {
+              "name": "headers",
+              "type": "object"
+            },
+            {
+              "name": "url",
+              "type": "string"
+            },
+            {
+              "name": "tenant_id",
+              "type": "string"
+            },
+            {
+              "name": "client_id",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "position": [
+        0,
+        680
+      ],
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1
+    },
+    {
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "51ce3a6e-e6b8-5528-8a58-c2bfda94987f",
+      "name": "Load webhook secrets",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('When called by another workflow').first().json.tenant_id, $('When called by another workflow').first().json.client_id ?? ''] }}"
+        },
+        "query": "-- Every client that could own this webhook, with the credentials and the vendor account ids it is bound to.\nSELECT c.client_id, c.settings->'webhook_secrets' AS secrets, c.settings->>'ghl_webhook_public_key' AS ghl_public_key,\n       c.ghl_location_id, c.sms_number, c.settings->>'twilio_account_sid' AS twilio_account_sid,\n       c.settings->>'retell_agent_id' AS retell_agent_id, c.settings->>'hubspot_portal_id' AS hubspot_portal_id,\n       coalesce((c.settings->>'webhook_sandbox')::boolean, false) AS sandbox, t.kind AS tenant_kind\nFROM client_config c JOIN tenants t ON t.tenant_id = c.tenant_id\nWHERE c.tenant_id = $1 AND c.active AND ($2 = '' OR c.client_id = $2)\nORDER BY c.client_id"
+      },
+      "position": [
+        240,
+        680
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "58a02bdd-d78d-5945-aebb-428357f8bca6",
+      "name": "Verify signature",
+      "parameters": {
+        "jsCode": "// <library signatures> bindWebhook, generated from src/code-nodes/signatures.ts (tested in tests/code-nodes/signatures.test.ts). Edit there, then run npm run code-nodes:sync.\n\nconst { createHash, createHmac, createPublicKey, timingSafeEqual, verify } = require('crypto');\n\nconst ok = { valid: true, reason: null };\n\nconst fail = (reason) => ({ valid: false, reason });\n\n/** Constant-time string comparison (length is not secret). */\nfunction safeEqual(a, b) {\n  const left = Buffer.from(a, 'utf8');\n  const right = Buffer.from(b, 'utf8');\n  return left.length === right.length && timingSafeEqual(left, right);\n}\n\n/** Header lookup that ignores case (n8n lower-cases them, test tools may not). */\nfunction headerValue(headers, name) {\n  const wanted = name.toLowerCase();\n  for (const [key, value] of Object.entries(headers ?? {})) {\n    if (key.toLowerCase() === wanted) return Array.isArray(value) ? String(value[0]) : String(value);\n  }\n  return null;\n}\n\n// n8n's Code node sandbox has no URL or URLSearchParams globals, so form bodies and query strings are parsed here.\nfunction decodeFormComponent(value) {\n  return decodeURIComponent(value.replace(/\\+/g, ' '));\n}\n\n/** application/x-www-form-urlencoded body -> { name: value } (last value wins, as Twilio sends one per name). */\nfunction parseFormBody(raw) {\n  const params = {};\n  for (const pair of raw.split('&')) {\n    if (!pair) continue;\n    const eq = pair.indexOf('=');\n    const name = decodeFormComponent(eq < 0 ? pair : pair.slice(0, eq));\n    params[name] = eq < 0 ? '' : decodeFormComponent(pair.slice(eq + 1));\n  }\n  return params;\n}\n\n/** One query-string parameter of a URL, or null. */\nfunction queryParam(url, name) {\n  const q = url.indexOf('?');\n  if (q < 0) return null;\n  const params = parseFormBody(url.slice(q + 1).split('#')[0] ?? '');\n  return name in params ? (params[name] ?? null) : null;\n}\n\n/** GoHighLevel: Ed25519 over the raw body, base64 signature in X-GHL-Signature. */\nfunction verifyGhlEd25519(\n  rawBody,\n  signature,\n  publicKeySpkiBase64,\n) {\n  if (!signature) return fail('missing X-GHL-Signature header');\n  const key = createPublicKey({\n    key: Buffer.from(publicKeySpkiBase64, 'base64'),\n    format: 'der',\n    type: 'spki',\n  });\n  const valid = verify(null, Buffer.from(rawBody, 'utf8'), key, Buffer.from(signature, 'base64'));\n  return valid ? ok : fail('signature does not match body');\n}\n\n/**\n * Twilio: HMAC-SHA1 with the auth token over the full URL followed by every POST parameter, sorted by name,\n * as name + value with no separators; base64, in X-Twilio-Signature. JSON bodies are signed over the URL\n * only, and the URL carries bodySHA256 = hex SHA-256 of the raw body.\n */\nfunction twilioSignature(url, params, authToken) {\n  const data = Object.keys(params)\n    .sort()\n    .reduce((acc, name) => acc + name + params[name], url);\n  return createHmac('sha1', authToken).update(Buffer.from(data, 'utf8')).digest('base64');\n}\n\nfunction verifyTwilio(\n  url,\n  rawBody,\n  contentType,\n  signature,\n  authToken,\n) {\n  if (!signature) return fail('missing X-Twilio-Signature header');\n  if ((contentType ?? '').includes('application/json')) {\n    const expectedHash = queryParam(url, 'bodySHA256');\n    if (!expectedHash) return fail('JSON webhook without bodySHA256');\n    const actualHash = createHash('sha256').update(rawBody, 'utf8').digest('hex');\n    if (!safeEqual(actualHash, expectedHash)) return fail('body hash does not match bodySHA256');\n    return safeEqual(twilioSignature(url, {}, authToken), signature) ? ok : fail('signature does not match');\n  }\n  return safeEqual(twilioSignature(url, parseFormBody(rawBody), authToken), signature)\n    ? ok\n    : fail('signature does not match');\n}\n\n/** Percent-encodings HubSpot decodes in the request URI before signing (the query string's ? stays). */\nconst HUBSPOT_URI_DECODE = {\n  '%3A': ':',\n  '%2F': '/',\n  '%3F': '?',\n  '%40': '@',\n  '%21': '!',\n  '%24': '$',\n  '%27': \"'\",\n  '%28': '(',\n  '%29': ')',\n  '%2A': '*',\n  '%2C': ',',\n  '%3B': ';',\n};\n\nfunction hubspotSignatureV3(\n  method,\n  uri,\n  rawBody,\n  timestamp,\n  clientSecret,\n) {\n  const decodedUri = uri.replace(\n    /%(3A|2F|3F|40|21|24|27|28|29|2A|2C|3B)/gi,\n    (m) => HUBSPOT_URI_DECODE[m.toUpperCase()] ?? m,\n  );\n  return createHmac('sha256', clientSecret)\n    .update(Buffer.from(method.toUpperCase() + decodedUri + rawBody + timestamp, 'utf8'))\n    .digest('base64');\n}\n\n/** HubSpot v3: base64 HMAC-SHA256 of method + URI + body + timestamp; requests older than 5 minutes fail. */\nfunction verifyHubspotV3(\n  method,\n  uri,\n  rawBody,\n  timestamp,\n  signature,\n  clientSecret,\n  nowMs,\n) {\n  if (!signature) return fail('missing X-HubSpot-Signature-v3 header');\n  if (!timestamp || !/^\\d+$/.test(timestamp)) return fail('missing X-HubSpot-Request-Timestamp header');\n  if (nowMs - Number(timestamp) > 5 * 60 * 1000) return fail('timestamp older than 5 minutes');\n  const expected = hubspotSignatureV3(method, uri, rawBody, timestamp, clientSecret);\n  return safeEqual(expected, signature) ? ok : fail('signature does not match');\n}\n\n/** Retell: x-retell-signature is v=<unix ms>,d=<hex HMAC-SHA256 of raw body + timestamp>, within 5 minutes. */\nfunction verifyRetell(\n  rawBody,\n  signature,\n  apiKey,\n  nowMs,\n) {\n  if (!signature) return fail('missing x-retell-signature header');\n  const match = /^v=(\\d+),d=([0-9a-f]+)$/i.exec(signature.trim());\n  if (!match) return fail('malformed x-retell-signature');\n  const timestamp = Number(match[1]);\n  if (Math.abs(nowMs - timestamp) > 5 * 60 * 1000) return fail('timestamp outside 5 minutes');\n  const expected = createHmac('sha256', apiKey)\n    .update(rawBody + String(timestamp))\n    .digest('hex');\n  return safeEqual(expected, String(match[2]).toLowerCase()) ? ok : fail('signature does not match');\n}\n\n/**\n * ServiceM8 does not sign webhook requests. Its notifications are thin (a record UUID and the changed field\n * names, no values), so the receiver re-fetches the record over the authenticated API before trusting\n * anything. To keep strangers from triggering those fetches, the callback URL is registered with a secret\n * `token` query parameter, checked here in constant time.\n */\nfunction verifyServicem8Token(url, secret) {\n  const token = queryParam(url, 'token');\n  if (!token) return fail('missing token query parameter');\n  return safeEqual(token, secret) ? ok : fail('token does not match');\n}\n\nfunction verifyLeadForm(\n  rawBody,\n  signature,\n  secret,\n  nowMs,\n) {\n  if (!signature) return fail('missing x-backburner-signature header');\n  const match = /^t=(\\d+),v1=([0-9a-f]{64})$/i.exec(signature.trim());\n  if (!match) return fail('malformed x-backburner-signature');\n  const t = Number(match[1]);\n  if (Math.abs(nowMs - t * 1000) > 5 * 60 * 1000) return fail('timestamp outside 5 minutes');\n  const expected = createHmac('sha256', secret).update(`${t}.${rawBody}`).digest('hex');\n  return safeEqual(expected, String(match[2]).toLowerCase()) ? ok : fail('signature does not match');\n}\n\nfunction parseJson(raw) {\n  try {\n    const v = JSON.parse(raw);\n    return v && typeof v === 'object' ? v : null;\n  } catch {\n    return null;\n  }\n}\n\n/**\n * Verifies a webhook and binds it to exactly one client. The vendor account named inside the signed payload\n * (GHL locationId, Twilio AccountSid and the client's own number, Retell agent_id, HubSpot portalId, the\n * ServiceM8 token, the lead form's client_id) picks the candidate, and only that client's credential may\n * verify it, so a valid signature for one client never authorises another. The fixture key is accepted only\n * for clients in sandbox mode. The tenant comes from a header the signature does not cover, so a client that\n * is not in sandbox mode is accepted only in the `local` (production) tenant.\n */\nfunction bindWebhook(input\n\n ) {\n  const { raw, headers, url, clients } = input;\n  const none = (reason, account = null) => ({\n    valid: false,\n    reason,\n    client_id: null,\n    account,\n  });\n  const secret = (c, name) => c.secrets?.[name] ?? null;\n  let account = null;\n  let candidates = [];\n  let check;\n  switch (input.scheme) {\n    case 'ghl-ed25519': {\n      account = parseJson(raw)?.locationId ?? null;\n      if (!account) return none('payload has no locationId');\n      candidates = clients.filter((c) => c.ghl_location_id === account);\n      const signature = headerValue(headers, 'x-ghl-signature');\n      check = (c) => {\n        const keys = [c.ghl_public_key, c.sandbox ? input.fixtureGhlKey : null].filter(Boolean);\n        if (!keys.length) return fail('no GHL public key configured for this client');\n        return (\n          keys.map((k) => verifyGhlEd25519(raw, signature, k)).find((r) => r.valid) ??\n          fail('signature does not match body')\n        );\n      };\n      break;\n    }\n    case 'twilio-hmac-sha1': {\n      const json = (headerValue(headers, 'content-type') ?? '').includes('application/json');\n      const params = json ? (parseJson(raw) ?? {}) : parseFormBody(raw);\n      const sid = String(params.AccountSid ?? '');\n      account = sid || null;\n      if (!sid) return none('payload has no AccountSid');\n      // The client's own number is To on inbound messages and calls, From on delivery receipts.\n      const numbers = [params.To, params.From].filter(Boolean).map(String);\n      candidates = clients.filter(\n        (c) => c.twilio_account_sid === sid && c.sms_number !== null && numbers.includes(c.sms_number),\n      );\n      check = (c) => {\n        const token = secret(c, 'twilio_auth_token');\n        if (!token) return fail('no twilio_auth_token configured for this client');\n        return verifyTwilio(\n          url,\n          raw,\n          headerValue(headers, 'content-type'),\n          headerValue(headers, 'x-twilio-signature'),\n          token,\n        );\n      };\n      break;\n    }\n    case 'hubspot-v3': {\n      const body = parseJson(raw);\n      const first = Array.isArray(body) ? body[0] : body;\n      account = first?.portalId !== undefined ? String(first.portalId) : null;\n      if (!account) return none('payload has no portalId');\n      candidates = clients.filter((c) => c.hubspot_portal_id === account);\n      check = (c) => {\n        const s = secret(c, 'hubspot_client_secret');\n        if (!s) return fail('no hubspot_client_secret configured for this client');\n        return verifyHubspotV3(\n          'POST',\n          url,\n          raw,\n          headerValue(headers, 'x-hubspot-request-timestamp'),\n          headerValue(headers, 'x-hubspot-signature-v3'),\n          s,\n          input.nowMs,\n        );\n      };\n      break;\n    }\n    case 'retell': {\n      account = parseJson(raw)?.call?.agent_id ?? null;\n      if (!account) return none('payload has no call.agent_id');\n      candidates = clients.filter((c) => c.retell_agent_id === account);\n      check = (c) => {\n        const key = secret(c, 'retell_api_key');\n        if (!key) return fail('no retell_api_key configured for this client');\n        return verifyRetell(raw, headerValue(headers, 'x-retell-signature'), key, input.nowMs);\n      };\n      break;\n    }\n    case 'servicem8': {\n      // The callback URL carries a per-client secret token: the token itself identifies the client.\n      candidates = clients.filter((c) => Boolean(secret(c, 'servicem8_webhook_secret')));\n      check = (c) => verifyServicem8Token(url, secret(c, 'servicem8_webhook_secret'));\n      break;\n    }\n    case 'lead-form': {\n      account = parseJson(raw)?.client_id ?? null;\n      if (!account) return none('payload has no client_id');\n      candidates = clients.filter((c) => c.client_id === account);\n      check = (c) => {\n        const s = secret(c, 'lead_form_secret');\n        if (!s) return fail('no lead_form_secret configured for this client');\n        return verifyLeadForm(raw, headerValue(headers, 'x-backburner-signature'), s, input.nowMs);\n      };\n      break;\n    }\n    default:\n      // Only a workflow can name a scheme, so an unknown one is a build error: fail the execution (and raise\n      // an incident) rather than answer a verdict for a scheme that does not exist.\n      throw new Error(`unknown signature scheme ${input.scheme}`);\n  }\n  if (candidates.length === 0) return none('no client is configured for this vendor account', account);\n  let last = fail('signature does not match');\n  for (const c of candidates) {\n    last = check(c);\n    if (!last.valid) continue;\n    if (!c.sandbox && input.tenantKind !== 'local') {\n      return none('tenant header is only honoured for sandbox clients', account);\n    }\n    return { valid: true, reason: null, client_id: c.client_id, account };\n  }\n  return { ...last, client_id: null, account };\n}\n\n// </library>\n\n// The demo sandbox's GHL signing key (public half, committed in fixtures/keys). Accepted only for clients\n// whose config sets settings.webhook_sandbox; a real client sets settings.ghl_webhook_public_key to the key\n// GHL publishes.\nconst FIXTURE_GHL_PUBLIC_KEY_SPKI = 'MCowBQYDK2VwAyEA+7kXtPRJIK6DDfS+mmIsrzbrl21w8nIMzvzl7W1za2s=';\n\nconst input = $('When called by another workflow').first().json;\nconst rows = $input.all().map((i) => i.json).filter((r) => r.client_id);\nconst result = bindWebhook({\n  scheme: input.scheme,\n  raw: input.raw_body ?? '',\n  headers: input.headers ?? {},\n  url: input.url ?? '',\n  clients: rows,\n  tenantKind: rows[0]?.tenant_kind ?? 'visitor',\n  nowMs: Date.now(),\n  fixtureGhlKey: FIXTURE_GHL_PUBLIC_KEY_SPKI,\n});\nreturn [{ json: { scheme: input.scheme, valid: result.valid, reason: result.reason, client_id: result.client_id, account: result.account } }];\n"
+      },
+      "position": [
+        480,
+        680
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    }
+  ],
+  "settings": {
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": "ops-error-handler",
+    "executionOrder": "v1",
+    "saveManualExecutions": true
+  },
+  "tags": []
+}

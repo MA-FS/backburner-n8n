@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Lint, types, unit, contracts, workflow lint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Typecheck (app, tests, tooling, evals)
+        run: npm run typecheck
+      - name: Lint and format
+        run: npm run lint
+      - name: Unit and contract tests (vendor mocks, code nodes, console, evals in replay)
+        run: npm test
+      - name: Workflow lint
+        run: npm run workflows:lint
+      - name: Workflow JSON is normalised and Code nodes match src/code-nodes
+        run: npm run workflows:normalise -- --check && npm run code-nodes:sync -- --check
+      - name: Generated JSON Schemas are up to date
+        # git status, not git diff, so a newly generated schema file that was never committed also fails.
+        run: |
+          npm run contracts:gen
+          git status --porcelain -- contracts/schema | tee /dev/stderr | (! grep -q .)
+      - name: Evals in replay mode, reports match the committed results
+        run: npm run evals -- --check
+
+  e2e:
+    name: Cold boot e2e, then warm restart
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      COMPOSE_PROJECT_NAME: bb-ci
+      PORT_OFFSET: "0"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Pull pinned images
+        run: docker compose pull --quiet --ignore-buildable
+      - name: Cold boot, every stack suite, warm restart, rerun
+        run: ./scripts/e2e.sh --keep
+      - name: Service logs
+        if: failure()
+        run: ./scripts/stack.sh logs --no-color --timestamps > compose.log; tail -n 400 compose.log
+      - name: Upload logs
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: compose-logs
+          path: compose.log
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Tear down
+        if: always()
+        run: ./scripts/stack.sh down -v

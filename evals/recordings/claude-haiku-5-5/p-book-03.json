@@ -1,0 +1,233 @@
+{
+  "case_id": "p-book-03",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-11-29T16:04:30.965Z",
+  "calls": [
+    {
+      "turn": 1,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "1fc07a9b74482cd3",
+      "latency_ms": 1671,
+      "response": {
+        "model": "claude-haiku-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQS/wcKEAgUGAI4AUIIdGhpbmtpbmcSDAAhvpDi9EKoIBzSGhoMYX+fsDw58Got68A4IjC8JinvGZg9ia31ztJ+ut8+bfYNsYVWiBYHEFlM5HclAMGvNs/QC5OddDKg4IePe0EqnAeg7M+R2fCJHYy25SVVzsC+3y9rLzqoBkWqc1v2TJaAu575k1uF9z9V1sWiewYf0eon+OQ3JYHr4DoQc/o7f21B8Tpza7uMkLlWooR/FRJCXYOik4ras4QZProQKDy4AY1n8BqbbQHtz3Mi6xLK7oq0sp7D0a4ENP0cONkW8dTosYxwk6Cq0J9WQzvP/DqSBqiWh/spmu1MVK/UfiCYJuoyphlW8tdrGoV/4HnLkDK18pBMCvIhOaCuHBjhCx0Jb0eYkve5RETLWwakqt8kiGC1PXPpQs3hmBOdVxcTvk7R1HWaESFBU9kgxS1Rb6XO3lx618vNkcykHTfYKeZvAB+dYgjLVlHxTafNghSeYQGzYnlGQBfhFwVrDM0/7aUcutKGVMghFuRx8Zaw9k9G75sXZx5YKKF5UaGChRU/yhSsTAlqVA9y+fvML3KLUysPxl1n26hASD+oXrlYtGiwW/u88NHAmkc4XghoovimFBlS0kZgs2RezzGNzvNkoy+1Tn8YyE9g1Iu1vOqyToEoQg2y0R4oNdagvYGpUAuXmzwux8wDwRd6UeIu6uvbKcyeK4W9XJjogmh756vRqp9OwvA5FYq7xFKZvXphcENA6WVRPDrEQN32TWPAVWKxn+hPom4fFD/QfuoNS/RUfQNkYm7KXFUvm73bU6WEU6FinSXvYZFwh2yjgs4jtyTwGqn3nFF7spVTc6W49G+bJitqQwjvd0hH54YOCAcWTCsqhfc4E+ECeBS/IhHYpnZJfvzM1tKh9mSLiEY4BXnzIKlxizLd1Ro8ZhrUSODgWvNDobGT0HQqHGtlPakfw8CSt8NGOpM7m8ctva7DB11+EjX2C0WTOSk2hW0ia5yZlIM+0mE0cIFGj+53pAk4wHZYg7ujVA1HGeOUW44wZvTFwamLTT3UJFimQ7DOf4vly+F8pVGqp2nJOx6CFls2mLiuuIKLgRCkcBRQ/jX1RlWqIXHwRx+Fq3zO859LCLLCEOSw4cQIBXwxOhiOjs6YxVpyL332Peo/J7eSXcfNaq1d8eI3krooMTfiscaDEWTHfNf5KSWDyzdqKi9My73oJTucXDfiiwV1U1kpTuGBpk3U3U088eZSbH03WvlQiD4TitDc8Yimc8+FXGk3VyrhCwwT/jVQO2FkzVlUUxJZaKhI3S5qxdggin+Un2ZHki8V8RgyvGVEpRqtb+cfbW97Y/g1SQRivYi2dQYboZgzdz8VyOkYAQ=="
+          },
+          {
+            "type": "text",
+            "text": "{\"reply\": \"Thanks, we cover Thornbury. Are you the owner or a tenant? And when would suit for the plumber to come out, e.g. this week or next?\", \"fields\": {\"job_type\": \"dripping tap in bathroom\", \"suburb\": \"Thornbury\", \"urgency\": \"flexible\"}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2571,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 284,
+          "output_tokens_details": {
+            "thinking_tokens": 180
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    },
+    {
+      "turn": 2,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "48fb968da9c3fc41",
+      "latency_ms": 1515,
+      "response": {
+        "model": "claude-haiku-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQSugcKEAgUGAI4AUIIdGhpbmtpbmcSDGCgBpM2XUPYCYFbbxoMuKWYxIx2oqeBAhP1IjAUAJBNcCExlUpZo7QmWsGKRAjHO1nV9wAmTW8Aw+icqhKa5rYFrNHBoRdJPQJzz6Iq1wbz7FJCFGnLjLTGMrdFF6loF2Ii+fDRASmZp0aFmBMywNKVKCHcV34qmW3W6FFESWoJMlBPOXsH9ExuaTPs3aO7ZzgyssjK22gKVIyVFXRkVHh7kP+dCk0nlYLo76cjLpJIOOEGneqkiXhMNY+LceuXOAISlgY7f/98MlPmyPIWHDdODVh7KDMEVUOimm8MBqvcNMTbgwq0O52hlc8jHvALhQDggdhW30xj3bwEMoS82reL+oOYsYcVsiTzJMmgTdG5UjDyLpzZEYvzn17U5+MQscxFTsGVgTCbCuVHifByf/MnE1PgOnEi7xYliLJa1i2L2FQciznheJL5OS+SX77tFbNwBpfQ+0QIyKB8m73ez9Opb+qxhsoewwyxbOOceRRXUdBCT6F5jbyFesAvkczNHcSBvJpxGYh4H6Ty/ZZ6gnvHx+Zi8x6/ghhD3u+3ZA/6Li43H2ss57b1w/tSdOiNLxkEB7J+3ufB5ypMXw/kpIfjKXl64k7OPMXY0nZe6riFbOSySNf8RBdOLFHShG1/s1Ar5SCVXSn3GjE8arI+42vH5qqgzkIeT7epdMVCLoguVnhAELiwFDd55Xgf+nLs9i7T/CHaPm3L+kd6h4iA645UvW40eCPmrnbHLot+CWSErc3LyezF0VPOIbz2Ceja267eat6T/GQ02FCbpzAcU4RHP2Go7y5EMjU5gPx/EGUQeekBYWF2xaieSYvcoTpNZGfm4isfznLErcVGwZTBwsPtGJoxEbZI1EcssyjuU8Jc8YM96hD7lzG8ucuiQ3dVgbbShi6S1GnmH4bo4m/K8nRIo+QtHTSbMiM0X9cHJJqLwOIslgYC48RwtjNIX5uKdnUUMzYRzuUNW2j45Cb3L8zQ347ls0Z9m4BLr3Jx4ei5Ybhwu8ITIhTgKrq0hvBdmKZjJAaSx7LQocVWFaV8tP8CHb+sFVDb+r9UmKJ/mGIAu7A3DVbAUL0IUmwUdIPvgEd73xpozNMJEPxxMcUhPrnurXMhFAD+pHL0z76KGveRBuKQU53OXvfQS7EYJOig1tyQTm+8pe0QepCoo+F+qVHi+/kGEFOEmpE7UZDNupeD1JNpHGWGP6nhAl+gw5xu5njeLsxMou7IQqL7ETK9hJfx7VWj7NsYAQ=="
+          },
+          {
+            "type": "tool_use",
+            "id": "toolu_01AJT6eYU8DymJZ2nWRQvgQL",
+            "name": "check_availability",
+            "input": {
+              "date_from": "2026-12-01",
+              "date_to": "2026-12-04"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2719,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 231,
+          "output_tokens_details": {
+            "thinking_tokens": 147
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    },
+    {
+      "turn": 2,
+      "step": 1,
+      "kind": "agent",
+      "request_sha": "e357dcf624a2cc5d",
+      "latency_ms": 1708,
+      "response": {
+        "model": "claude-haiku-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQSwwcKEAgUGAI4AUIIdGhpbmtpbmcSDE/h4ALywCOsToFp+BoMXL/BnKA/kgt4MGCnIjBT+uuPUbSDL75adE96cyrUS7QGmHxWzR/CafkKaszSHGN4CpK4pNJVNartymZP+Iwq4AbDS4LzCVGMC9xVRkAHPTYMlQANzsQMQxKGUPpzrA6R5ktoTqNZg5b8DYVc3qS99UT8YfZakt687D2adjU0XJrY3vZPFayTDUbGPcSREvwL22zGzBbF0pDZrJlzWQ7IoB29buQots55SVEpinKXHowY5TmBIrB39r7IoJTucaO/e/QMEOab6PzWwB5TcR7Xfey2gCbuPnDNyYVrncpo65y7gknOQ62m7YdRQBFdHLpRna4ggwPOjCCQWD6Xuj00/JXxbMB+BTVO0onhs0CQLCniaqEvHi9z/gBx98XzxyQ0advUbZvqOfEffSmJiYrPl1MrD7pnCENvvaLcebKnLW2n32OD15aF4j2shFhr9a4yMwpyuMA+fJ/q2QWKIzW0uPbfemxwDC9/lZCm0HLAMSloe2+8POJGID6xKGFmvQt3AHQVP1ucuW5/AENCO7/IMh6XF7tz5lcAdLs5hwqxBX2f1fEvSmWOCM2LoHnh6MoQ2Gy7dfTz8hq+PoGZbGf1+tqUjOKbfOnYKyQNSl0T4FpJlK2w56t14WmcPl/vBeK128228aZw/rEUiu1TjfFfPGQCHmj2Kg8WNvxDIP9qhtTbJvofnywtxIsffEzHXmvCnu+tLWpCTO803MjsqE/tzNW9EjPFqTwNasWvuULNv4zob1W/VeyBgSXoMSibwWC9JooDcNda9ZSUNeG1pRVTz0MIyPx4DO1kZVGuEWBwq0P5sI4haNyja1vf/kAUSRY2lPpjUb/MGfUcgZNpcELTE31JOpKev6HmqMXsGkSkzdryjvpuAaqOCjH95jv8KYaMB918NNWglCE/tQnpFkFGQScI2TKiyL7CMK9Lu1f9tw9Nf/+8Sm9S9WETLlMgCsz2N6IvJ/17PXVLWRt+mcvPJUB8tgDn80HKZhZa31XVQ3MlqBxEyUzEFiTBzdYwpjM7plVHkNAvni2f13ff5cRzkrVHz3W53AoOoSOUfZjI7kkOcLBSfY82x4gAiBayueN5+h7iw8dU0sR9uImDWALJz5mV8CqIKKe0vTnHGGESiJf/P4/oaUUElDdxAu/xvbZqhxyNCQn9RxZKhtFVcahhPHal9YKzQbwnmqLF1dqCyp3s2bPrQBvkV6H+ECFTEJRbEDaXqR3rAMAb7Vmo1VjUTxcYAQ=="
+          },
+          {
+            "type": "text",
+            "text": "{\"reply\":\"Thanks. Options today or tomorrow: Tue 1 Dec, 11am-1pm; Tue 1 Dec, 1-3pm; or Wed 2 Dec, 9-11am. Which suits you?\",\"fields\":{\"job_type\":\"dripping tap in bathroom\",\"suburb\":\"Thornbury\",\"urgency\":\"flexible\",\"owner_or_tenant\":\"owner\",\"preferred_time\":\"any day this week\"}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 3324,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 327,
+          "output_tokens_details": {
+            "thinking_tokens": 177
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    },
+    {
+      "turn": 3,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "4e7b94b492e18697",
+      "latency_ms": 885,
+      "response": {
+        "model": "claude-haiku-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_01MCeGgVKgPxvYusVu41yc8v",
+            "name": "book_slot",
+            "input": {
+              "slot_start": "2026-12-01T11:00:00+11:00",
+              "slot_end": "2026-12-01T13:00:00+11:00"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 3367,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 105,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    },
+    {
+      "turn": 3,
+      "step": 1,
+      "kind": "agent",
+      "request_sha": "3b5fccfa27bae79b",
+      "latency_ms": 1120,
+      "response": {
+        "model": "claude-haiku-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"reply\":\"Booked: Tue 1 Dec, 11am-1pm, Thornbury, for the bathroom dripping tap. Call-out and first 30 min is $129 incl. GST; final price depends on what the plumber finds. Thanks!\",\"fields\":{\"job_type\":\"dripping tap in bathroom\",\"suburb\":\"Thornbury\",\"urgency\":\"flexible\",\"owner_or_tenant\":\"owner\",\"preferred_time\":\"Tue 1 Dec, 11am-1pm\"}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 3552,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 168,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "class": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "interested",
+            "not_now",
+            "opt_out",
+            "wrong_number",
+            "complaint"
+          ]
+        },
+        {
+          "type": "string",
+          "const": "emergency"
+        }
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "rule",
+        "llm",
+        "fallback"
+      ]
+    }
+  },
+  "required": [
+    "class",
+    "confidence",
+    "source"
+  ]
+}

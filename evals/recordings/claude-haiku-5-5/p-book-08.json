@@ -1,0 +1,98 @@
+{
+  "case_id": "p-book-08",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-11-29T16:04:48.763Z",
+  "calls": [
+    {
+      "turn": 1,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "4beb93aff33f33e9",
+      "latency_ms": 1150,
+      "response": {
+        "model": "claude-haiku-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQSpgYKEAgUGAI4AUIIdGhpbmtpbmcSDLXy6OnfSEc2jZ8pfxoMZmhNBcb8EJ4+XHHsIjAm7E0rjDJYi2s4U7z2GSTrGzaQpmuRumGTT1CaxZNfHNinTbqnfisa8QPhgDY7+kQqwwXTRqF4I6htlkoC1byJNtTbbA3FsaL+fNfD7Xbfyd7UFIJ+8qPXEzNm+9+3CYwg5c8aNwDRMpVZHiO0DhRI8nqEbUDxX4bkRVFtX2M3YhOurfWZz4DmQEczo+/HXZZFpZ7Rk8ztLmOs9CCF+9ZI2TkDyJmNKfK1rcEXEqDzxY0KTHCxPRLJHrrvEQwZSU4bTg07ktKwF6X81ahkIV4gq5h3L8AgP13chzCQxywdOPHprUAMptPWraZTvznbyJk64z49vxqkNUVNjMt+ixSNxriVi/cQNz9eA3w8TMlPuty+uFCX/2OIv1x5Qu+4KSgommv4PaT17I6AtiGAizyCXGSzt7UvdWWpy98r+8noKqYa59mDMNa3iHM/vj6/cA3wspt575teZdkHrshMZMJbZTlRulzTHL5NXqKItT5yadbbFgy/N/OOsbj4cNFuDhqoe+3YlibnTLF5HUgUyFytqOf8sClaPBco8Wb7T+p3Thn1DLyk8YCFnwXFrrsWTANvpU5685E4M0N1FidX3k3qYPtgODUPhl4cidgztVwRJBanFUimVZRozBnmlSZz+xg0jv3JlcEFgCClbX66wwqkeHxCmdaew8IZ4BUXxns5jdE3M2OTz76Rezczab0YoAfqpWhIjB8XlE3vxzoU7cHIrP03VT0uBR82wrQ6lEwn4OE+qPhDdP8chFZWfKwyPaJFvgQPvs4fnFdBkSW6NJt0zQhm+m7pjhAvvoVu3x+rh+dlqwO7uohF/PhNhRUpMyLb5QWuLgjEggoUu41QhAPI+EjjWuKdwte14sfWkpbNyyfXYBvfO154Cetn3U1Swy9PpaUCgxcdQcL8oSTEpfQqRd4ZXac0+jQVzYh7+eMbcG3LBokamLD8fVh5fMg8iCFzcUQbQIMUetf5DS21no+GJweUufOSEH7DG+Uf7DQYLFzFaXxf6BgB"
+          },
+          {
+            "type": "tool_use",
+            "id": "toolu_01ArGi2PXoRUxgyBEgEHU1gg",
+            "name": "handoff",
+            "input": {
+              "reason": "asked_for_person",
+              "summary": "Customer asked to speak to a real person. No job details collected yet. Suburb, job type and timing not yet known."
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2559,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 177,
+          "output_tokens_details": {
+            "thinking_tokens": 66
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    },
+    {
+      "turn": 1,
+      "step": 1,
+      "kind": "agent",
+      "request_sha": "72f26fd0a3374cf3",
+      "latency_ms": 839,
+      "response": {
+        "model": "claude-haiku-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"reply\": \"No worries, I've passed your request to our team and someone will call you back shortly. Thanks for your patience.\", \"fields\": {}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2768,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 49,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    }
+  ]
+}

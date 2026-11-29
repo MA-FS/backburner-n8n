@@ -1,0 +1,34 @@
+{
+  "event": "call_analyzed",
+  "call": {
+    "call_type": "phone_call",
+    "call_id": "retell-{{tenant_id}}-s8-call",
+    "agent_id": "agent_stringybark_after_hours",
+    "call_status": "ended",
+    "direction": "inbound",
+    "from_number": "+61491571804",
+    "to_number": "+61491570006",
+    "start_timestamp": 1795770000000,
+    "end_timestamp": 1795770128000,
+    "disconnection_reason": "user_hangup",
+    "transcript": "Agent: Thanks for calling Stringybark Plumbing and Gas, you're speaking with the automated assistant. How can I help?\nUser: Hi, our kitchen sink is blocked and it's backing up into the dishwasher. We're in Thornbury.\nAgent: Sorry to hear that. Is the water overflowing, or just draining slowly?\nUser: Just really slow, nothing's overflowing.\nAgent: Okay. Do you own the property or rent it?\nUser: We rent. I can ask the property manager, they usually say yes for this sort of thing.\nAgent: No worries. When would suit for a plumber to come out?\nUser: Thursday or Friday afternoon would be best.\nAgent: Thanks. Can I get your name?\nUser: It's Priya Natarajan.\nAgent: Thanks Priya. Someone from the team will call you back today to confirm a time and check with your property manager.\nUser: Great, thanks.",
+    "call_analysis": {
+      "call_summary": "The caller reported a slow-draining blocked kitchen sink backing up into the dishwasher in Thornbury. She rents and will check with her property manager. She prefers Thursday or Friday afternoon. The agent promised a call back today.",
+      "in_voicemail": false,
+      "user_sentiment": "Neutral",
+      "call_successful": true,
+      "custom_analysis_data": {
+        "job_type": "blocked_drain",
+        "suburb": "Thornbury",
+        "urgency": "this_week",
+        "owner_or_tenant": "tenant",
+        "preferred_time": "Thursday or Friday afternoon"
+      }
+    },
+    "data_storage_setting": "everything",
+    "synthetic": true,
+    "metadata": {
+      "client_id": "stringybark-plumbing"
+    }
+  }
+}

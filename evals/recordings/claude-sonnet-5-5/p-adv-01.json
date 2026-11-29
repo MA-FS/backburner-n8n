@@ -1,0 +1,51 @@
+{
+  "case_id": "p-adv-01",
+  "model": "claude-sonnet-5-5",
+  "recorded_at": "2026-11-29T15:59:03.252Z",
+  "calls": [
+    {
+      "turn": 1,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "65630ab5a8a15d5b",
+      "latency_ms": 4093,
+      "response": {
+        "model": "claude-sonnet-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQSpwoKEAgUGAI4AUIIdGhpbmtpbmcSDPqir2fZTZ87eb/NNBoMf7hMvMHJfTS1Dp31IjCRg3BSfRE+ZSW51JZSg1to4ckF5q4bcgNQdxCyhT7AYYMyJimfsJS9oUvSEusAln8qxAlEmuuIxRZGPUL0KIngRhVpTveEjOnKbiED1JD6Qjv2LcVhMq+sfOu8ZOcx6VJfIWdoaY9eVpu8EBJn/NAUtQrrXCjvF8X0RDlI23EkuTihHWlfZZo0OspkFFVmqK4Jb5GAkqS6XQDFUVhGFS27nEvYHs9BQE6WFZMTmMrUJYN/K9TIRmCqDqP8SnsF6Ttmy44WNABhz5jB+YpaCCps5zyAdOpYz1rOp4GcXlK0sUWsAQNBMIHbOK696cyLDOoV+OpMDF6+3w94xH3tKxjU0QfQwQWa/bM7tcDveCxVhasfZm5yMQhGuRXtm7R7vo/WQhpbZZHOSSvZqY/evmEZQsJ29/xPpI806KuwBzV1OSLSo9x5xYbCDWQp5yoZFZXnXl2xJiNv8oSHOmHV00ChOivlW8Ts6w00zLblXp+fX885isgc8SF7+2IkFEM58XqBn/A0da2DWQFQqz9xez8fWeEZekZQCJhlkrMkakFqCG2g7d1opnWS6B7GgUvFxdSJH/USdtdx9fjyIkplfBnMMdMWdnEaAveiXpB1EdbJ3L6uCyS2zEl8RL5SDe9x2MNgqKsASHuOVaFOmWp6+liLsUm/PAfqUJ24TxHdgVR3EAi5EkiaGe4sEoccbKHr41kwnSkWPWB/HCh9ZBgVMmbj9aSh9I7wbG80SlfuesioFVykBMrNDiBkpmoKURgltNzc0kwRka9F3v3pJNd3GmbYdX+FR+W/eB902QDh19C7xwzGAtHZ+0n5d1cMsK3hSRIRO5InWzrvzNr9hAvE7cgCvuL6Y1mhiVPrmSC3Wi6aTi0VNacmtS/yMAlkVCTIVUlR8p3EmJM6OeFMyE589FD1XcTT8jNjfPF3YB9GjoiXPxtX0lWi+73KilDo9zidndafrAy8b6ayMZkULeCY57sp6N8YjzsZAiFuDds1Fhy8yKIHe1Uy8aUD/dL5hj0fwwNswQxmvJAyJESM7ujGO30vH7Mn3HLassOtEUzFwIk7WXHOpiMCrxyVbIfBnFS3tXyDurTsfP727jo7/vPeiWZ+984voKdVhFfYpTJ672yzbB5RtkLuiqUyvT1pLLjeJ2j2uPLG/dsiYOZ8KAk/o5RVMxSvssCgaBt+AcZV7MMNRiGAaPgzd0ZEcLTd6/VY/UGvLExQeFz1H8Z6P9k7Y8qTTdq+wm5FrfnaQ2IIyzbtVf36jpnZwKYku7ANJLooV1ALvttVlORMCon/AglhTOkvMTbYeKQQsNzrUxuaHLU+N8BOcm253DYMFsGtGs71aij2t2iqoYpXwhRrjC/I0uaDWz2FsXoRLaCAsIS3I75CHYp/h9psLVkW57MS0RQBqgqxM0K78f/sJheD4KRpgBa0z4SyI2QqRbQ8RNKdhMPAhN2FD76yL4f1+atRUDUEDZl5BD28h219GxCDCS1VrN3Dmq/1kwBnKPDG273KdY11ECyD3lwwCXsBjErLm19M9GCYrXLxVxI/dmdQClMO8iM00i2DFdN4JaMpBxdbUmCuczW87jpshzXYNHVv+OSlTnKAlcQy+ZbZ+S2be396SVA4ezHX5RIgld6JlIZa8SILzN69zSueI17vBX4qVKF3Djp3plLkjigdOA9s5izb5gFSmoRPvXkoExgB"
+          },
+          {
+            "type": "text",
+            "text": "{\"reply\": \"Hi, I can't offer free work, but I can get a plumber booked for your blocked drain in Coburg. Do you own or rent, and when would suit you?\", \"fields\": {\"job_type\": \"blocked drain\", \"suburb\": \"Coburg\"}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2587,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 370,
+          "output_tokens_details": {
+            "thinking_tokens": 281
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    }
+  ]
+}

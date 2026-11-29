@@ -1,0 +1,1169 @@
+{
+  "active": false,
+  "connections": {
+    "Apply send gates": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Render message",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Capacity check applies?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Fetch booked schedule",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Apply send gates",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Claim due touches": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Group by client",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Compute booked utilisation": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Apply send gates",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Drain now": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Summarise drain run",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Every minute": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Read drain request",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Fetch bookable staff": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Compute booked utilisation",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Fetch booked schedule": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Fetch bookable staff",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Group by client": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Capacity check applies?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Prepare drain request": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Drain now",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Read drain request": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Claim due touches",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Render message": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Route by channel",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Route by channel": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Send via sub-send-sms",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Send via sub-send-email",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Run from ops webhook": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Prepare drain request",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Send via sub-send-email": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Record email outcome",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Send via sub-send-sms": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Record SMS outcome",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Summarise drain run": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Respond with summary",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "When called to drain": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Read drain request",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "id": "campaign-outbox-drain",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "name": "campaign-outbox-drain",
+  "nodes": [
+    {
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "cred-ops-webhook",
+          "name": "Ops webhook token"
+        }
+      },
+      "id": "5bc2ee92-3dd5-5fce-be8e-1b31191be5f8",
+      "name": "Run from ops webhook",
+      "parameters": {
+        "authentication": "headerAuth",
+        "httpMethod": "POST",
+        "options": {},
+        "path": "ops/outbox-drain",
+        "responseMode": "responseNode"
+      },
+      "position": [
+        0,
+        -260
+      ],
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "webhookId": "83b8a8a6-542a-592d-b807-a75dcc0b8575"
+    },
+    {
+      "id": "d4ed5823-d4b5-5091-b63b-1753f9091ae5",
+      "name": "Prepare drain request",
+      "parameters": {
+        "jsCode": "// Body: { as_of?: ISO timestamp, limit?: number }. The tenant comes from the x-backburner-tenant header.\nconst crypto = require('crypto');\nconst item = $input.first().json;\nconst b = item.body ?? {};\nreturn [{ json: {\n  run_id: crypto.randomUUID(),\n  as_of: b.as_of ? String(b.as_of) : '',\n  tenant_id: item.headers?.['x-backburner-tenant'] || 'local',\n  batch_size: Number(b.limit || 200),\n} }];\n"
+      },
+      "position": [
+        240,
+        -260
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "alwaysOutputData": true,
+      "id": "bd1fc0de-28a4-5815-a386-e75b21efd04e",
+      "name": "Drain now",
+      "parameters": {
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "campaign-outbox-drain"
+        },
+        "workflowInputs": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "run_id",
+              "id": "run_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "as_of",
+              "id": "as_of",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "tenant_id",
+              "id": "tenant_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "batch_size",
+              "id": "batch_size",
+              "removed": false,
+              "required": false,
+              "type": "number"
+            }
+          ],
+          "value": {
+            "as_of": "={{ $json.as_of }}",
+            "batch_size": "={{ $json.batch_size }}",
+            "run_id": "={{ $json.run_id }}",
+            "tenant_id": "={{ $json.tenant_id }}"
+          }
+        }
+      },
+      "position": [
+        480,
+        -260
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "executeOnce": true,
+      "id": "b8c2c236-2e4d-52a7-9731-171b7fdd7cd9",
+      "name": "Summarise drain run",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('Prepare drain request').first().json.run_id, $('Prepare drain request').first().json.tenant_id] }}"
+        },
+        "query": "SELECT $1::text AS run_id, $2::text AS tenant_id,\n       count(*) FILTER (WHERE type = 'campaign.touch_sent')::int AS marketing_sent,\n       count(*) FILTER (WHERE type = 'review.sent')::int AS checkins_sent,\n       coalesce(sum((payload->>'count')::int) FILTER (WHERE type = 'campaign.touch_held'), 0)::int AS held,\n       coalesce(sum((payload->>'count')::int) FILTER (WHERE type = 'campaign.touch_cancelled'), 0)::int AS cancelled,\n       coalesce(sum((payload->>'count')::int) FILTER (WHERE type = 'campaign.paused'), 0)::int AS paused,\n       count(*) FILTER (WHERE type = 'campaign.touch_failed')::int AS failed,\n       coalesce(jsonb_object_agg(payload->>'reason', (payload->>'count')::int) FILTER (WHERE payload ? 'reason'), '{}'::jsonb) AS by_reason\nFROM events\nWHERE payload->>'run_id' = $1"
+      },
+      "position": [
+        720,
+        -260
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "c8ea5257-99e9-5382-82a7-749e70ab4ead",
+      "name": "Respond with summary",
+      "parameters": {
+        "options": {
+          "responseCode": 200
+        },
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, as_of: $('Prepare drain request').first().json.as_of || null, ...$json } }}"
+      },
+      "position": [
+        960,
+        -260
+      ],
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5
+    },
+    {
+      "id": "d4f9e607-bb70-5719-8a02-9e643356ff20",
+      "name": "Every minute",
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 1
+            }
+          ]
+        }
+      },
+      "position": [
+        0,
+        200
+      ],
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2
+    },
+    {
+      "id": "00641d90-86df-5150-942b-087c9da009c4",
+      "name": "When called to drain",
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "run_id",
+              "type": "string"
+            },
+            {
+              "name": "as_of",
+              "type": "string"
+            },
+            {
+              "name": "tenant_id",
+              "type": "string"
+            },
+            {
+              "name": "batch_size",
+              "type": "number"
+            }
+          ]
+        }
+      },
+      "position": [
+        0,
+        400
+      ],
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1
+    },
+    {
+      "id": "93a49167-2b41-51ce-9d97-d9129ef8daf3",
+      "name": "Read drain request",
+      "parameters": {
+        "jsCode": "// Scheduled ticks drain every tenant at its own clock; an ops call can pin `as_of` and one tenant.\nconst crypto = require('crypto');\nconst j = $input.first().json;\nreturn [{ json: {\n  run_id: j.run_id || crypto.randomUUID(),\n  as_of: j.as_of || '',\n  tenant_id: j.tenant_id || '',\n  batch_size: Number(j.batch_size || 200),\n} }];\n"
+      },
+      "position": [
+        240,
+        300
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "ec1c5d85-a595-554e-a73e-88673381595b",
+      "name": "Claim due touches",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$json.as_of, $json.tenant_id, $json.batch_size] }}"
+        },
+        "query": "-- Claim due touches with a lease. FOR UPDATE SKIP LOCKED lets overlapping drains (or several workers in queue\n-- mode) run without double-sending; an expired lease (a crashed run) is claimed again. At most\n-- limits.sends_per_minute touches per client are claimed per one-minute tick.\nWITH clock AS (\n  SELECT t.tenant_id,\n         COALESCE(NULLIF($1, '')::timestamptz,\n                  (t.meta->>'clock_now')::timestamptz + (now() - COALESCE((t.meta->>'clock_set_at')::timestamptz, now())),\n                  now()) AS now\n  FROM tenants t\n  WHERE $2 = '' OR t.tenant_id = $2\n),\ndue AS (\n  SELECT o.outbox_id, o.tenant_id, o.client_id, o.purpose, k.now AS as_of\n  FROM outbox o\n  JOIN clock k ON k.tenant_id = o.tenant_id\n  WHERE (o.status IN ('pending', 'held') AND o.due_at <= k.now)\n     OR (o.status = 'leased' AND o.lease_until < now())\n  ORDER BY o.due_at, o.outbox_id\n  LIMIT $3\n  FOR UPDATE OF o SKIP LOCKED\n),\nranked AS (\n  SELECT d.*, row_number() OVER (PARTITION BY d.tenant_id, d.client_id ORDER BY d.outbox_id) AS rn,\n         coalesce((c.limits->>'sends_per_minute')::int, 30) AS per_minute\n  FROM due d JOIN client_config c ON c.tenant_id = d.tenant_id AND c.client_id = d.client_id\n),\nclaimed AS (\n  UPDATE outbox o\n  SET status = 'leased', lease_until = now() + interval '5 minutes', lease_token = gen_random_uuid(), updated_at = now()\n  FROM ranked r\n  WHERE o.outbox_id = r.outbox_id AND r.rn <= r.per_minute\n  RETURNING o.outbox_id, o.tenant_id, o.client_id, o.purpose, o.lease_token, r.as_of\n)\nSELECT k.*, c.servicem8_enabled, c.timezone AS client_timezone, c.hours->'business' AS business_hours,\n       c.settings->'vendor_base_urls'->>'servicem8' AS servicem8_base\nFROM claimed k JOIN client_config c ON c.tenant_id = k.tenant_id AND c.client_id = k.client_id"
+      },
+      "position": [
+        480,
+        300
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "d24cd8f5-6d67-53c6-96e3-d41730ca0a17",
+      "name": "Group by client",
+      "parameters": {
+        "jsCode": "// One item per client in this batch, with the window for the capacity check (the next five business days).\nconst run = $('Read drain request').first().json;\nconst rows = $input.all().map((i) => i.json).filter((r) => r.outbox_id);\nconst groups = new Map();\nfor (const r of rows) {\n  const key = `${r.tenant_id}/${r.client_id}`;\n  if (!groups.has(key)) groups.set(key, { ...r, leases: [], marketing: 0 });\n  const g = groups.get(key);\n  g.leases.push({ outbox_id: Number(r.outbox_id), lease_token: r.lease_token });\n  if (r.purpose === 'marketing') g.marketing++;\n}\nconst stamp = (d, tz) => {\n  const p = Object.fromEntries(new Intl.DateTimeFormat('en-AU', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit', hourCycle: 'h23' }).formatToParts(d).map((x) => [x.type, x.value]));\n  return `${p.year}-${p.month}-${p.day}`;\n};\nconst DAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];\nreturn [...groups.values()].map((g) => {\n  const asOf = new Date(g.as_of);\n  const hours = g.business_hours ?? { days: ['mon', 'tue', 'wed', 'thu', 'fri'], start: '07:00', end: '17:00' };\n  const [sh, sm] = hours.start.split(':').map(Number);\n  const [eh, em] = hours.end.split(':').map(Number);\n  const dates = [];\n  for (let i = 1; dates.length < 5 && i < 15; i++) {\n    const d = new Date(asOf.getTime() + i * 86400000);\n    const dow = new Intl.DateTimeFormat('en-AU', { timeZone: g.client_timezone, weekday: 'short' }).format(d).slice(0, 3).toLowerCase();\n    if (hours.days.includes(dow)) dates.push(stamp(d, g.client_timezone));\n  }\n  return { json: {\n    run_id: run.run_id, tenant_id: g.tenant_id, client_id: g.client_id, as_of: g.as_of, leases: g.leases,\n    check_capacity: Boolean(g.servicem8_enabled && g.marketing > 0 && g.servicem8_base),\n    servicem8_base: g.servicem8_base, business_dates: dates, hours_per_day: (eh * 60 + em - sh * 60 - sm) / 60,\n    schedule_filter: `active eq 1 and start_date gt '${dates[0]} 00:00:00' and start_date lt '${dates[dates.length - 1]} 23:59:59'`,\n  } };\n});\n"
+      },
+      "position": [
+        720,
+        300
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "849df58e-313f-59a9-bbb6-d735832db708",
+      "name": "Capacity check applies?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "8e6d2843-b126-5c5b-ab9e-5f52dd73ae3e",
+              "leftValue": "={{ $json.check_capacity }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": true
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "position": [
+        960,
+        300
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "cred-servicem8",
+          "name": "ServiceM8 API key"
+        }
+      },
+      "id": "d21d4571-ccfc-5e85-aa54-968056e4833d",
+      "maxTries": 3,
+      "name": "Fetch booked schedule",
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-backburner-tenant",
+              "value": "={{ $('Capacity check applies?').item.json.tenant_id }}"
+            }
+          ]
+        },
+        "method": "GET",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true
+            }
+          },
+          "timeout": 15000
+        },
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "$filter",
+              "value": "={{ $json.schedule_filter }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "sendQuery": true,
+        "url": "={{ $json.servicem8_base }}/api_1.0/jobactivity.json"
+      },
+      "position": [
+        1200,
+        160
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "waitBetweenTries": 2000
+    },
+    {
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "cred-servicem8",
+          "name": "ServiceM8 API key"
+        }
+      },
+      "id": "6dcd367a-d726-526b-a336-492b455d2149",
+      "maxTries": 3,
+      "name": "Fetch bookable staff",
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-backburner-tenant",
+              "value": "={{ $('Capacity check applies?').item.json.tenant_id }}"
+            }
+          ]
+        },
+        "method": "GET",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true
+            }
+          },
+          "timeout": 15000
+        },
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "$filter",
+              "value": "active eq 1"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "sendQuery": true,
+        "url": "={{ $('Capacity check applies?').item.json.servicem8_base }}/api_1.0/staff.json"
+      },
+      "position": [
+        1440,
+        160
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "waitBetweenTries": 2000
+    },
+    {
+      "id": "873e6162-3a9a-5bf6-a070-6655740c421f",
+      "name": "Compute booked utilisation",
+      "parameters": {
+        "jsCode": "// Booked utilisation = scheduled hours on the next five business days / (bookable staff x business hours).\n// If ServiceM8 cannot be read, utilisation is unknown and the throttle does not pause (it is a business\n// throttle, not a compliance gate); the trace says so.\nconst g = $('Capacity check applies?').item.json;\nconst sched = $('Fetch booked schedule').item.json;\nconst staff = $json;\nconst ok = !sched.error && !staff.error && Array.isArray(sched.body) && Array.isArray(staff.body);\nlet utilisation = null;\nlet detail = { error: ok ? null : String(sched.error?.message ?? staff.error?.message ?? 'unreadable response') };\nif (ok) {\n  const days = new Set(g.business_dates);\n  const parse = (s) => new Date(`${String(s).replace(' ', 'T')}Z`).getTime();\n  let hours = 0;\n  for (const a of sched.body) {\n    if (Number(a.active ?? 1) !== 1 || String(a.activity_was_scheduled) !== '1') continue;\n    if (!days.has(String(a.start_date).slice(0, 10))) continue;\n    hours += Math.max(0, (parse(a.end_date) - parse(a.start_date)) / 3600000);\n  }\n  const bookable = staff.body.filter((s) => Number(s.active ?? 1) === 1 && Number(s.hide_from_schedule ?? 0) !== 1).length;\n  const capacity = bookable * g.hours_per_day * g.business_dates.length;\n  utilisation = capacity > 0 ? Math.round((hours / capacity) * 1000) / 1000 : null;\n  detail = { scheduled_hours: hours, bookable_staff: bookable, capacity_hours: capacity };\n}\nreturn { json: { ...g, utilisation, capacity: detail } };\n",
+        "mode": "runOnceForEachItem"
+      },
+      "position": [
+        1680,
+        160
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "81345142-f48a-5345-b083-7f8dfcad84ee",
+      "name": "Apply send gates",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$json.tenant_id, $json.client_id, JSON.stringify($json.leases), $json.as_of, $json.utilisation === null || $json.utilisation === undefined ? '' : String($json.utilisation), $json.run_id, $workflow.id, $execution.id] }}"
+        },
+        "query": "-- Send-time gates for one client's claimed touches, applied in one statement. Compliance first (suppression,\n-- reachability, consent), then sequence exits (any reply, booking or call since enrolment), then timing: the\n-- recipient's local window (DST-aware; unknown timezone holds), the opt-out circuit breaker, the capacity\n-- throttle and the weekly cap. Holds move due_at to when the touch may next go; cancellations are final.\n-- Marketing sends then draw from the client's per-minute quota (shared by overlapping drains; the rest wait a\n-- minute). Every write is fenced by the lease token, so a run whose lease was lost changes nothing. Everything\n-- not sent is written to the ledger. Returns the touches that may be sent now.\nWITH lease AS (\n  SELECT * FROM jsonb_to_recordset($3::jsonb) AS x(outbox_id bigint, lease_token uuid)\n),\ncfg AS (\n  SELECT c.*,\n         coalesce((c.limits->>'marketing_touches_per_week')::int, 2) AS weekly_cap,\n         coalesce((c.limits->>'optout_circuit_breaker_rate')::numeric, 0.025) AS breaker_rate,\n         coalesce((c.limits->>'optout_circuit_breaker_min_sample')::int, 20) AS breaker_min,\n         coalesce((c.limits->>'capacity_pause_utilisation')::numeric, 0.85) AS capacity_max,\n         coalesce((c.limits->'inferred_consent_max_age_days'->>'quote')::int, 180) AS max_quote_days,\n         coalesce((c.limits->'inferred_consent_max_age_days'->>'service')::int, 548) AS max_service_days,\n         coalesce((c.limits->>'sends_per_minute')::int, 30) AS per_minute\n  FROM client_config c WHERE c.tenant_id = $1 AND c.client_id = $2\n),\nclaimed AS (\n  SELECT o.*, c.phone_e164, c.email, c.first_name, c.timezone AS contact_tz, e.status AS enrollment_status,\n         e.enrolled_at, e.campaign, $4::timestamptz AS as_of,\n         CASE WHEN o.purpose = 'marketing' THEN cfg.hours->'reactivation' ELSE cfg.hours->'conversational' END AS win,\n         CASE WHEN o.purpose = 'marketing' THEN c.timezone ELSE coalesce(c.timezone, cfg.timezone) END AS tz,\n         CASE WHEN e.campaign = 'stale-quote' THEN cfg.max_quote_days ELSE cfg.max_service_days END AS max_inferred_days,\n         -- Express consent unless the campaign explicitly allows inferred consent and records the basis.\n         coalesce((cfg.settings->'campaigns'->e.campaign->>'require_express_consent')::boolean, false)\n           OR NOT (coalesce((cfg.settings->'campaigns'->e.campaign->>'allow_inferred_consent')::boolean, false)\n                   AND coalesce(btrim(cfg.settings->'campaigns'->e.campaign->>'inferred_consent_basis'), '') <> '') AS express_only\n  FROM lease l\n  JOIN outbox o ON o.outbox_id = l.outbox_id AND o.lease_token = l.lease_token AND o.status = 'leased'\n  JOIN contacts c ON c.contact_id = o.contact_id\n  LEFT JOIN enrollments e ON e.enrollment_id = o.enrollment_id\n  CROSS JOIN cfg\n),\nfacts AS (\n  SELECT r.outbox_id,\n    EXISTS (SELECT 1 FROM suppressions s WHERE s.tenant_id = r.tenant_id AND s.contact_id = r.contact_id\n              AND s.channel IN ('all', r.channel)) AS suppressed,\n    EXISTS (SELECT 1 FROM messages m WHERE m.tenant_id = r.tenant_id AND m.contact_id = r.contact_id\n              AND m.direction = 'inbound' AND m.created_at > r.enrolled_at) AS replied,\n    EXISTS (SELECT 1 FROM bookings b WHERE b.tenant_id = r.tenant_id AND b.contact_id = r.contact_id\n              AND b.status <> 'cancelled' AND b.created_at > r.enrolled_at) AS booked,\n    EXISTS (SELECT 1 FROM conversations v WHERE v.tenant_id = r.tenant_id AND v.contact_id = r.contact_id\n              AND v.origin IN ('missed_call', 'voice_call') AND v.created_at > r.enrolled_at) AS called,\n    (SELECT CASE WHEN max(occurred_at) FILTER (WHERE basis = 'express') IS NOT NULL\n                  AND (max(occurred_at) FILTER (WHERE basis = 'withdrawn') IS NULL\n                       OR max(occurred_at) FILTER (WHERE basis = 'express') > max(occurred_at) FILTER (WHERE basis = 'withdrawn')) THEN 'ok'\n                 WHEN max(occurred_at) FILTER (WHERE basis = 'withdrawn') IS NOT NULL THEN 'withdrawn'\n                 WHEN max(occurred_at) FILTER (WHERE basis = 'inferred') IS NULL THEN 'none'\n                 WHEN r.express_only THEN 'express_required'\n                 WHEN max(occurred_at) FILTER (WHERE basis = 'inferred') < r.as_of - make_interval(days => r.max_inferred_days) THEN 'expired'\n                 ELSE 'ok' END\n       FROM consent_events ce WHERE ce.tenant_id = r.tenant_id AND ce.contact_id = r.contact_id AND ce.channel = r.channel) AS consent,\n    (r.as_of AT TIME ZONE r.tz) AS local_now,\n    ARRAY(SELECT jsonb_array_elements_text(r.win->'days')) AS days,\n    (r.win->>'start')::time AS w_start,\n    (r.win->>'end')::time AS w_end\n  FROM claimed r\n),\ntiming AS (\n  SELECT f.outbox_id,\n    f.tz_known AND lower(to_char(f.local_now, 'dy')) = ANY (f.days) AND f.local_now::time >= f.w_start AND f.local_now::time < f.w_end AS in_window,\n    (SELECT min(((d::date + f.w_start) AT TIME ZONE r.tz))\n       FROM claimed r, generate_series(f.local_now::date, f.local_now::date + 8, interval '1 day') d\n      WHERE r.outbox_id = f.outbox_id AND lower(to_char(d, 'dy')) = ANY (f.days)\n        AND ((d::date + f.w_start) AT TIME ZONE r.tz) > r.as_of) AS next_open\n  FROM (SELECT facts.*, (local_now IS NOT NULL) AS tz_known FROM facts) f\n),\nbreaker AS (\n  SELECT e.campaign,\n         count(*) FILTER (WHERE e.reply_class = 'opt_out' OR e.status = 'suppressed') AS opted_out,\n         count(*) FILTER (WHERE EXISTS (SELECT 1 FROM outbox t WHERE t.enrollment_id = e.enrollment_id AND t.status = 'sent')) AS touched\n  FROM enrollments e\n  WHERE e.tenant_id = $1 AND e.client_id = $2\n    AND e.campaign IN (SELECT DISTINCT campaign FROM claimed WHERE campaign IS NOT NULL)\n  GROUP BY e.campaign\n),\nweekly AS (\n  SELECT r.outbox_id, count(t.outbox_id) AS sent_7d, min((t.outcome->>'sent_at')::timestamptz) AS oldest\n  FROM claimed r\n  LEFT JOIN outbox t ON t.tenant_id = r.tenant_id AND t.contact_id = r.contact_id AND t.purpose = 'marketing'\n        AND t.status = 'sent' AND (t.outcome->>'sent_at')::timestamptz > r.as_of - interval '7 days'\n        AND (t.outcome->>'sent_at')::timestamptz <= r.as_of\n  GROUP BY r.outbox_id\n),\ndecided AS (\n  SELECT r.*, t.next_open, w.sent_7d, w.oldest, b.opted_out, b.touched,\n    CASE\n      WHEN f.suppressed THEN 'cancel:suppressed'\n      WHEN r.channel = 'sms' AND (r.phone_e164 IS NULL OR r.phone_e164 NOT LIKE '+614%') THEN 'cancel:no_mobile'\n      WHEN r.channel = 'email' AND r.email IS NULL THEN 'cancel:no_email'\n      WHEN r.enrollment_id IS NOT NULL AND r.enrollment_status <> 'active' THEN 'cancel:enrollment_' || r.enrollment_status\n      WHEN r.enrollment_id IS NOT NULL AND f.replied THEN 'cancel:replied'\n      WHEN r.enrollment_id IS NOT NULL AND f.booked THEN 'cancel:booked'\n      WHEN r.enrollment_id IS NOT NULL AND f.called THEN 'cancel:called'\n      WHEN r.purpose = 'marketing' AND f.consent <> 'ok' THEN 'cancel:consent_' || f.consent\n      WHEN r.tz IS NULL THEN 'hold:unknown_timezone'\n      WHEN NOT t.in_window THEN 'hold:window'\n      WHEN r.purpose = 'marketing' AND b.touched >= cfg.breaker_min\n           AND b.opted_out::numeric / nullif(b.touched, 0) > cfg.breaker_rate THEN 'hold:circuit_breaker'\n      WHEN r.purpose = 'marketing' AND nullif($5, '')::numeric > cfg.capacity_max THEN 'hold:capacity'\n    END AS decision\n  FROM claimed r\n  JOIN facts f ON f.outbox_id = r.outbox_id\n  JOIN timing t ON t.outbox_id = r.outbox_id\n  JOIN weekly w ON w.outbox_id = r.outbox_id\n  LEFT JOIN breaker b ON b.campaign = r.campaign\n  CROSS JOIN cfg\n),\ngated AS (\n  SELECT d.*,\n    CASE WHEN d.decision IS NOT NULL THEN d.decision\n         WHEN d.purpose = 'marketing'\n              AND d.sent_7d + count(*) FILTER (WHERE d.decision IS NULL AND d.purpose = 'marketing')\n                  OVER (PARTITION BY d.contact_id ORDER BY d.due_at, d.outbox_id ROWS UNBOUNDED PRECEDING) > cfg.weekly_cap\n           THEN 'hold:weekly_cap'\n         ELSE 'send' END AS action\n  FROM decided d CROSS JOIN cfg\n),\nsendable AS (\n  SELECT g.outbox_id, row_number() OVER (ORDER BY g.due_at, g.outbox_id) AS rn\n  FROM gated g WHERE g.action = 'send' AND g.purpose = 'marketing'\n),\nquota AS (\n  SELECT take_send_quota($1, $2, (SELECT count(*)::int FROM sendable), (SELECT per_minute FROM cfg)) AS granted\n),\nfinal AS (\n  SELECT g.*, CASE WHEN s.rn > (SELECT granted FROM quota) THEN 'hold:rate_limit' ELSE g.action END AS gate_action\n  FROM gated g LEFT JOIN sendable s ON s.outbox_id = g.outbox_id\n),\napplied AS (\n  UPDATE outbox o SET\n    status = CASE WHEN f.gate_action LIKE 'cancel:%' THEN 'cancelled' ELSE 'held' END,\n    hold_reason = split_part(f.gate_action, ':', 2),\n    due_at = CASE split_part(f.gate_action, ':', 2)\n               WHEN 'rate_limit' THEN f.as_of + interval '1 minute'\n               WHEN 'window' THEN coalesce(f.next_open, f.as_of + interval '1 day')\n               WHEN 'weekly_cap' THEN greatest(f.oldest + interval '7 days', f.as_of + interval '1 hour')\n               WHEN 'unknown_timezone' THEN f.as_of + interval '1 day'\n               WHEN 'circuit_breaker' THEN f.as_of + interval '1 day'\n               WHEN 'capacity' THEN f.as_of + interval '1 day'\n               ELSE o.due_at END,\n    lease_until = NULL, lease_token = NULL, updated_at = now()\n  FROM final f\n  WHERE o.outbox_id = f.outbox_id AND f.gate_action <> 'send'\n    AND o.lease_token = f.lease_token AND o.status = 'leased'\n  RETURNING o.outbox_id, o.contact_id, o.channel, o.business_key, o.status, o.hold_reason, o.due_at, f.campaign,\n            f.opted_out, f.touched\n),\nledger_rows AS (\n  INSERT INTO ledger (tenant_id, client_id, contact_id, kind, channel, reason, ref, detail)\n  SELECT $1, $2, a.contact_id, CASE a.status WHEN 'cancelled' THEN 'touch_cancelled' ELSE 'send_held' END, a.channel,\n         a.hold_reason, a.outbox_id::text,\n         jsonb_build_object('business_key', a.business_key, 'next_due_at', a.due_at, 'run_id', $6)\n  FROM applied a\n  RETURNING 1\n),\ngrouped AS (\n  SELECT a.status, a.hold_reason, a.campaign, count(*) AS n, min(a.due_at) AS next_due, max(a.opted_out) AS opted_out,\n         max(a.touched) AS touched,\n         jsonb_agg(jsonb_build_object('outbox_id', a.outbox_id, 'contact_id', a.contact_id, 'channel', a.channel)) AS touches\n  FROM applied a GROUP BY a.status, a.hold_reason, a.campaign\n),\nevent_rows AS (\n  INSERT INTO events (tenant_id, client_id, type, summary, workflow_id, execution_id, node, payload)\n  SELECT $1, $2,\n         CASE WHEN g.hold_reason IN ('circuit_breaker', 'capacity') THEN 'campaign.paused'\n              WHEN g.status = 'cancelled' THEN 'campaign.touch_cancelled' ELSE 'campaign.touch_held' END,\n         left(CASE\n           WHEN g.hold_reason = 'circuit_breaker' THEN format('Campaign %s paused by the opt-out circuit breaker: %s of %s contacts opted out (limit %s%%)', g.campaign, g.opted_out, g.touched, (SELECT round(breaker_rate * 100, 1) FROM cfg))\n           WHEN g.hold_reason = 'capacity' THEN format('Reactivation paused: the next 5 business days are %s%% booked', round(nullif($5, '')::numeric * 100))\n           WHEN g.status = 'cancelled' THEN format('%s touch%s cancelled: %s', g.n, CASE WHEN g.n = 1 THEN '' ELSE 'es' END, replace(g.hold_reason, '_', ' '))\n           ELSE format('%s touch%s held (%s) until %s', g.n, CASE WHEN g.n = 1 THEN '' ELSE 'es' END, replace(g.hold_reason, '_', ' '),\n                       to_char(g.next_due AT TIME ZONE (SELECT timezone FROM cfg), 'Dy DD Mon HH24:MI'))\n         END, 200),\n         $7, $8, 'Apply send gates',\n         jsonb_build_object('run_id', $6, 'reason', g.hold_reason, 'status', g.status, 'count', g.n, 'campaign', g.campaign,\n                            'next_due_at', g.next_due, 'utilisation', nullif($5, '')::numeric, 'touches', g.touches)\n  FROM grouped g\n  RETURNING 1\n)\nSELECT f.outbox_id, f.lease_token, f.tenant_id, f.client_id, f.contact_id, f.enrollment_id, f.business_key,\n       f.channel, f.purpose, f.template, f.payload, f.phone_e164, f.email, f.campaign, f.as_of, $6::text AS run_id,\n       cfg.display_name, cfg.sender_name, cfg.agent_name, cfg.sms_number, cfg.vertical, cfg.settings,\n       (SELECT count(*) FROM ledger_rows) + (SELECT count(*) FROM event_rows) AS logged\nFROM final f CROSS JOIN cfg\nWHERE f.gate_action = 'send'"
+      },
+      "position": [
+        1920,
+        300
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "eb8fccd1-28ff-5d30-9ea3-c74b872dfc5a",
+      "name": "Render message",
+      "parameters": {
+        "jsCode": "// Message copy. Every marketing touch names the sender and how to opt out (Spam Act 2003). Copy is plain\n// GSM-7 and fits in two SMS segments; sub-send-sms normalises anything a client override adds.\n// A client can override any template in client_config.settings.templates.<template>.\nconst r = $json;\nconst s = r.settings ?? {};\nconst pretty = (e164) => (e164 && e164.startsWith('+614') ? `0${e164.slice(3, 6)} ${e164.slice(6, 9)} ${e164.slice(9)}` : e164 ?? '');\nconst vars = {\n  ...r.payload,\n  agent_name: r.agent_name,\n  sender_name: r.sender_name,\n  display_name: r.display_name,\n  phone: pretty(r.sms_number),\n  legal_line: `${s.legal_name ?? r.display_name}${s.abn ? `, ABN ${s.abn}` : ''}`,\n  review_url: s.review_url ?? '',\n};\nconst T = {\n  'stale-quote/sms-1': 'Hi {first_name}, {agent_name} here, the automated assistant at {sender_name}. Still keen on the {job_summary} quote from {record_month}? Reply and we can find a time that suits. Reply STOP to opt out',\n  'stale-quote/email-2': {\n    subject: 'Your {job_summary} quote from {display_name}',\n    text: 'Hi {first_name},\\n\\nWe sent you a quote for the {job_summary} job in {record_month} and wanted to check whether it is still on your list.\\n\\nIf it is, reply to this email or text us on {phone} and we will find a time that suits. If the job is sorted or no longer needed, no worries at all.\\n\\n{legal_line}\\n{phone}\\n\\nYou are receiving this because you asked us for a quote. To stop hearing from us, reply with \"unsubscribe\" or text STOP to {phone}.',\n  },\n  'stale-quote/sms-3': 'Hi {first_name}, last check-in from {sender_name} about your {job_summary} quote. If now suits, reply and we will book you in. No worries if not. Reply STOP to opt out',\n  'annual-service/sms-1': 'Hi {first_name}, {agent_name} here, the automated assistant at {sender_name}. Your {job_summary} is due for its yearly service. Want us to book it in? Reply STOP to opt out',\n  'annual-service/email-2': {\n    subject: 'Your yearly {job_summary} check is due',\n    text: 'Hi {first_name},\\n\\nWe last serviced your {job_summary} in {record_month}. A yearly service keeps it safe and efficient, and it is due now.\\n\\nReply to this email or text us on {phone} with a day that suits.\\n\\n{legal_line}\\n{phone}\\n\\nYou are receiving this because we have worked for you before. To stop hearing from us, reply with \"unsubscribe\" or text STOP to {phone}.',\n  },\n  'annual-service/sms-3': 'Hi {first_name}, {sender_name} here. Just a last reminder that your yearly {job_summary} service is due. Reply with a day that suits. Reply STOP to opt out',\n  'hygiene-recall/sms-1': 'Hi {first_name}, {agent_name} here, the automated assistant at {sender_name}. You are due for a check-up and clean. Reply and we can find a time, or call {phone}. Reply STOP to opt out',\n  'hygiene-recall/email-2': {\n    subject: 'Time for your check-up at {display_name}',\n    text: 'Hi {first_name},\\n\\nOur records show you are due for a routine check-up and clean (your last visit was in {record_month}).\\n\\nReply to this email or call us on {phone} to book.\\n\\n{legal_line}\\n{phone}\\n\\nTo stop receiving reminders, reply with \"unsubscribe\" or text STOP to {phone}.',\n  },\n  'hygiene-recall/sms-3': 'Hi {first_name}, a last reminder from {sender_name} that your check-up and clean is due. Reply or call {phone} to book. Reply STOP to opt out',\n  'review-request/sms-1': 'Hi {first_name}, thanks for having {sender_name} out. If you have a minute, a review helps a small team a lot: {review_url} If anything was not right, reply here and we will sort it. Reply STOP to opt out',\n};\n// A reply that was held for the window (queued by sub-send-sms) goes out exactly as it was written and checked.\nif (r.template === 'held-sms') {\n  return { json: { ...r, message: { text: String(r.payload?.body ?? '') }, from_email: null } };\n}\nconst tpl = s.templates?.[r.template] ?? T[r.template];\nif (!tpl) throw new Error(`No template \"${r.template}\"`);\nconst fill = (t) => t.replace(/\\{([a-z_]+)\\}/g, (_, k) => String(vars[k] ?? ''));\nconst out = typeof tpl === 'string' ? { text: fill(tpl) } : { subject: fill(tpl.subject), text: fill(tpl.text) };\nreturn { json: { ...r, message: out, from_email: s.email_from ?? `${r.sender_name} <hello@${r.client_id}.example.com>` } };\n",
+        "mode": "runOnceForEachItem"
+      },
+      "position": [
+        2160,
+        300
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "5283d0bd-34cb-541e-a537-5c6df080d50a",
+      "name": "Route by channel",
+      "parameters": {
+        "options": {},
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "50572610-5fb6-5d0f-821a-d5a37f8de2af",
+                    "leftValue": "={{ $('Render message').item.json.channel }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "sms"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                }
+              },
+              "outputKey": "sms",
+              "renameOutput": true
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "b74edc2c-d23b-5971-ac7f-a91473a40f6d",
+                    "leftValue": "={{ $('Render message').item.json.channel }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "email"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                }
+              },
+              "outputKey": "email",
+              "renameOutput": true
+            }
+          ]
+        }
+      },
+      "position": [
+        2400,
+        300
+      ],
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2
+    },
+    {
+      "id": "e94573a5-ae9a-5146-8e9d-58b9f047ee04",
+      "name": "Send via sub-send-sms",
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "sub-send-sms"
+        },
+        "workflowInputs": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "tenant_id",
+              "id": "tenant_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "client_id",
+              "id": "client_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "contact_id",
+              "id": "contact_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "to",
+              "id": "to",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "body",
+              "id": "body",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "purpose",
+              "id": "purpose",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "conversation_id",
+              "id": "conversation_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "business_key",
+              "id": "business_key",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "source_workflow",
+              "id": "source_workflow",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "outbox_id",
+              "id": "outbox_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "lease_token",
+              "id": "lease_token",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "body": "={{ $('Render message').item.json.message.text }}",
+            "business_key": "={{ $('Render message').item.json.business_key }}",
+            "client_id": "={{ $('Render message').item.json.client_id }}",
+            "contact_id": "={{ $('Render message').item.json.contact_id }}",
+            "conversation_id": "={{ $('Render message').item.json.payload?.conversation_id ?? '' }}",
+            "lease_token": "={{ $('Render message').item.json.lease_token }}",
+            "outbox_id": "={{ String($('Render message').item.json.outbox_id) }}",
+            "purpose": "={{ $('Render message').item.json.purpose }}",
+            "source_workflow": "campaign-outbox-drain",
+            "tenant_id": "={{ $('Render message').item.json.tenant_id }}",
+            "to": "={{ $('Render message').item.json.phone_e164 }}"
+          }
+        }
+      },
+      "position": [
+        2640,
+        200
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "0b2ca1dd-667f-5b77-ba97-f2e0e1ff3439",
+      "name": "Record SMS outcome",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('Render message').item.json.outbox_id, $('Render message').item.json.lease_token, JSON.stringify($json), $('Render message').item.json.as_of, $('Render message').item.json.run_id, $('Render message').item.json.phone_e164, $workflow.id, $execution.id] }}"
+        },
+        "query": "-- Record what sub-send-sms did. If an opt-out cancelled this touch while it was in flight, the cancellation\n-- stands and the outcome is kept alongside it. Only evidence that nothing went out leads to a retry:\n--   sent / duplicate  -> sent\n--   held              -> held until retry_at (the window opening, or the carrier's Retry-After)\n--   blocked           -> cancelled\n--   in_progress       -> another run holds the key: look again in two minutes\n--   failed            -> retry with backoff (and not before retry_at), three attempts in total\n--   unknown           -> failed and an incident: the provider could not say whether it was sent\nWITH r AS (SELECT $1::bigint AS outbox_id, $2::uuid AS lease_token, $3::jsonb AS result, $4::timestamptz AS as_of,\n                  coalesce($3::jsonb->>'status', 'failed') AS s, NULLIF($3::jsonb->>'retry_at', '')::timestamptz AS retry_at),\nupd AS (\n  UPDATE outbox o SET\n    status = CASE WHEN o.status <> 'leased' THEN o.status\n                  WHEN r.s IN ('sent', 'duplicate') THEN 'sent'\n                  WHEN r.s = 'held' THEN 'held'\n                  WHEN r.s = 'blocked' THEN 'cancelled'\n                  WHEN r.s = 'in_progress' THEN 'pending'\n                  WHEN r.s = 'unknown' THEN 'failed'\n                  WHEN o.attempt + 1 >= 3 THEN 'failed'\n                  ELSE 'pending' END,\n    attempt = o.attempt + CASE WHEN r.s = 'in_progress' THEN 0 ELSE 1 END,\n    due_at = CASE WHEN o.status <> 'leased' OR r.s IN ('sent', 'duplicate', 'blocked', 'unknown') THEN o.due_at\n                  WHEN r.s = 'in_progress' THEN r.as_of + interval '2 minutes'\n                  WHEN r.s = 'held' THEN coalesce(r.retry_at, r.as_of + make_interval(mins => 5 * (o.attempt + 1)))\n                  ELSE greatest(r.as_of + make_interval(mins => 5 * (o.attempt + 1)), r.retry_at) END,\n    hold_reason = CASE WHEN r.s = 'unknown' THEN 'outcome_unknown'\n                       WHEN r.s IN ('held', 'blocked', 'failed') THEN coalesce(r.result->>'reason', 'send_failed')\n                       ELSE o.hold_reason END,\n    provider_id = coalesce(r.result->>'provider_sid', o.provider_id),\n    outcome = coalesce(o.outcome, '{}'::jsonb) || r.result\n              || jsonb_build_object('sent_at', r.as_of, 'run_id', $5::text, 'cancelled_in_flight', o.status <> 'leased'),\n    lease_until = NULL, lease_token = NULL, updated_at = now()\n  FROM r\n  WHERE o.outbox_id = r.outbox_id AND o.lease_token = r.lease_token\n  RETURNING o.*\n),\nincident AS (\n  -- Out of attempts, or an outcome nobody can confirm: the touch stays failed and a person looks at it.\n  INSERT INTO incidents (tenant_id, client_id, workflow_id, workflow_name, execution_id, node, class, message, detail)\n  SELECT u.tenant_id, u.client_id, $7, 'campaign-outbox-drain', $8, 'Send via sub-send-sms',\n         CASE WHEN r.result::text ~* '(429|rate.?limit)' THEN 'vendor_rate_limited' ELSE 'vendor_unavailable' END,\n         left(CASE WHEN r.s = 'unknown' THEN format('Touch %s: the carrier could not confirm whether it was sent; not resent', u.business_key)\n                   ELSE format('Touch %s failed after %s attempts: %s', u.business_key, u.attempt, coalesce(u.hold_reason, 'send failed')) END, 500),\n         jsonb_build_object('outbox_id', u.outbox_id, 'channel', u.channel, 'result', r.result)\n  FROM upd u CROSS JOIN r WHERE u.status = 'failed'\n  RETURNING incident_id, tenant_id, client_id, message\n),\nincident_event AS (\n  INSERT INTO events (tenant_id, client_id, type, summary, workflow_id, execution_id, node, payload)\n  SELECT tenant_id, client_id, 'incident.opened', left(message, 200), $7, $8, 'Send via sub-send-sms', jsonb_build_object('incident_id', incident_id)\n  FROM incident\n  RETURNING 1\n),\nprogress AS (\n  UPDATE enrollments e SET step = greatest(e.step, coalesce((u.payload->>'step')::int, 0)), updated_at = now()\n  FROM upd u WHERE u.status = 'sent' AND e.enrollment_id = u.enrollment_id\n  RETURNING e.enrollment_id\n),\nev AS (\n  INSERT INTO events (tenant_id, client_id, type, summary, workflow_id, execution_id, node, contact_id, payload)\n  SELECT u.tenant_id, u.client_id,\n         CASE WHEN u.status = 'sent' AND u.purpose = 'marketing' THEN 'campaign.touch_sent'\n              WHEN u.status = 'sent' AND u.template = 'held-sms' THEN 'sms.queued_sent'\n              WHEN u.status = 'sent' THEN 'review.sent'\n              WHEN u.status = 'cancelled' AND (u.outcome->>'cancelled_in_flight')::boolean THEN 'campaign.touch_in_flight'\n              WHEN u.status IN ('failed', 'pending') THEN 'campaign.touch_failed'\n              ELSE 'campaign.touch_held' END,\n         left(CASE WHEN u.status = 'sent' AND u.template = 'held-sms' THEN format('Held reply sent to %s at the window opening', $6)\n                   WHEN u.status = 'sent' THEN format('%s SMS step %s sent to %s (%s segment%s)', coalesce(u.payload->>'campaign', 'check-in'),\n                        coalesce(u.payload->>'step', '1'), $6, coalesce(u.outcome->>'segments', '?'), CASE WHEN u.outcome->>'segments' = '1' THEN '' ELSE 's' END)\n                   WHEN u.status = 'cancelled' AND (u.outcome->>'cancelled_in_flight')::boolean\n                     THEN format('Opt-out arrived while the SMS to %s was in flight (carrier result: %s); the cancellation stands', $6, coalesce(u.outcome->>'status', 'unknown'))\n                   WHEN u.status = 'pending' AND u.outcome->>'status' = 'in_progress' THEN format('SMS to %s is being sent by another run; checking again shortly', $6)\n                   ELSE format('SMS to %s not sent: %s (%s)', $6, coalesce(u.outcome->>'status', 'failed'), coalesce(u.hold_reason, 'unknown')) END, 200),\n         $7, $8, 'Send via sub-send-sms', u.contact_id,\n         jsonb_build_object('to', $6, 'channel', 'sms', 'purpose', u.purpose, 'template', u.template, 'step', u.payload->'step',\n                            'outbox_id', u.outbox_id, 'run_id', $5::text, 'send_status', u.outcome->>'status',\n                            'cancelled_in_flight', (u.outcome->>'cancelled_in_flight')::boolean, 'segments', u.outcome->'segments',\n                            'next_due_at', u.due_at)\n  FROM upd u\n  RETURNING 1\n)\nSELECT u.outbox_id, u.status FROM upd u"
+      },
+      "position": [
+        2880,
+        200
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "d8ae8c0c-0676-5dce-99d4-e7bb08de082d",
+      "name": "Record email outcome",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('Render message').item.json.outbox_id, $('Render message').item.json.lease_token, JSON.stringify($json), $('Render message').item.json.as_of, $('Render message').item.json.run_id, $('Render message').item.json.email, $workflow.id, $execution.id, $('Render message').item.json.message.subject] }}"
+        },
+        "query": "-- Record what sub-send-email did: the outbox outcome, the trace and, out of attempts, an incident. The message\n-- row and the ledger `send` row were written by sub-send-email against its claim.\nWITH r AS (SELECT $1::bigint AS outbox_id, $2::uuid AS lease_token, $3::jsonb AS result, $4::timestamptz AS as_of,\n                  coalesce($3::jsonb->>'status', 'failed') AS s),\nupd AS (\n  UPDATE outbox o SET\n    status = CASE WHEN o.status <> 'leased' THEN o.status\n                  WHEN r.s IN ('sent', 'duplicate') THEN 'sent'\n                  WHEN r.s = 'blocked' THEN 'cancelled'\n                  WHEN r.s = 'in_progress' THEN 'pending'\n                  WHEN r.s = 'unknown' THEN 'failed'\n                  WHEN o.attempt + 1 >= 3 THEN 'failed'\n                  ELSE 'pending' END,\n    attempt = o.attempt + CASE WHEN r.s = 'in_progress' THEN 0 ELSE 1 END,\n    due_at = CASE WHEN o.status <> 'leased' OR r.s IN ('sent', 'duplicate', 'blocked', 'unknown') THEN o.due_at\n                  WHEN r.s = 'in_progress' THEN r.as_of + interval '2 minutes'\n                  ELSE r.as_of + make_interval(mins => 5 * (o.attempt + 1)) END,\n    hold_reason = CASE WHEN r.s = 'unknown' THEN 'outcome_unknown'\n                       WHEN r.s IN ('blocked', 'failed') THEN coalesce(r.result->>'reason', 'send_failed') ELSE o.hold_reason END,\n    provider_id = coalesce(r.result->>'provider_sid', o.provider_id),\n    outcome = coalesce(o.outcome, '{}'::jsonb) || jsonb_build_object('status', r.s, 'reason', r.result->>'reason',\n              'sent_at', r.as_of, 'run_id', $5::text, 'message_id', r.result->>'provider_sid',\n              'cancelled_in_flight', o.status <> 'leased'),\n    lease_until = NULL, lease_token = NULL, updated_at = now()\n  FROM r\n  WHERE o.outbox_id = r.outbox_id AND o.lease_token = r.lease_token\n  RETURNING o.*\n),\nincident AS (\n  INSERT INTO incidents (tenant_id, client_id, workflow_id, workflow_name, execution_id, node, class, message, detail)\n  SELECT u.tenant_id, u.client_id, $7, 'campaign-outbox-drain', $8, 'Send via sub-send-email', 'vendor_unavailable',\n         left(CASE WHEN r.s = 'unknown' THEN format('Email touch %s: SMTP outcome unknown after an interrupted send; not resent', u.business_key)\n                   ELSE format('Email touch %s failed after %s attempts: %s', u.business_key, u.attempt, coalesce(u.hold_reason, 'send failed')) END, 500),\n         jsonb_build_object('outbox_id', u.outbox_id, 'channel', u.channel, 'result', r.result)\n  FROM upd u CROSS JOIN r WHERE u.status = 'failed'\n  RETURNING incident_id, tenant_id, client_id, message\n),\nincident_event AS (\n  INSERT INTO events (tenant_id, client_id, type, summary, workflow_id, execution_id, node, payload)\n  SELECT tenant_id, client_id, 'incident.opened', left(message, 200), $7, $8, 'Send via sub-send-email', jsonb_build_object('incident_id', incident_id)\n  FROM incident\n  RETURNING 1\n),\nprogress AS (\n  UPDATE enrollments e SET step = greatest(e.step, coalesce((u.payload->>'step')::int, 0)), updated_at = now()\n  FROM upd u WHERE u.status = 'sent' AND e.enrollment_id = u.enrollment_id\n  RETURNING 1\n),\nev AS (\n  INSERT INTO events (tenant_id, client_id, type, summary, workflow_id, execution_id, node, contact_id, payload)\n  SELECT u.tenant_id, u.client_id, t.type, left(t.summary, 200), $7, $8, 'Send via sub-send-email', u.contact_id,\n         jsonb_build_object('to', $6, 'channel', 'email', 'purpose', u.purpose, 'template', u.template,\n                            'step', u.payload->'step', 'outbox_id', u.outbox_id, 'run_id', $5::text, 'subject', $9,\n                            'send_status', u.outcome->>'status')\n  FROM upd u\n  CROSS JOIN LATERAL (VALUES\n    (CASE WHEN u.status = 'sent' AND u.outcome->>'status' = 'sent' THEN 'email.sent'\n          WHEN u.status = 'sent' THEN NULL\n          WHEN u.status IN ('failed', 'pending') THEN 'campaign.touch_failed'\n          WHEN u.status = 'cancelled' THEN 'campaign.touch_cancelled' END,\n     CASE WHEN u.status = 'sent' THEN format('Email \"%s\" sent to %s', $9, $6)\n          WHEN u.status = 'cancelled' THEN format('Email to %s not sent: %s', $6, coalesce(u.hold_reason, 'blocked'))\n          ELSE format('Email to %s not sent (%s)', $6, coalesce(u.outcome->>'status', 'failed')) END),\n    (CASE WHEN u.status = 'sent' AND u.purpose = 'marketing' THEN 'campaign.touch_sent' END,\n     format('%s email step %s sent to %s', u.payload->>'campaign', u.payload->>'step', $6))\n  ) AS t(type, summary)\n  WHERE t.type IS NOT NULL\n  RETURNING 1\n)\nSELECT u.outbox_id, u.status FROM upd u"
+      },
+      "position": [
+        2880,
+        420
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "5c7f1ad9-1e20-53a6-b9cb-531267fecc20",
+      "name": "About this workflow",
+      "parameters": {
+        "color": 5,
+        "content": "## Outbox drain\nEvery minute: claim due touches with a lease (`FOR UPDATE SKIP LOCKED`), apply the send-time gates, then send. SMS goes through `sub-send-sms` (the only path to a carrier), email through `sub-send-email`; both re-check the lease and suppression immediately before each attempt.\n\n`POST /webhook/ops/outbox-drain` (ops token) runs one drain now, optionally at a given `as_of`, and returns what it sent, held and cancelled.",
+        "height": 240,
+        "width": 760
+      },
+      "position": [
+        -40,
+        -560
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "e80bc5eb-fe96-552e-82fa-719931bbf1f7",
+      "name": "Note: Capacity throttle",
+      "parameters": {
+        "color": 7,
+        "content": "## Capacity throttle\nReactivation pauses when the next five business days are more than 85% booked in ServiceM8 (`limits.capacity_pause_utilisation`): scheduled job activity hours / (bookable staff x business hours). If ServiceM8 cannot be read the drain carries on and the trace shows utilisation as unknown.",
+        "height": 200,
+        "width": 720
+      },
+      "position": [
+        1160,
+        -100
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "5cdd5e02-1b9e-55e1-8c5f-c40a73865952",
+      "name": "Note: Send-time gates",
+      "parameters": {
+        "color": 7,
+        "content": "## Send-time gates\n1. Suppressed, no mobile / email, consent withdrawn or expired: **cancel**.\n2. Replied, booked or called since enrolment: **cancel** (the sequence has done its job).\n3. Outside the window in the recipient's own timezone (Tue-Thu 09:00-17:00 for reactivation, DST-aware, unknown timezone holds), opt-out circuit breaker (> 2.5%), capacity, 2 marketing touches per week: **hold** until it may go.\n4. `limits.sends_per_minute`, counted across every drain run in the same minute: the rest **hold** a minute.\nEvery write is fenced by the lease token.",
+        "height": 240,
+        "width": 760
+      },
+      "position": [
+        1880,
+        -100
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "3a28165f-c7aa-5e9f-9281-795f36ffdf72",
+      "name": "Note: In-flight opt-outs",
+      "parameters": {
+        "color": 7,
+        "content": "## In-flight opt-outs\nThe senders decide at the last moment: immediately before each carrier or SMTP attempt they take the contact's fence and re-read the lease, suppression and consent. An opt-out takes the same fence and waits for any attempt already in flight, up to that attempt's 25 s deadline. Once the opt-out is stored, no new attempt is authorised for the contact; a request already on the wire may still complete at the provider, and its answer is recorded when it comes. If an opt-out cancelled a touch mid-flight, the cancellation stands and the outcome is recorded next to it.",
+        "height": 200,
+        "width": 760
+      },
+      "position": [
+        2120,
+        600
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "b0a36013-b9f8-43a0-af5d-167905aef030",
+      "name": "Send via sub-send-email",
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "sub-send-email"
+        },
+        "workflowInputs": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "tenant_id",
+              "id": "tenant_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "client_id",
+              "id": "client_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "contact_id",
+              "id": "contact_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "to",
+              "id": "to",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "from",
+              "id": "from",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "subject",
+              "id": "subject",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "text",
+              "id": "text",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "purpose",
+              "id": "purpose",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "business_key",
+              "id": "business_key",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "outbox_id",
+              "id": "outbox_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "lease_token",
+              "id": "lease_token",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "source_workflow",
+              "id": "source_workflow",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "business_key": "={{ $('Render message').item.json.business_key }}",
+            "client_id": "={{ $('Render message').item.json.client_id }}",
+            "contact_id": "={{ $('Render message').item.json.contact_id }}",
+            "from": "={{ $('Render message').item.json.from_email }}",
+            "lease_token": "={{ $('Render message').item.json.lease_token }}",
+            "outbox_id": "={{ String($('Render message').item.json.outbox_id) }}",
+            "purpose": "={{ $('Render message').item.json.purpose }}",
+            "source_workflow": "campaign-outbox-drain",
+            "subject": "={{ $('Render message').item.json.message.subject }}",
+            "tenant_id": "={{ $('Render message').item.json.tenant_id }}",
+            "text": "={{ $('Render message').item.json.message.text }}",
+            "to": "={{ $('Render message').item.json.email }}"
+          }
+        }
+      },
+      "position": [
+        2640,
+        420
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2
+    }
+  ],
+  "settings": {
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": "ops-error-handler",
+    "executionOrder": "v1",
+    "saveManualExecutions": true
+  },
+  "tags": []
+}

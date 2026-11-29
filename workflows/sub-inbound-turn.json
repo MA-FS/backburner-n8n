@@ -1,0 +1,1061 @@
+{
+  "active": false,
+  "connections": {
+    "Check campaign enrollment": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Reply to a campaign?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Claim conversation and messages": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Pick claim outcome",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Classify campaign reply": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Release conversation",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Release after failure",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Load client config": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Wait for quiet period",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Log debounced": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Check campaign enrollment",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Pick claim outcome": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Route claim",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Release after failure": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Fail the execution",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Reply to a campaign?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Classify campaign reply",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Run agent turn",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Route claim": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Several messages?",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Wait for turn lock",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Leave it to the newer message",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Conversation stayed locked",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Nothing left to answer",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Run agent turn": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Release conversation",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Release after failure",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Several messages?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Log debounced",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Check campaign enrollment",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Wait for quiet period": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Claim conversation and messages",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Wait for turn lock": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Claim conversation and messages",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "When called to take a turn": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Load client config",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "id": "sub-inbound-turn",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "name": "sub-inbound-turn",
+  "nodes": [
+    {
+      "id": "87948080-f539-4ddf-8e69-e9f00a684c51",
+      "name": "When called to take a turn",
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "tenant_id",
+              "type": "string"
+            },
+            {
+              "name": "client_id",
+              "type": "string"
+            },
+            {
+              "name": "conversation_id",
+              "type": "string"
+            },
+            {
+              "name": "contact_id",
+              "type": "string"
+            },
+            {
+              "name": "message_id",
+              "type": "string"
+            },
+            {
+              "name": "source",
+              "type": "string"
+            },
+            {
+              "name": "wait_seconds",
+              "type": "string"
+            },
+            {
+              "name": "recovery",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "position": [
+        0,
+        300
+      ],
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1
+    },
+    {
+      "id": "0b549e7e-97f3-41b8-87a4-a77e3843d289",
+      "name": "Load client config",
+      "parameters": {
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "sub-load-client-config"
+        },
+        "workflowInputs": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "tenant_id",
+              "id": "tenant_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "client_id",
+              "id": "client_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "ghl_location_id",
+              "id": "ghl_location_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "sms_number",
+              "id": "sms_number",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "client_id": "={{ $('When called to take a turn').first().json.client_id }}",
+            "ghl_location_id": "",
+            "sms_number": "",
+            "tenant_id": "={{ $('When called to take a turn').first().json.tenant_id }}"
+          }
+        }
+      },
+      "position": [
+        240,
+        300
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2
+    },
+    {
+      "id": "8b0a409c-38d6-4551-bde2-f44954fbd553",
+      "name": "Wait for quiet period",
+      "parameters": {
+        "amount": "={{ Math.max(0.1, Number($('When called to take a turn').first().json.wait_seconds === '' || $('When called to take a turn').first().json.wait_seconds == null ? ($('Load client config').first().json.config.limits?.debounce_seconds ?? 4) : $('When called to take a turn').first().json.wait_seconds)) }}",
+        "unit": "seconds"
+      },
+      "position": [
+        480,
+        300
+      ],
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "webhookId": "f9a60998-7bcd-54f7-8289-d5b2b2c452c6"
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "9a9842a9-5d18-4f55-bc59-4b7594f0e524",
+      "name": "Claim conversation and messages",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('Load client config').first().json.config.tenant_id, $('When called to take a turn').first().json.conversation_id, $('When called to take a turn').first().json.source, $('When called to take a turn').first().json.message_id ?? '', String($('When called to take a turn').first().json.recovery ?? '') === 'true'] }}"
+        },
+        "query": "-- The conversation and every message still waiting in it are claimed together, under one token and one lease\n-- (claim_turn in db/migrations/0006_turn_ownership.sql). A live turn leaves the batch to a newer message that\n-- is still waiting; a recovery turn (from ops-inbox-sweep) takes it whatever has been answered since.\nSELECT claim_turn($1, $2::uuid, $3, NULLIF($4, '')::uuid, $5::boolean) AS claim"
+      },
+      "position": [
+        720,
+        300
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "a88a7eb6-07fd-4fee-84fc-37f0119e477b",
+      "name": "Pick claim outcome",
+      "parameters": {
+        "jsCode": "const c = $input.first().json.claim ?? {};\nconst outcome = c.outcome === 'busy' && $runIndex >= 45 ? 'gave_up' : c.outcome;\nreturn [{ json: { ...c, outcome } }];\n"
+      },
+      "position": [
+        960,
+        300
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c7b85025-50ba-4ad2-abc0-61ee51021c79",
+      "name": "Route claim",
+      "parameters": {
+        "options": {},
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "76020152-2a48-52fb-9e65-c5c0e0c73c50",
+                    "leftValue": "={{ $json.outcome }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "claimed"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                }
+              },
+              "outputKey": "claimed",
+              "renameOutput": true
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "f73a3392-2cf4-59d6-a4d4-c0fe05d32fe9",
+                    "leftValue": "={{ $json.outcome }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "busy"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                }
+              },
+              "outputKey": "busy",
+              "renameOutput": true
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "7aedca66-e766-5470-908b-f999dc0d3765",
+                    "leftValue": "={{ $json.outcome }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "later_message"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                }
+              },
+              "outputKey": "later_message",
+              "renameOutput": true
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "723b8040-4808-5aef-94dc-1f78d4aa8cc0",
+                    "leftValue": "={{ $json.outcome }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "gave_up"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                }
+              },
+              "outputKey": "gave_up",
+              "renameOutput": true
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "c478a19d-ae6e-5108-94dd-38c6f6456d69",
+                    "leftValue": "={{ $json.outcome }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "nothing"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                }
+              },
+              "outputKey": "nothing",
+              "renameOutput": true
+            }
+          ]
+        }
+      },
+      "position": [
+        1200,
+        300
+      ],
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2
+    },
+    {
+      "id": "5e5d84d2-98c4-42ff-a7c7-f45e997e5a11",
+      "name": "Wait for turn lock",
+      "parameters": {
+        "amount": 2,
+        "unit": "seconds"
+      },
+      "position": [
+        1200,
+        560
+      ],
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "webhookId": "b22f2efc-d1e8-5964-8adc-2b1f2f64e494"
+    },
+    {
+      "id": "c9b2781e-dfc8-480b-b21b-eb2be9cd870e",
+      "name": "Leave it to the newer message",
+      "parameters": {},
+      "position": [
+        1440,
+        480
+      ],
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1
+    },
+    {
+      "id": "0d63367f-f6fb-453a-97b1-31ebd3448795",
+      "name": "Conversation stayed locked",
+      "parameters": {
+        "errorMessage": "Conversation lock not released within 90 s"
+      },
+      "position": [
+        1440,
+        660
+      ],
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1
+    },
+    {
+      "id": "82d59386-c22d-45d6-aea9-8b17bd2e32f6",
+      "name": "Several messages?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "3dcd5de7-3e25-5f8f-a7b3-961a5fed8b04",
+              "leftValue": "={{ $('Pick claim outcome').last().json.n > 1 }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": true
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "position": [
+        1680,
+        300
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "4ae9e9e5-686e-4dd7-967f-ca56f5ec02d3",
+      "name": "Log debounced",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('Load client config').first().json.config.tenant_id, $('Load client config').first().json.config.client_id || '', $workflow.id, $execution.id, 'Collect pending messages', $('When called to take a turn').first().json.conversation_id || '', $('When called to take a turn').first().json.contact_id || '', JSON.stringify([{ type: 'inbound.debounced', summary: `${$('Pick claim outcome').last().json.n} messages inside the quiet period merged into one turn`, payload: { messages: $('Pick claim outcome').last().json.n, message_ids: $('Pick claim outcome').last().json.message_ids, debounce_seconds: $('Load client config').first().json.config.limits?.debounce_seconds ?? 4 } }])] }}"
+        },
+        "query": "INSERT INTO events (tenant_id, client_id, type, summary, workflow_id, execution_id, node, conversation_id, contact_id, payload)\nSELECT $1, NULLIF($2, ''), e.type, left(e.summary, 200), $3, $4, $5, NULLIF($6, '')::uuid, NULLIF($7, '')::uuid, coalesce(e.payload, '{}'::jsonb)\nFROM jsonb_to_recordset($8::jsonb) AS e(type text, summary text, payload jsonb)\nRETURNING event_id"
+      },
+      "position": [
+        1920,
+        160
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "8e48d6ca-ec4f-4c83-a43c-e4840e164352",
+      "name": "Check campaign enrollment",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('Load client config').first().json.config.tenant_id, $('When called to take a turn').first().json.contact_id] }}"
+        },
+        "query": "SELECT (SELECT enrollment_id FROM enrollments\n        WHERE tenant_id = $1 AND contact_id = $2::uuid AND status = 'active'\n        ORDER BY enrolled_at DESC LIMIT 1) AS enrollment_id"
+      },
+      "position": [
+        2160,
+        300
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "79ddcc0d-bd78-458c-9f34-54a23e72ecea",
+      "name": "Reply to a campaign?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "3369a81f-1ac7-5a40-8610-12aa6333f6f3",
+              "leftValue": "={{ Boolean($('Check campaign enrollment').first().json.enrollment_id) }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": true
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "position": [
+        2400,
+        300
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "id": "c1b831ab-8291-4d5d-9eb8-0078dff28e9a",
+      "name": "Classify campaign reply",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "campaign-reply-classify"
+        },
+        "workflowInputs": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "tenant_id",
+              "id": "tenant_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "client_id",
+              "id": "client_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "contact_id",
+              "id": "contact_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "enrollment_id",
+              "id": "enrollment_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "message_text",
+              "id": "message_text",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "turn_token",
+              "id": "turn_token",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "client_id": "={{ $('Load client config').first().json.config.client_id }}",
+            "contact_id": "={{ $('When called to take a turn').first().json.contact_id }}",
+            "enrollment_id": "={{ $('Check campaign enrollment').first().json.enrollment_id }}",
+            "message_text": "={{ $('Pick claim outcome').last().json.inbound_text }}",
+            "tenant_id": "={{ $('Load client config').first().json.config.tenant_id }}",
+            "turn_token": "={{ $('Pick claim outcome').last().json.token }}"
+          }
+        }
+      },
+      "position": [
+        2640,
+        160
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2
+    },
+    {
+      "id": "cd4e42da-6550-4ba2-8ac1-a4a5ccd750ef",
+      "name": "Run agent turn",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "sub-agent-turn"
+        },
+        "workflowInputs": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "tenant_id",
+              "id": "tenant_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "client_id",
+              "id": "client_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "conversation_id",
+              "id": "conversation_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "contact_id",
+              "id": "contact_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "inbound_text",
+              "id": "inbound_text",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "inbound_message_ids",
+              "id": "inbound_message_ids",
+              "removed": false,
+              "required": false,
+              "type": "array"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "trigger",
+              "id": "trigger",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "model",
+              "id": "model",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "prompt_version",
+              "id": "prompt_version",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "turn_token",
+              "id": "turn_token",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "client_id": "={{ $('Load client config').first().json.config.client_id }}",
+            "contact_id": "={{ $('When called to take a turn').first().json.contact_id }}",
+            "conversation_id": "={{ $('When called to take a turn').first().json.conversation_id }}",
+            "inbound_message_ids": "={{ $('Pick claim outcome').last().json.message_ids }}",
+            "inbound_text": "={{ $('Pick claim outcome').last().json.inbound_text }}",
+            "model": "={{ $('Load client config').first().json.config.model_agent }}",
+            "prompt_version": "={{ $('Load client config').first().json.config.prompt_pack }}",
+            "tenant_id": "={{ $('Load client config').first().json.config.tenant_id }}",
+            "trigger": "={{ $('Check campaign enrollment').first().json.enrollment_id ? 'reactivation_interested' : 'inbound' }}",
+            "turn_token": "={{ $('Pick claim outcome').last().json.token }}"
+          }
+        }
+      },
+      "position": [
+        2640,
+        440
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "5eda86c3-62d3-49c3-ab22-6f16c6aa83d9",
+      "name": "Release conversation",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('Load client config').first().json.config.tenant_id, $('When called to take a turn').first().json.conversation_id, $('Pick claim outcome').last().json.token ?? '', 'done', ''] }}"
+        },
+        "query": "-- Only the owner finishes its batch and frees the conversation; a turn that lost its lease changes nothing.\nSELECT finish_turn($1, $2::uuid, NULLIF($3, '')::uuid, $4, NULLIF($5, '')) AS finished"
+      },
+      "position": [
+        2880,
+        300
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "d3b9cb1d-405d-4662-a777-453b0005f170",
+      "name": "Release after failure",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('Load client config').first().json.config.tenant_id, $('When called to take a turn').first().json.conversation_id, $('Pick claim outcome').last().json.token ?? '', 'failed', String($json.error?.message ?? $json.error ?? 'agent turn failed').slice(0, 500)] }}"
+        },
+        "query": "-- Only the owner finishes its batch and frees the conversation; a turn that lost its lease changes nothing.\nSELECT finish_turn($1, $2::uuid, NULLIF($3, '')::uuid, $4, NULLIF($5, '')) AS finished"
+      },
+      "position": [
+        2880,
+        520
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "1edb610f-f003-43b9-bf32-1f55ba6e3647",
+      "name": "Fail the execution",
+      "parameters": {
+        "errorMessage": "={{ 'Agent turn failed: ' + ($('Run agent turn').first().json.error?.message ?? 'see execution') }}"
+      },
+      "position": [
+        3120,
+        520
+      ],
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1
+    },
+    {
+      "id": "34fff91d-7dfc-4e87-a37d-9b91fee6d8c5",
+      "name": "About this workflow",
+      "parameters": {
+        "color": 5,
+        "content": "## sub-inbound-turn: one owner per conversation turn\nCalled by the inbound webhooks once a message is stored and acknowledged, and by ops-inbox-sweep (as a recovery turn) for work an earlier execution acknowledged but never finished.\n\n**In:** tenant_id, client_id, conversation_id, contact_id, message_id (the newest), source (ghl / twilio), wait_seconds ('' = the client's debounce), recovery ('true' from the sweep).",
+        "height": 170,
+        "width": 3400
+      },
+      "position": [
+        -40,
+        -260
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "f09c0502-d0e5-4a7c-aeab-7367e36922de",
+      "name": "Nothing left to answer",
+      "parameters": {},
+      "position": [
+        1440,
+        840
+      ],
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1
+    },
+    {
+      "id": "2c9db27c-b799-4c74-9ef1-44f0974a9100",
+      "name": "Note: 1. Wait, then claim the conversation and its messages",
+      "parameters": {
+        "content": "## 1. Wait, then claim the conversation and its messages\nThe quiet period lets a burst of texts become one turn. Then one statement claims the conversation **and every message still waiting in it**, under one token and lease (`claim_turn`). A live turn leaves the batch to a newer message that is still waiting; a recovery turn takes it whatever has been answered since. Busy: wait and try again (90 s, then fail).",
+        "height": 930,
+        "width": 1660
+      },
+      "position": [
+        -10,
+        40
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "290a6e91-d239-425f-889a-fd682b8b3585",
+      "name": "Note: 2. Answer once",
+      "parameters": {
+        "content": "## 2. Answer once\nA reply to a campaign goes to the classifier; anything else to the agent. Both get the turn token: every side effect checks it first, and a turn that lost its lease stops.",
+        "height": 680,
+        "width": 1180
+      },
+      "position": [
+        1670,
+        -60
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "1710510f-e5fc-49e0-8641-1fd614c1b43a",
+      "name": "Note: 3. Finish under the token",
+      "parameters": {
+        "content": "## 3. Finish under the token\nOnly the owner marks its batch done (or failed) and frees the conversation.",
+        "height": 510,
+        "width": 460
+      },
+      "position": [
+        2870,
+        140
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    }
+  ],
+  "settings": {
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": "ops-error-handler",
+    "executionOrder": "v1",
+    "saveManualExecutions": true
+  },
+  "tags": []
+}

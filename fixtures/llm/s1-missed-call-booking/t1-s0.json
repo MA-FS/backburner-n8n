@@ -1,0 +1,42 @@
+{
+  "key": "plumbing@1/136aeca1edda/t1/s0",
+  "scenario_id": "s1-missed-call-booking",
+  "description": "Scenario 1 (missed call to booked job): turn 1, model call 1 (final reply). Recorded live from claude-sonnet-5-5 at xhigh effort.",
+  "response": {
+    "model": "claude-sonnet-5-5",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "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"
+      },
+      {
+        "type": "text",
+        "text": "{\"reply\": \"Sorry to hear that. Is the water spreading, or is it a slow drip? And are you the owner or a tenant? Then I'll check times for you.\", \"fields\": {\"job_type\": \"leaking hot water system (leaking from the bottom)\", \"suburb\": \"Brunswick\"}}"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 2590,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 465,
+      "output_tokens_details": {
+        "thinking_tokens": 365
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

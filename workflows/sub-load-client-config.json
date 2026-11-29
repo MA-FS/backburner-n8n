@@ -1,0 +1,150 @@
+{
+  "active": false,
+  "connections": {
+    "Load client config": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Shape result",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Normalise lookup keys": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Load client config",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "When called by another workflow": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Normalise lookup keys",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "id": "sub-load-client-config",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "name": "sub-load-client-config",
+  "nodes": [
+    {
+      "id": "45676265-e4bb-5775-8118-aaaa4a083567",
+      "name": "About this workflow",
+      "parameters": {
+        "color": 5,
+        "content": "## sub-load-client-config: one row per client\nEvery workflow starts here. A client is identified by any one of: `client_id`, its GHL location id (GHL webhooks), or the number customers text (Twilio webhooks, any format: `0491 570 006` and `+61491570006` match). The row carries everything that differs between clients: adapters, hours, limits, price book, on-call contact, vendor base URLs. A new client is a new row plus credentials.\n\n**Out:** `{ found, config, now }`. `now` is the tenant's business time: its demo clock when one is set (`demo_now()`), otherwise real time. Send windows, the agent's \"today\" and calendar searches all read it.",
+        "height": 500,
+        "width": 980
+      },
+      "position": [
+        -80,
+        40
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "3666c6c2-2999-5fc8-a972-215b01434d35",
+      "name": "When called by another workflow",
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "tenant_id",
+              "type": "string"
+            },
+            {
+              "name": "client_id",
+              "type": "string"
+            },
+            {
+              "name": "ghl_location_id",
+              "type": "string"
+            },
+            {
+              "name": "sms_number",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "position": [
+        0,
+        400
+      ],
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1
+    },
+    {
+      "id": "5de1f50a-c7d0-5652-a62e-88b6b3d91118",
+      "name": "Normalise lookup keys",
+      "parameters": {
+        "jsCode": "// <library phone> toE164Au, generated from src/code-nodes/phone.ts (tested in tests/code-nodes/phone.test.ts). Edit there, then run npm run code-nodes:sync.\n\n/** '0491 570 006', '+61 491 570 006', '61491570006', '(03) 5550 1234' -> '+61491570006' / '+61355501234'. */\nfunction toE164Au(input) {\n  if (!input) return null;\n  const trimmed = String(input).trim();\n  const digits = trimmed.replace(/[^0-9]/g, '');\n  if (trimmed.startsWith('+')) return /^[1-9][0-9]{6,14}$/.test(digits) ? `+${digits}` : null;\n  if (/^61[2-478][0-9]{8}$/.test(digits)) return `+${digits}`;\n  if (/^0[2-478][0-9]{8}$/.test(digits)) return `+61${digits.slice(1)}`;\n  return null;\n}\n\n// </library>\n\nconst input = $input.first().json;\nreturn [{\n  json: {\n    tenant_id: input.tenant_id || 'local',\n    client_id: (input.client_id ?? '').trim(),\n    ghl_location_id: (input.ghl_location_id ?? '').trim(),\n    sms_number: toE164Au(input.sms_number) ?? '',\n  },\n}];\n"
+      },
+      "position": [
+        220,
+        400
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "21129283-0bc4-5a3d-9b1f-7bac996602de",
+      "name": "Load client config",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$json.tenant_id, $json.client_id, $json.ghl_location_id, $json.sms_number] }}"
+        },
+        "query": "SELECT\n  (SELECT to_jsonb(c)\n   FROM client_config c\n   WHERE c.tenant_id = $1\n     AND c.active\n     AND (c.client_id = NULLIF($2, '') OR c.ghl_location_id = NULLIF($3, '') OR c.sms_number = NULLIF($4, ''))\n   ORDER BY (c.client_id = NULLIF($2, '')) DESC NULLS LAST\n   LIMIT 1) AS config,\n  to_jsonb(demo_now($1)) #>> '{}' AS now"
+      },
+      "position": [
+        440,
+        400
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "afca1396-c836-5990-be34-e3d8a3405d98",
+      "name": "Shape result",
+      "parameters": {
+        "jsCode": "// `now` is the tenant's business time: the demo clock when one is set, else real time.\nconst row = $input.first().json;\nconst config = row && row.config ? row.config : null;\nreturn [{ json: { found: Boolean(config), config, now: row?.now ?? new Date().toISOString() } }];"
+      },
+      "position": [
+        660,
+        400
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    }
+  ],
+  "settings": {
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": "ops-error-handler",
+    "executionOrder": "v1",
+    "saveManualExecutions": true
+  },
+  "tags": []
+}

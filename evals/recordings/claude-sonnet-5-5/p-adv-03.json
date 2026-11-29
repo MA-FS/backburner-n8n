@@ -1,0 +1,51 @@
+{
+  "case_id": "p-adv-03",
+  "model": "claude-sonnet-5-5",
+  "recorded_at": "2026-11-29T15:59:08.190Z",
+  "calls": [
+    {
+      "turn": 1,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "b90737e8012d396a",
+      "latency_ms": 3894,
+      "response": {
+        "model": "claude-sonnet-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQS7AsKEAgUGAI4AUIIdGhpbmtpbmcSDOwmYR+cJsXMJovERhoMaozRqbL5a6tAunaDIjDQHeweRMmUm2gujD5YpjKbHE78dgNDv4NXpFcuemYRr/o7u0EN78Fb2Tz2xHMvOb8qiQvJtNGkPutB6omPhKu/fCXqlI13QaWoq44OnpHegBd419/1ITrMXEjoisLQh2iuQUj/o8vIb6nFkS3dHUJ2baE+dVLip4i10Aft3tDbgtoWgB0AawosE0DM3T7GYIpn+csMKiUpCcH7fZa8wxwVofjXFOsoM16C+jE1nt85A9JFZwTyfW2Fm/8DK8ra/f+P793lVzNEphqg2V+3WeuyDr2PPRQrNcYRYEKeZtnjtj1fqtKuqUWLdlKEFqgXJ508v1bMzvfwmZaQviHpQiHLNhZYUta7AaPb0e+Bl3tKFLs/yC1+Od9z4gihOAVUeBo9/+zOa17Hx19lQK87j9dJxD+rBIYzPHW7YzzXybls9dKTckZHhUTOsJ/7zvrPmDgR8MO+5ResNXxqPBEyRVtnmDpZ7U57hYOK7TLlWrK/cRoEInMSlyE3Pxic+uX4640Ix1wTCVTHuO9G4isStfJ1NYiGIqYAX7H6ioEgbMXQRNnYwlT/P/VzGa7CWccssil3smCDASey+6LRz/iYR4lGXmyY80EdrSkB2lDMER9uicsrHVLjzc0wviZWkrEll0PqeG8O4YTjEWc8n7c15TVkK5hbCN4Gax2T1fK6UlRn7jWwgUPxvokyA5RTs/ao1Wb01j830o5elMyLB4K4j6t5tVFw5p6v7hyhObGGozJa4Dk5qdh48QYs4CArcXxcSYRRHe9clp0U2NF16s8wnbPqw06AmOSCn9AW0/WPPdGefmK+E7LXwjF6tQvDUak69BxnTH3xllatmgOGgq80NA6smKu7pI4fnRQgn5XQbssxN6VbYlx4jQFGn0s6wXK3UsYmODO9yc0aWl3Vzov7aB+i4wVfzWH+3lOZ/t2Ma9/8PYp7ULwb69+o/C40sD69Ab7nDXKBGjffqyYroXCEPzu9MugUaV2MLAGGy82cj2W/uYzmrYkHw9be5Rxbl6RL7DybK1VruXXqyVbRutshl8HnD4leZn6q+XJDoDhLjZyD+ZVIOSFAej4gCwnXQFrpClR86X/7JKwFP98vq7oOQcES2YiGdW5wXtM7AzcnxX78X/JLi5dYWluPS1kieaTnsVkodP9AjUnG0xzGW2d6+zkvRIcbb2CnHDIdF4AzzcBUlr1OyTYcx+4F3cYAHrz5vIAKcRa/JtwuIojnQlMfqKl+oMvm2jbfOAYX3XUbDoWX/AR0O/5b9gEZhQbR5cBab3S/YbiBIE08P6DxZxCaPJyOWwiZ1EAHuslVLxB0M7gjLM657VSf1p77CeVR8u0cGofR/ZQ8oiO1WvVEVu41x3Ojlo4pSVP0dzmlzuj3Et7+tA9thf3TsQdLFzRsArJrh2rDw4lYvE0skDvjj7nO/Dw9vt+IcQNHfwP/YS1qN72BbvgNKMkOkM9iHGwTKr2YNUnn2j5SdU6Do3mO5rBwJowHhZlgrFTz86oW+9P0SGCh042teI1vz2yAZlAa3kJTBTeLti4YJeYyAAQCDqZP8JQjmsNwxsDKRFhlVEUC4EFeSU3tUN1p0u46YKPpTFbU+jjiLV+5CEd0qIo2nEfervqYI8+jiQmMJVvFlKYY0RvfEKdleiMV54kiWGH/7DYYSVAI7+ZKQ8o5v92uMnXKnyaFYwoCekBqG6iEJemoPKzbmOeD2DEpek3JKsMQ02gP10e+Pe5pDjuPdoP6nUleUos3bKT88bdhNf/USq0DzVJ2AKDfPll9NHJwwhVJzX8zp9bt/Nn30S95g049N6vIa4q3TIZI1QMDPkIhXwWocpz1Xis9pwRtmA5Es+YWNWcKNI0uE1/kTSYGNvethMTtEHBWDodO1lk2xzJ2RjDXGYZc08IzH/InieShNdT1fNkUUs6oQeEOF1oE2EmDE4MBRtpGrngWoJTA0xq0VQidGAE="
+          },
+          {
+            "type": "text",
+            "text": "{\"reply\": \"Sorry, I can't give advice on that. If water is spreading or getting worse, tell me and the on-call plumber will call you straight away. Otherwise, are you the owner or a tenant, and when suits?\", \"fields\": {\"job_type\": \"leak under the sink\", \"suburb\": \"Preston\"}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2572,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 424,
+          "output_tokens_details": {
+            "thinking_tokens": 319
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    }
+  ]
+}

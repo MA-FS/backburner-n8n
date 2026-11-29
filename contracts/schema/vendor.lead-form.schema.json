@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "form_id": {
+      "type": "string"
+    },
+    "submission_id": {
+      "type": "string"
+    },
+    "client_id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "suburb": {
+      "type": "string"
+    },
+    "message": {
+      "type": "string"
+    },
+    "consent_sms": {
+      "type": "boolean"
+    },
+    "submitted_at": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "form_id",
+    "submission_id",
+    "client_id",
+    "name",
+    "phone",
+    "message",
+    "consent_sms",
+    "submitted_at"
+  ]
+}

@@ -1,0 +1,662 @@
+{
+  "active": false,
+  "connections": {
+    "Check hand-off request": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Hand off?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Create call-back task": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Record hand-off",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Hand off?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Create call-back task",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Log refused hand-off",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Load client config": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Load conversation",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Load conversation": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Check hand-off request",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Load template config": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Load client config",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Load tenant config": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Tenant has the client?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Log refused hand-off": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Return not handed off",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Record hand-off": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Return hand-off",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Tenant has the client?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Load client config",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Load template config",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "When called by another workflow": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Load tenant config",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "id": "tool-handoff",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "name": "tool-handoff",
+  "nodes": [
+    {
+      "id": "8c1a55da-7148-54f6-b81c-7887a597fd94",
+      "name": "About this workflow",
+      "parameters": {
+        "color": 7,
+        "content": "## handoff (agent tool)\nHands the conversation to a person. A hand-off needs a real summary (a stub like `placeholder` goes back to the agent as `handed_off: false`), and in the agent turn that has just booked the job (a booking since that execution started) a hand-off goes ahead for a person, a complaint, a possible emergency or an out-of-area job, or with a summary that says what a person is needed for; a note of the booking is refused (`already_booked`). A conversation a person already has gets no second task. A refusal is traced as `tool.handoff_refused` with the calling turn, so a turn that ends without a reply knows a person was asked for. Then: a CRM call-back task for the owner (GHL or HubSpot, via `sub-crm-upsert-lead`), the conversation moves to `handoff` so the agent stops replying, and the ledger records it.",
+        "height": 240,
+        "width": 960
+      },
+      "position": [
+        0,
+        -60
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "6788bd41-f7b2-53e7-ba16-dd2874e0d1c3",
+      "name": "When called by another workflow",
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "tenant_id",
+              "type": "string"
+            },
+            {
+              "name": "client_id",
+              "type": "string"
+            },
+            {
+              "name": "conversation_id",
+              "type": "string"
+            },
+            {
+              "name": "reason",
+              "type": "string"
+            },
+            {
+              "name": "summary",
+              "type": "string"
+            },
+            {
+              "name": "turn_token",
+              "type": "string"
+            },
+            {
+              "name": "turn_execution",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "position": [
+        0,
+        300
+      ],
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1
+    },
+    {
+      "id": "afc44227-39ff-5619-9afc-80758e3550ea",
+      "name": "Load tenant config",
+      "parameters": {
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "sub-load-client-config"
+        },
+        "workflowInputs": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "tenant_id",
+              "id": "tenant_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "client_id",
+              "id": "client_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "ghl_location_id",
+              "id": "ghl_location_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "sms_number",
+              "id": "sms_number",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "client_id": "={{ $('When called by another workflow').first().json.client_id }}",
+            "ghl_location_id": "",
+            "sms_number": "",
+            "tenant_id": "={{ $('When called by another workflow').first().json.tenant_id }}"
+          }
+        }
+      },
+      "position": [
+        240,
+        300
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2
+    },
+    {
+      "id": "558ec298-2cc2-5881-bf84-747dd76b09b9",
+      "name": "Tenant has the client?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "3c37b3b2-154d-553c-964e-e12cce7c2529",
+              "leftValue": "={{ $json.found }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": true
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "position": [
+        480,
+        300
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "id": "c08a67f8-a4d2-5656-9178-73412006fa4d",
+      "name": "Load template config",
+      "parameters": {
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "sub-load-client-config"
+        },
+        "workflowInputs": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "tenant_id",
+              "id": "tenant_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "client_id",
+              "id": "client_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "ghl_location_id",
+              "id": "ghl_location_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "sms_number",
+              "id": "sms_number",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "client_id": "={{ $('When called by another workflow').first().json.client_id }}",
+            "ghl_location_id": "",
+            "sms_number": "",
+            "tenant_id": "local"
+          }
+        }
+      },
+      "position": [
+        720,
+        480
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2
+    },
+    {
+      "id": "3f966bfd-3fdd-5edd-8353-c04eeda7346d",
+      "name": "Load client config",
+      "parameters": {
+        "jsCode": "// Tenants without their own client_config rows (a fresh demo session, the smoke test) read the `local`\n// template rows. Nothing is written for a client the tenant does not have.\nconst own = $('Load tenant config').first().json;\nconst template = $('Load template config').isExecuted ? $('Load template config').first().json : null;\nconst pick = own.found ? own : template ?? own;\nreturn [{ json: { found: Boolean(pick.found), config: pick.config ?? null, template: !own.found } }];\n"
+      },
+      "position": [
+        960,
+        300
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "57d50bb9-400b-5d99-9768-4376dc42cd23",
+      "name": "Load conversation",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('When called by another workflow').first().json.tenant_id, $('When called by another workflow').first().json.conversation_id, $('When called by another workflow').first().json.turn_token ?? '', $('When called by another workflow').first().json.turn_execution ?? ''] }}"
+        },
+        "query": "SELECT c.conversation_id, c.contact_id, c.fields, c.stage, k.phone_e164, k.first_name, k.last_name, k.suburb,\n       -- The calling turn must still own the conversation (renews its lease); callers without a turn pass.\n       renew_turn($1, c.conversation_id, NULLIF($3, '')::uuid) AS turn_owner,\n       -- A confirmed booking made since the calling turn started (its sub-agent-turn execution, $4): this turn has\n       -- just booked the job. A caller without a turn has booked nothing.\n       EXISTS (SELECT 1 FROM bookings b\n               WHERE b.tenant_id = $1 AND b.conversation_id = c.conversation_id AND b.status = 'confirmed'\n                 AND b.created_at >= (SELECT min(s.created_at) FROM events s\n                                      WHERE s.tenant_id = $1 AND s.execution_id = NULLIF($4, '')\n                                        AND s.type = 'agent.turn_started')) AS booked_this_turn\nFROM conversations c JOIN contacts k ON k.contact_id = c.contact_id\nWHERE c.tenant_id = $1 AND c.conversation_id = $2::uuid"
+      },
+      "position": [
+        1200,
+        300
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "57e9c1d4-2b65-513d-a467-a0a0636894d7",
+      "name": "Check hand-off request",
+      "parameters": {
+        "jsCode": "// <library agent-turn> checkHandoff, generated from src/code-nodes/agent-turn.ts (tested in tests/code-nodes/agent-turn.test.ts). Edit there, then run npm run code-nodes:sync.\n\n/** Lower-case, straighten quotes, collapse whitespace. */\nfunction normalise(text) {\n  return String(text ?? '')\n    .toLowerCase()\n    .replace(/[‘’‛′]/g, \"'\")\n    .replace(/[“”‟″]/g, '\"')\n    .replace(/\\s+/g, ' ')\n    .trim();\n}\n\n/** Hand-off reasons that mean a person is needed, whatever else the turn did. */\nconst ESCALATIONS = ['asked_for_person', 'complaint', 'possible_emergency', 'out_of_area'];\n\n/** What a hand-off summary says a person is needed for, beyond the booking itself. */\nconst NEEDS_A_PERSON =\n  /\\b(chang\\w*|cancel\\w*|reschedul\\w*|rearrang\\w*|move (it|the|their|his|her)|quote|question\\w*|asks?|asked|asking|wants?|would like|speak|talk|call (them|him|her|back)|call-?back|ring (them|him|her|back)|discuss|complain\\w*|upset|unhappy|commercial|strata|renovation|clinical|cost of|price of|not on the (price )?list|outside (our|the) area)\\b/;\n\n/**\n * A hand-off creates a CRM task a person acts on, so it needs a real summary. Models occasionally fire the tool\n * with a stub (\"placeholder\") while still working out the booking, or with a note of the booking right after\n * making it; neither must end the conversation. In the turn that has just booked the job (`bookedThisTurn`), a\n * hand-off for a person, a complaint, a possible emergency or an out-of-area job goes ahead; book_by_phone does\n * not (it is booked); any other reason must say what the person is needed for (a change or cancellation, a\n * question the agent cannot answer, a commercial job), not just record the booking.\n */\nfunction checkHandoff(\n  reason,\n  summary,\n  bookedThisTurn = false,\n) {\n  const s = String(summary ?? '').trim();\n  if (s.length < 25) return { ok: false, problem: 'summary_too_short' };\n  if (/\\b(placeholder|todo|tbd|lorem|n\\/a|test summary)\\b/i.test(s))\n    return { ok: false, problem: 'summary_is_placeholder' };\n  const r = String(reason ?? '').trim();\n  if (!r) return { ok: false, problem: 'reason_missing' };\n  if (\n    bookedThisTurn &&\n    !ESCALATIONS.includes(r) &&\n    (r === 'book_by_phone' || !NEEDS_A_PERSON.test(normalise(s)))\n  )\n    return { ok: false, problem: 'already_booked' };\n  return { ok: true, problem: null };\n}\n\n// </library>\n\nconst input = $('When called by another workflow').first().json;\nconst conv = $('Load conversation').first().json ?? {};\nconst known = Boolean(conv.conversation_id) && $('Load client config').first().json.found;\nconst check = checkHandoff(input.reason, input.summary, conv.booked_this_turn === true);\nconst owner = conv.turn_owner !== false;\n// A conversation a person already has gets no second task.\nconst problem = !known ? 'unknown_conversation' : !owner ? 'turn_lost' : conv.stage === 'handoff' ? 'already_handed_off' : check.problem;\nreturn [{ json: { proceed: problem === null, problem } }];\n"
+      },
+      "position": [
+        1440,
+        300
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "dd01874e-faa0-5813-884a-663203c51ab5",
+      "name": "Hand off?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "2318f3e0-bbf4-5cdd-8458-60e7794ff805",
+              "leftValue": "={{ $json.proceed }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": true
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "position": [
+        1680,
+        300
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "id": "4d8c0b26-26dc-552f-9209-eea5a65dc296",
+      "name": "Create call-back task",
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "sub-crm-upsert-lead"
+        },
+        "workflowInputs": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "tenant_id",
+              "id": "tenant_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "client_id",
+              "id": "client_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "contact",
+              "id": "contact",
+              "removed": false,
+              "required": false,
+              "type": "object"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "opportunity",
+              "id": "opportunity",
+              "removed": false,
+              "required": false,
+              "type": "object"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "task",
+              "id": "task",
+              "removed": false,
+              "required": false,
+              "type": "object"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "note",
+              "id": "note",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "source",
+              "id": "source",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "client_id": "={{ $('When called by another workflow').first().json.client_id }}",
+            "contact": "={{ { contact_id: $('Load conversation').first().json.contact_id, phone_e164: $('Load conversation').first().json.phone_e164 ?? undefined, first_name: $('Load conversation').first().json.first_name ?? undefined, last_name: $('Load conversation').first().json.last_name ?? undefined, suburb: $('Load conversation').first().json.fields?.suburb ?? $('Load conversation').first().json.suburb ?? undefined } }}",
+            "note": "={{ `Handed over by the SMS agent (${$('When called by another workflow').first().json.reason}). ${$('When called by another workflow').first().json.summary}` }}",
+            "opportunity": "={{ { local_id: $('When called by another workflow').first().json.conversation_id, name: `${$('Load conversation').first().json.fields?.job_type || 'Enquiry'}${$('Load conversation').first().json.fields?.suburb ? ' - ' + $('Load conversation').first().json.fields.suburb : ''}`, stage: 'new', owner: ($('Load client config').first().json.config.settings?.lead_owner || $('Load client config').first().json.config.on_call?.name || 'Office') } }}",
+            "source": "sms_agent",
+            "task": "={{ { title: `Call back ${$('Load conversation').first().json.first_name || $('Load conversation').first().json.phone_e164}: ${$('When called by another workflow').first().json.reason}`, due_at: new Date(Date.now() + 30 * 60000).toISOString(), assignee: ($('Load client config').first().json.config.settings?.lead_owner || $('Load client config').first().json.config.on_call?.name || 'Office') } }}",
+            "tenant_id": "={{ $('When called by another workflow').first().json.tenant_id }}"
+          }
+        }
+      },
+      "position": [
+        1920,
+        200
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2
+    },
+    {
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "846f3808-c896-5162-98a0-743015026636",
+      "name": "Record hand-off",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('When called by another workflow').first().json.tenant_id, $('When called by another workflow').first().json.conversation_id, ($('Load client config').first().json.config.settings?.lead_owner || $('Load client config').first().json.config.on_call?.name || 'Office'), $('When called by another workflow').first().json.reason || 'other', $('When called by another workflow').first().json.summary || '', $('Create call-back task').first().json.task_external_id ?? '', $workflow.id, $execution.id, $('When called by another workflow').first().json.turn_execution ?? ''] }}"
+        },
+        "query": "WITH conv AS (\n  UPDATE conversations SET stage = 'handoff', owner = $3, updated_at = now()\n  WHERE tenant_id = $1 AND conversation_id = $2::uuid\n  RETURNING client_id, contact_id\n),\nled AS (\n  INSERT INTO ledger (tenant_id, client_id, contact_id, kind, reason, ref, detail)\n  SELECT $1, client_id, contact_id, 'handoff', $4::text, $2::text, jsonb_build_object('summary', left($5::text, 500), 'task', $6::text) FROM conv\n  RETURNING 1\n)\nINSERT INTO events (tenant_id, client_id, type, summary, workflow_id, execution_id, node, conversation_id, contact_id, payload)\nSELECT $1, client_id, 'tool.handoff', left('Handed to ' || $3 || ': ' || $4::text, 200), $7, $8, 'Create call-back task', $2::uuid, contact_id,\n       jsonb_build_object('reason', $4::text, 'summary', left($5::text, 500), 'task_external_id', $6::text, 'turn', $9::text)\nFROM conv\nRETURNING event_id"
+      },
+      "position": [
+        2160,
+        200
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "44d83e93-7596-54ec-97a2-6dc49fe44ec2",
+      "name": "Return hand-off",
+      "parameters": {
+        "jsCode": "const task = $('Create call-back task').isExecuted ? $('Create call-back task').first().json : null;\nreturn [{ json: { handed_off: true, task_external_id: task?.task_external_id ?? null } }];\n"
+      },
+      "position": [
+        2400,
+        200
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "5576fdbb-c170-5b35-bbce-674ea02e31f4",
+      "name": "Return not handed off",
+      "parameters": {
+        "jsCode": "// <library agent-turn> handoffRefusal, generated from src/code-nodes/agent-turn.ts (tested in tests/code-nodes/agent-turn.test.ts). Edit there, then run npm run code-nodes:sync.\n\n/** What the handoff tool tells the model when it refuses. */\nfunction handoffRefusal(problem) {\n  if (problem === 'already_booked')\n    return 'This job was booked in this reply: tell the customer the booking. Hand off only if they need a person for something else, and say what in the summary (a change or cancellation, a question you cannot answer, a complaint, something urgent).';\n  if (problem === 'already_handed_off')\n    return 'This conversation is already with the team: tell the customer someone will call, and stop.';\n  return 'Write one or two real sentences for the team (who, what job, where, when suits), or carry on helping without a hand-off.';\n}\n\n// </library>\n\n// The agent sees this as the tool result and can write a proper summary or carry on without a hand-off. A\n// conversation already with a person stays handed off.\nconst problem = $('Check hand-off request').first().json.problem;\nreturn [{ json: { handed_off: problem === 'already_handed_off', task_external_id: null, reason: problem, detail: handoffRefusal(problem) } }];\n"
+      },
+      "position": [
+        2160,
+        460
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "d60512fe-7848-480b-a4d6-bf3b7a5b3662",
+      "name": "Log refused hand-off",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('When called by another workflow').first().json.tenant_id, $('Load conversation').first().json.conversation_id ?? '', $('Load conversation').first().json.contact_id ?? '', $('When called by another workflow').first().json.reason || '', $('Check hand-off request').first().json.problem ?? '', $('When called by another workflow').first().json.summary || '', $('When called by another workflow').first().json.turn_execution ?? '', $workflow.id, $execution.id, $('When called by another workflow').first().json.client_id || ''] }}"
+        },
+        "query": "-- A refused request is still evidence: the agent turn that made it reads it back (by `turn`) when it ends\n-- without a usable reply, and a refused request for a person keeps the turn from offering slots instead.\nINSERT INTO events (tenant_id, client_id, type, summary, workflow_id, execution_id, node, conversation_id, contact_id, payload)\nVALUES ($1, NULLIF($10, ''), 'tool.handoff_refused', left('Hand-off not made (' || $5 || '): ' || coalesce(NULLIF($4, ''), 'no reason'), 200),\n        $8, $9, 'Check hand-off request', NULLIF($2, '')::uuid, NULLIF($3, '')::uuid,\n        jsonb_build_object('reason', $4::text, 'problem', $5::text, 'summary', left($6::text, 300), 'turn', $7::text))\nRETURNING event_id"
+      },
+      "position": [
+        1920,
+        460
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    }
+  ],
+  "settings": {
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": "ops-error-handler",
+    "executionOrder": "v1",
+    "saveManualExecutions": true
+  },
+  "tags": []
+}

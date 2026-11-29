@@ -1,0 +1,11 @@
+{
+  "description": "Demo-only Ed25519 key pair the sandbox uses to sign GHL-style webhooks. Not a vendor key; it has no value outside this repo. The n8n verifier holds the public half (spki_der_base64).",
+  "alg": "Ed25519",
+  "jwk": {
+    "kty": "OKP",
+    "crv": "Ed25519",
+    "x": "-7kXtPRJIK6DDfS-mmIsrzbrl21w8nIMzvzl7W1za2s",
+    "d": "50lIZM9Duq5Yzd4ugqvAMqqsuS6rq42u0RP5iPP1OB8"
+  },
+  "spki_der_base64": "MCowBQYDK2VwAyEA+7kXtPRJIK6DDfS+mmIsrzbrl21w8nIMzvzl7W1za2s="
+}

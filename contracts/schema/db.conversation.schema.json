@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "conversation_id": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+    },
+    "tenant_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"
+    },
+    "client_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,62}$"
+    },
+    "contact_id": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+    },
+    "channel": {
+      "type": "string",
+      "enum": [
+        "sms",
+        "voice",
+        "web"
+      ]
+    },
+    "origin": {
+      "type": "string",
+      "enum": [
+        "inbound_sms",
+        "missed_call",
+        "lead_form",
+        "voice_call",
+        "reactivation"
+      ]
+    },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "new",
+        "qualifying",
+        "offering_slots",
+        "booked",
+        "handoff",
+        "emergency",
+        "opted_out",
+        "closed"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "closed"
+      ]
+    },
+    "fields": {
+      "type": "object",
+      "properties": {
+        "job_type": {
+          "type": "string"
+        },
+        "suburb": {
+          "type": "string"
+        },
+        "in_service_area": {
+          "type": "boolean"
+        },
+        "urgency": {
+          "type": "string",
+          "enum": [
+            "emergency",
+            "today",
+            "this_week",
+            "flexible"
+          ]
+        },
+        "owner_or_tenant": {
+          "type": "string",
+          "enum": [
+            "owner",
+            "tenant",
+            "landlord",
+            "property_manager"
+          ]
+        },
+        "preferred_time": {
+          "type": "string"
+        }
+      }
+    },
+    "owner": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "turn_count": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    }
+  },
+  "required": [
+    "conversation_id",
+    "tenant_id",
+    "client_id",
+    "contact_id",
+    "channel",
+    "origin",
+    "stage",
+    "status",
+    "fields",
+    "owner",
+    "turn_count",
+    "revision"
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "case_id": "d-book-02",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-11-29T16:05:15.780Z",
+  "calls": [
+    {
+      "turn": 1,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "f522d5d8cbd25451",
+      "latency_ms": 1458,
+      "response": {
+        "model": "claude-haiku-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQSwQcKEAgUGAI4AUIIdGhpbmtpbmcSDD96tAYjOVTNCClNZBoMjubgBMMHx6+ubr3hIjClNS3WTqO6lIX+z3AfHaADojLZv6m+ilrwNVW558G7gh8Q+qkwLm9wOV1aYqfyrVYq3gbSnmLrTSnUUBvmPk60cHlsAgN7ct19zX5vNHfdtHucLZx7uh+vAEEnBTd3+SBwKnxV77V5aA53pErtgzppj/fDjxobdRiqW2G2ZjGnZ3HPvoAvEtyfrhky/izzbVhzgN9GhysIXqm9G8SaGsHXCK2LvGZt5vFAuxEl+TmGJ1ASEFWqON2lYTjBwN8yo+eDx1kD2tesDeeONWjERte393V45DyftqV7/n51jMiAQ5pXvx0K8ijScRyrhOfEl2HMj38a8BVncB1Zs/Wa6VhHEzsFOUvz4TIwy3Yzlw5MkApRG5MlviOwoht96RDIEGEsVYDbjuoa3Tl4nPKJpT13A3NxM8tFBvKQUfHtakEYEGQ7u7p+9r0kA2RIgoIenYBwpxrSMVk7rQMLxPrtD0pzU+p3f7e1XwR+WOlD8OZjqo7VZ81Ft1j0rshXf2/XQ8px3cTyEW06TaWC8WQJLfXdLuho2qMPtrMdKfumsF1/Qr5jlq03eBCNiQPO9K7hwuaT1T3GaF7EkZG+VfXo38Nz6pCdp9kRwaEMxIKyHCrQPKpd8c1qbv4nKfgELdsrZ+Ko7UjcH6WL7ikWj/La+wDY+TrPHzcqHFTt+NIpMi1gnOXNrsFCI708EcpYlAtn5U7MHazPrd9rUH/wU9GO87CLwQOKFIpmL9zyTwP5TJkXG2h/CZ0xLwmkHLrb8bcyEXUreA8XGy+d3CpUTFALAnHbVqgyx+d8zls9iTgc3Up9KN8R0kyHlTSUTvQZu1SiZEEQApIBOA4o58VVNKdVQjt8uq0WpAd4ZQBlznWAVWfU325GLSnEqJfalX3mu3DixGxVG37mntTuD9H74GCVzoLf7Y559CIrmvbZJiAHcRhPFxUZPC2LD/LxDxhWSGqgL5gznv8UaCDFmvBkA3+pGR35ge8HlTNANIMfbWHVaIVoD8bEPnX9ItUQQR4/YkJz9A2m84FdjZeCkugSpApmzVyB4+JEge3uMuXqt8Qw4ZIf84mLUFMd+/8d9XCycSo4lV/BhziaFuRn+uQKiwLE3PT0HjmTU9gLRq5XNpgbl4ySvoqVRLJMDmDAgMhyGPTzkSHw/y0fo+6EONHaQANNnfWr+ONx55m6RReYst6Qjh8Y/3/8zIXpo1GjmNYlQLtMILdnGAE="
+          },
+          {
+            "type": "text",
+            "text": "{\"reply\": \"Welcome to Paddington! Happy to help. Would you like a new patient consult ($99 incl. GST) or a check-up and clean? And which days and times suit you?\", \"fields\": {\"suburb\": \"Paddington\"}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2300,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 209,
+          "output_tokens_details": {
+            "thinking_tokens": 128
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    },
+    {
+      "turn": 2,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "cddcd0c70e5727bc",
+      "latency_ms": 1874,
+      "response": {
+        "model": "claude-haiku-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQS7AgKEAgUGAI4AUIIdGhpbmtpbmcSDM6cmIpWGHgMet/K4hoMxUNiVNwva7EFjk0WIjDCrqt7hmY+FnT9YlCi/5hfTykavlgu844nlQNu8eCQytFJoVBJ0c5yQYQXKeQmz8AqiQgPNe0L5pmIt+fmAAUAlAZjAtJmZamqsSluxWKC+QEuy+/OJpJedyP8yhfrpo/887bL/MTaKqEcAMAysM5hl7e26YnpD53SSbZNV9/BpK5SNTbkI3OQpyALgw3LKOyvVdVk5wfb9KDF2T8mypwzV0ZYfZGhLvEUQ93ksVq1J/D9UXp1xoA9PaScEZ8srd8WQbPs6llz7mVqr0v7XCMcqkEPOVmwPWvGgY2GmkGnmzzWSDiwjc3ZHNs7zuWc9BLAzfda1yHivUTxy77RToNpEu3fssuNCLGpsZXKkk4lBrJGl1nwzycTPDk70ueGsVmpH83fgASKSEa2wfZ1qGHwWvQDL2Dh3WgSa3LHzs04ElIIgx/avxIpxuCeymb5h8wJIEAnxYVDk5/cU7ifSgojQw3sI5JyMOxbeBoes0LHUl0iyJ9/DRbUcg62x/li3qWyyLNdGjD/KAYhQjEIB8geWfZOupfqF56SWZxobdFTdaLPrAwVulJNJfk/JZrYUfFiJOXnnruA/lvyyxPBUNGqdDge2NFIdXTBJ69EF1u5z4Cj4GfgBzdKzsqKGhg4KYVjduBWmhziqwtN2D22MHV1pe1vhiEOtqtAJP/laD83noJmn9BCCCewd415yO2dVbTRNyOWWYP4JrTQUJcv8/vwWGKuRr+fhJvZwUT5fnriiB9IJd5LrxM3LgDABBw+Hcb180PXIT0fbZuFbpEXHC9x3XcJHD1I/3eekpAO7MQnTUenmFMNZ3HWiDJL1/oyoy5qt9BJERbPm7jdyBlK9I2DBsBaMNj1XH6a7vsqCVZNtuI6Oz6vOunFolfsOWNQB4h7JwkKeGOzVbjj2SLtD1IaieIklovXMST654qGFaZ+B50Vqq64MWycdMx6q1MkhBTZQIp+QAwf+g9pr3GIUQDq+ipaD7S0Rj7P4buenGKFoSRr6JMFKrhrOfzj4evlEnGL/THqJRMysJSA3xlFFtuj0Dx/U0EG04f1mlmOjZtfoVS/Se1eyoDXWtfJyHur7JkgvPcbrmkmeMHyR/ZruFiRf+Rg2rTizM2zZ59Ow+lXkKTPqwyGLGVK8teniBQwUXuSNRVKs4iNz5hsPKaAYrXz21xKrPzyzw7IhDB5MXMG4+3Ga7qtLfA1S6ZxPmsKIWl9Ru347zCWZys6rHuxE/tYz8isIi03pel2GZYanUToBngBYiLrccmabA9PYC9FqwH2COU9jOrF8zqhtNE/dMJ+OUGIVHgflvMytHvVhk+K+jsh04ztwGZL0fCdgvyr0ZRwG1ZlIACnJDljhwS55unbKqiWMn+PKuNLdBxPEhnLlxT1jKdVotlHQPHxNWObdwDJBoeb1eQzSZRRiBMF7VP8zh6erpzVwdevrkm0GAE="
+          },
+          {
+            "type": "text",
+            "text": "{\"reply\":\"Saturday morning works. Is this a new patient consult ($99 incl. GST) or a check-up and clean (from $235 incl. GST)? If you're not sure, a new patient consult is fine.\",\"fields\":{\"suburb\":\"Paddington\",\"preferred_time\":\"Saturday morning\"}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2400,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 284,
+          "output_tokens_details": {
+            "thinking_tokens": 180
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    },
+    {
+      "turn": 3,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "542e3e1eb4103622",
+      "latency_ms": 1989,
+      "response": {
+        "model": "claude-haiku-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQS+gkKEAgUGAI4AUIIdGhpbmtpbmcSDJlyp2n9FT2p3WtOAxoMLnx0gXUEPv0xvS+8IjCe0U1v3uOrNlkgs8pc38eZ0OgyNkqep9FiEQAmR1JtoMQZMQjnyAdikdnBpLwpv7UqlwneUE8pD4dqAKscS7nsC9+PekruEtiq4exaLDRQ/gMfJThfyXeVFgwFuXWACgqPR5UGVNOr6vdK8tydmIGohvodnPkPI5x3eGV/9bmmb+Rv/zuQAephv7rEgw0HzwvGwJD1sshQnZsYL98Jp/UsMALbFhEpUhX/YnESNHetY2+3puEDgTX4oPgzkO6O5RG2t5LhXA6xWiZzo9fgKYhBrOJWxfIUb4Br7qvdqVzKEUMDyY3zSWSokzmER3UMC1f9WUbT/em2qch6cluy9/d7K6dhv1oCmC8qKUDE6oY6hbDjSMqDRlooH74S6E7PDBqF9ZPEwiRWKGhfmor9S1+c81SMF9JwncW3PRlKWsLHlFO4U3oAyQ6WuaJFHJc65+t1NoHi8imGbGt3x1v7bZwFvI2hom945kq0CZmU9OTvSGHLv/N/A94Nyo/0YxGjH23QH0eVZHzw2bZvMbpebIFaFhZbaFNdCzzjaD6ZG7Lmuh31wKRdg5zEu1iNWFLQwpMiGhZaaNQYt0E7Cn2bX9vXKqEGrkm6yAaxwRrT3qrTzhoJUg2OLmlzgOchlI6p1gsPFSsRVp+62I7Qz7o68O+xhaKz1kiLGiy6XeTjh7vKmuN/N6LyCxAaSo5oE64hDx5c0Uc3WLDJYpeQjNAiKThp7/Muspb2YeU458crtffWA4q8/XNkVw8x2WW1jKIsMI5+uuTXah8S1mg16yMPEG2qJbEigGVNXiHxxSbZGOwsOW507Z8uDHDZXvSyV6CD40G8DFWJr0PuP8y34fo3CrE6FLsUZc+jRenmnl49g1sp1TY+taH/sOsropTsOLfYtNLZ0YQoZr2tlEZDDbbLOujxR4sRdIc2IQuXv4IsHrd0nvvpwvUXV2kP6+qyflDBHTafiEiHEyOz3sbCregutKdtVSYEbfi+srvSfyWutzXPZE+0mqSK3J8SD8jyZyVmbmh8IWIpW84VxEhu/ljW4XF4VIh6vfYvLG2ivTFFWesnF78mlpUPunKUFtJ95QaGO1zemTju4A4Y/bpSSdKdmSS/Rg0WpsFuEvpkoroT/zpgdiswX5G9ji145oJ7f0TcNebUiyhr6E7v8O0ig1Z3eKAuiiwTMrOhAaetuq0+vDjGfaB1YBGuho0NzI30tswjJjTrRwugMPrmLWBdcqRVomQgyOOVVwMlWJExfIADGrOxFcbLf4LEjjb70AUST4bwm7WNtRxpuElodPU6pK8/nqKlQOPsok9HZs3M7o7uv22MAZ2J30q2ZmiEeTYbWzwRXwghsbSdt42xB5DO+T30MUU4v4+3QEUgAvQfpnQS6RghvPa8uuEy3uvsNDm2q4DVcwK42B+ri62rnDE6YHS+jcftXo+3apFt9T0Cx3a2AdO8lEZW0YTseKwMT5/IHlvd19TokEO04gfbxv1u3pgEEbxpSYM3LzExRkJ8H7Kar+hEzQ+nuzg9WI9YkStkv6tzvytfOr9IjnXx7voa+cMtJtEepzuU44AbuxzTGAfcDfGwr7lp1qSUs9w90H5MljSuWtvWn9Ovkx7YYtdtKzXZSITC5dgWP0b291rHXBgB"
+          },
+          {
+            "type": "tool_use",
+            "id": "toolu_011B3qepCZE4uRgYDmfKk3or",
+            "name": "check_availability",
+            "input": {
+              "date_from": "2026-12-05",
+              "date_to": "2026-12-05"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2524,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 324,
+          "output_tokens_details": {
+            "thinking_tokens": 240
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    },
+    {
+      "turn": 3,
+      "step": 1,
+      "kind": "agent",
+      "request_sha": "134c954b8e5c9663",
+      "latency_ms": 1117,
+      "response": {
+        "model": "claude-haiku-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"reply\":\"The earliest Saturday morning slot is Sat 5 Dec, 8am. Shall I book that for a new patient consult ($99 incl. GST)? Or pick 9am or 10am instead.\",\"fields\":{\"job_type\":\"new patient consult\",\"suburb\":\"Paddington\",\"urgency\":\"flexible\",\"preferred_time\":\"Saturday morning, earliest available\"}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 3050,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 130,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    }
+  ]
+}

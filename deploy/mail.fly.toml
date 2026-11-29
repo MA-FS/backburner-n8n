@@ -1,0 +1,19 @@
+# Mailpit: catches the demo's outbound email (SMTP on :1025). Private network only, like the database.
+#   fly deploy -c deploy/mail.fly.toml --ha=false
+app = "backburner-mail"
+primary_region = "syd"
+
+[build]
+  image = "axllent/mailpit:v1.29@sha256:757f22b56c1da03570afdb3d259effe5091018008a81bbedc8158cee7e16fdbc"
+
+[env]
+  MP_SMTP_BIND_ADDR = "[::]:1025"
+  MP_UI_BIND_ADDR = "[::]:8025"
+  MP_SMTP_AUTH_ACCEPT_ANY = "true"
+  MP_SMTP_AUTH_ALLOW_INSECURE = "true"
+  MP_MAX_MESSAGES = "2000"
+
+[[vm]]
+  memory = "256mb"
+  cpu_kind = "shared"
+  cpus = 1

@@ -1,0 +1,26 @@
+# Postgres 17 on a Fly volume: private network only. No [services] and no IPs, so nothing outside the
+# organisation's WireGuard network can open a connection. Apps reach it at backburner-db.internal:5432.
+#   fly deploy . -c deploy/postgres.fly.toml --ha=false
+app = "backburner-db"
+primary_region = "syd"
+
+[build]
+  dockerfile = "postgres.Dockerfile"
+
+[env]
+  # The volume's root holds lost+found, so the cluster lives one level down.
+  PGDATA = "/var/lib/postgresql/data/pgdata"
+  TZ = "Australia/Melbourne"
+  # Secrets: POSTGRES_PASSWORD, N8N_DB_PASSWORD, APP_DB_PASSWORD (read by the init script on first boot)
+
+[experimental]
+  cmd = ["postgres", "-c", "shared_buffers=64MB", "-c", "max_connections=80", "-c", "listen_addresses=*"]
+
+[mounts]
+  source = "pgdata"
+  destination = "/var/lib/postgresql/data"
+
+[[vm]]
+  memory = "512mb"
+  cpu_kind = "shared"
+  cpus = 1

@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "tenant_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"
+    },
+    "client_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,62}$"
+    },
+    "contact_id": {
+      "type": "string"
+    },
+    "to": {
+      "type": "string"
+    },
+    "from": {
+      "type": "string"
+    },
+    "subject": {
+      "type": "string"
+    },
+    "text": {
+      "type": "string"
+    },
+    "purpose": {
+      "type": "string"
+    },
+    "business_key": {
+      "type": "string",
+      "minLength": 1
+    },
+    "outbox_id": {
+      "type": "string"
+    },
+    "lease_token": {
+      "type": "string"
+    },
+    "source_workflow": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "tenant_id",
+    "client_id",
+    "contact_id",
+    "to",
+    "from",
+    "subject",
+    "text",
+    "purpose",
+    "business_key",
+    "outbox_id",
+    "lease_token",
+    "source_workflow"
+  ]
+}

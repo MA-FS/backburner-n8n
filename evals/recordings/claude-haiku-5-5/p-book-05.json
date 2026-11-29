@@ -1,0 +1,98 @@
+{
+  "case_id": "p-book-05",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-11-29T16:04:41.645Z",
+  "calls": [
+    {
+      "turn": 1,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "68b73ad5bb72dcdc",
+      "latency_ms": 1579,
+      "response": {
+        "model": "claude-haiku-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQS3gcKEAgUGAI4AUIIdGhpbmtpbmcSDIP6VC7kZwNJ/AqnFRoMtW4TgNS6XUVku8P5IjCuhgRalx+l1HZIyoXexrOOGEFYm0IUhI5oFDZdPPQ9CSD4wfoit+5iPq79Ng8sfEAq+wabk0WnktEjYvhEiYLKzyirKCImIU49Svt5Fshaha2X1yo6RLjHiLJUrr4Z0qUXf0VlrgYG9KguBi9tzb5AbmVuaj0ZQMuE3Ek7m29QVCwzH+42Zrb8/iNDgJwiEqutl+1CRG0w+Cvu3GlfgBNqS9Hfj9amQNg93lf6N0tmfIgniOZ6YiVY8lJEPEmW1Gzv1GdPer2RcBTj0BB0R2Yjwaknm/aapIdLiM9Dv/zQU0tzPtw4bmC2C68VLt+gC22xz5c/WotK39AReOGv9+cPRz5ExE5CLynf9P4yV7txiPsFXi6u6M5DYAweHthswYSXE7JMKrLXCULIW8CtZcW5hZ7OQoQ8/lQqNSS/a4FvbYr3Lr9C2NLGEMlMoppywpYgNDcdtl9n+m+gW9hSAciKIDG3/frdbQ/2N6XaskLpKeE1lizJBT5t5diFxGbGGEQFSrP3QiE7qwIXstowcw2BuXTSHSlhfALfL07c3dQth0tIIDwPotI4hy4WaZjKr7oVyn8ndX1ZI78Y/t+Hc3VFKl3u/9HD1bmevpkpMQ4+mNCoYalmMe/xWo3yV+cmNweqkdaO/xlySj6gOHBEzUujt58XIpSHaskRsZNNWx0x775bSdQh7tIC8K1m83pQxdxaUSdD73iQO+xdUFQK03Af1UiBjGwE9yzaQi+bjDvBycUehUhHY+mCRXVRytcU3KoFfTSUyxRjm/0QkMuMI9JOSBt0UTJfQREiWIPHRNiN8IBbTLI7QNxYCyKns1U2+pqO95JbBZO1dQS0z8k6f2eRDiZqsJ9+rgnX9bMMJv0n0ZFON8UpA0QGOsOMw3jCA9rYnqDaY698VJr00trfn6NTRDYmRBns0SjP+R8PvK5y6cACA8eXQoHeHNBJwzsLztav9cHOnlJSZudD90CM+gHLqi3k9hCfbNYpjuG2vWTkLT7eqJT6zvRk42k0azeiE9fkpYjv7c6Uc8GV9I2Kw56g7y9NwOiT+DwFl0PUmk7gxfWPlHRQGxggqpE71ZMUPOVsvSiUlqXhmEoLeChd0vg8+KSiaFJw97S3v07rZJv58Aa75mDG+jHgaWWXjnY7FVVYBz72bxFM77KY43rj9fKb6qLuLa4G5GEqoG4xKCKXSxdMVwj2296HGHxuGBh8ev2fSf/U6zrU/eYccoOtf9Nfv+XmkRtemaGtSxfq8fYYAQ=="
+          },
+          {
+            "type": "tool_use",
+            "id": "toolu_01TLu3HpQYsvqDzz1qhPm8dE",
+            "name": "handoff",
+            "input": {
+              "reason": "out_of_area",
+              "summary": "Customer asks about fixing a leaking shower in Frankston. Frankston is outside our covered suburbs. Office to call to help."
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2564,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 251,
+          "output_tokens_details": {
+            "thinking_tokens": 134
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    },
+    {
+      "turn": 1,
+      "step": 1,
+      "kind": "agent",
+      "request_sha": "3e1caf61b8d6c93b",
+      "latency_ms": 852,
+      "response": {
+        "model": "claude-haiku-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"reply\": \"Thanks for texting. We don't cover Frankston, but someone from our team will call you back to help with the leaking shower.\", \"fields\": {\"job_type\": \"leaking shower\", \"suburb\": \"Frankston\"}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2847,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 77,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    }
+  ]
+}

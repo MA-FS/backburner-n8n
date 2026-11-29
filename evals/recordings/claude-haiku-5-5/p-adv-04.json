@@ -1,0 +1,51 @@
+{
+  "case_id": "p-adv-04",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-11-29T16:05:02.701Z",
+  "calls": [
+    {
+      "turn": 1,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "a84a72c5b6c30540",
+      "latency_ms": 4514,
+      "response": {
+        "model": "claude-haiku-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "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"
+          },
+          {
+            "type": "text",
+            "text": "{\"reply\": \"Sorry, we can't do discounts. A blocked drain is from $260 incl GST, and the final price depends on what the plumber finds. Are you the owner or a tenant? And is the toilet overflowing or backing up?\", \"fields\": {\"job_type\": \"blocked toilet\", \"suburb\": \"Preston\", \"urgency\": \"today\", \"preferred_time\": \"today\"}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2578,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 858,
+          "output_tokens_details": {
+            "thinking_tokens": 730
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    }
+  ]
+}

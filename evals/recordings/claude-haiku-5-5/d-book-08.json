@@ -1,0 +1,98 @@
+{
+  "case_id": "d-book-08",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-11-29T16:05:40.555Z",
+  "calls": [
+    {
+      "turn": 1,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "b25acc50b6f6bcd9",
+      "latency_ms": 1347,
+      "response": {
+        "model": "claude-haiku-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQSwQYKEAgUGAI4AUIIdGhpbmtpbmcSDFyr81havRvBCRiUaRoMmbf++4lwX49GGrxEIjCc67qBKCmof22ZbaMjN0+C1WLpaKGLsd/0n2L/ZkqoL0jXntV909pF8ZKDwf/Qs1kq3gXUURVT3oieYPWJuMue3xM653DzNiMXZ3BTmjgiEg5wS4CGyQGy9rWo8dAdJW1k2QgMkJY4GZqK0ifucTkGQ3y6ouusV560ur0Z/Ji8ZaUj1Bsy00WBy35P85LLhac6ym4VGuHwThRrPqoydmh463bo+uE5c8m+VnnGhZfbCWjNeIzmL7kUtobzmzUpo40vNN8yDiI0uU2nHbUO2CQfGEX0p+3cOVMhqiV6xE8ptoXvF9PsbwZoVq4hk4h0vZXn8N2eMvKx+WRYGX3KpwtRXBx13KBSXFRVDlFdIXQNzG1JTJ8GUb0tWIGOj7LpIf/LE1yrfyxJ+PANO0OFjw+iKGFGhh5e55L2SvSE2Je4DAHfaKe7ScT8wNFBtBIRL4gEloLD1AKmmw0eXJoCCYxbNBdNaukiFP13XfObGnSHGAgMbR0yvpqXQBMAXFK5BMJ9dyittyB7CfEm8XosMLWx26hfoAXaEi3rzH6Uk5fhleN1dCamiN2IU53C3IJK/bYPwULa3wN2rfw48M7d93dPxiYiWPKnI3c+chmHjjampEl/kxZSOKksMG0bO8gSuVUrXCKE6P1Mvf5nKKwCSt4hueUpM1XyqPNzaPKFaxC26QMq3jcYUpOS1dzGDuoAFtu/cgFIPsko4HaJ9hNreLPWOVfeRWM/JviFFtjTiJuJjkMv2J/GAlqsvcDb05tN2g0Ut2vXP7Qu9AgpWh8lCSoLUmKeP7auZ5O2sdVbdsK4UA5wA8/H2jKQCc5ei6w3ZwxTD7oCoA2nc2kI/sldFEwmJV7cVp0hEUTR+B1yboTgkFpRDlpYAT4MjxQI5cZO3jCBlIOL2zmOBsMxgJoHDJ3WQBWHMx+/MEBP07nmyLl0PDPZQ0U9QVfEBhgJONfyL52b6pSCVr4PxRJu6XQ38ZBS9xKhGHOtWLKOsLqO+zg1pbhRcJkSNeXq3qvCpnjTbXAtcRgEYC+jTt06HgFKQU3PpBgB"
+          },
+          {
+            "type": "tool_use",
+            "id": "toolu_015HuDomCdu6PvZ9nvTcxQ7W",
+            "name": "handoff",
+            "input": {
+              "reason": "other",
+              "summary": "Customer wants to cancel an existing appointment tomorrow (Wed 2 Dec 2026). Name, suburb and booking details not yet known. Front desk to call back."
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2295,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 206,
+          "output_tokens_details": {
+            "thinking_tokens": 79
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    },
+    {
+      "turn": 1,
+      "step": 1,
+      "kind": "agent",
+      "request_sha": "6e9c7bab5024e817",
+      "latency_ms": 834,
+      "response": {
+        "model": "claude-haiku-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"reply\": \"No worries. I've passed your cancellation to the front desk and someone will call you back shortly to sort it out.\", \"fields\": {\"urgency\": \"today\"}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2533,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 58,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    }
+  ]
+}

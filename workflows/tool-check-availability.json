@@ -1,0 +1,590 @@
+{
+  "active": false,
+  "connections": {
+    "Calendar connected?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Get free slots",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Shape slots",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Earlier calls this turn": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Log availability",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Get free slots": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Shape slots",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Shape slots",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Load client config": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Plan calendar query",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Load template config": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Load client config",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Load tenant config": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Tenant has the client?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Log availability": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Return slots",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Plan calendar query": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Calendar connected?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Shape slots": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Earlier calls this turn",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Tenant has the client?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Load client config",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Load template config",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "When called by another workflow": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Load tenant config",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "id": "tool-check-availability",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "name": "tool-check-availability",
+  "nodes": [
+    {
+      "id": "c7cf45e9-44e2-5278-8802-e018e15f222e",
+      "name": "About this workflow",
+      "parameters": {
+        "color": 7,
+        "content": "## check_availability (agent tool)\nFree slots from the client's GoHighLevel calendar: `GET /calendars/{calendarId}/free-slots` with epoch-ms `startDate`/`endDate` (end exclusive, at most 31 days) and the business `timezone`. The response is keyed by date; each slot start becomes `{start, end}` using the client's slot length. The agent may only offer what this returns. No calendar connected, or the calendar is down: an empty list, and the prompt tells the agent to hand off. Asked again for the same dates in the same agent turn (`turn_execution`, the calling sub-agent-turn execution) and given the same calendar answer as an earlier call, it adds `already_answered`, telling the model to reply now. A first call, a changed answer or a failed calendar never carries it.",
+        "height": 200,
+        "width": 1200
+      },
+      "position": [
+        0,
+        -60
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "ef05fb7b-1b81-562c-8948-b9e40df3ced5",
+      "name": "When called by another workflow",
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "tenant_id",
+              "type": "string"
+            },
+            {
+              "name": "client_id",
+              "type": "string"
+            },
+            {
+              "name": "date_from",
+              "type": "string"
+            },
+            {
+              "name": "date_to",
+              "type": "string"
+            },
+            {
+              "name": "turn_execution",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "position": [
+        0,
+        300
+      ],
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1
+    },
+    {
+      "id": "774bea34-dd0a-52f6-ae0b-bdf579aa4f0c",
+      "name": "Load tenant config",
+      "parameters": {
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "sub-load-client-config"
+        },
+        "workflowInputs": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "tenant_id",
+              "id": "tenant_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "client_id",
+              "id": "client_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "ghl_location_id",
+              "id": "ghl_location_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "sms_number",
+              "id": "sms_number",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "client_id": "={{ $('When called by another workflow').first().json.client_id }}",
+            "ghl_location_id": "",
+            "sms_number": "",
+            "tenant_id": "={{ $('When called by another workflow').first().json.tenant_id }}"
+          }
+        }
+      },
+      "position": [
+        240,
+        300
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2
+    },
+    {
+      "id": "06244721-3beb-5a8f-94a1-6b241c3f428c",
+      "name": "Tenant has the client?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "3c37b3b2-154d-553c-964e-e12cce7c2529",
+              "leftValue": "={{ $json.found }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": true
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "position": [
+        480,
+        300
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "id": "248d58f2-3c65-56f8-8736-b20b5f5da544",
+      "name": "Load template config",
+      "parameters": {
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "sub-load-client-config"
+        },
+        "workflowInputs": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "tenant_id",
+              "id": "tenant_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "client_id",
+              "id": "client_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "ghl_location_id",
+              "id": "ghl_location_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "sms_number",
+              "id": "sms_number",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "client_id": "={{ $('When called by another workflow').first().json.client_id }}",
+            "ghl_location_id": "",
+            "sms_number": "",
+            "tenant_id": "local"
+          }
+        }
+      },
+      "position": [
+        720,
+        480
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2
+    },
+    {
+      "id": "f616020d-5f17-5c71-a32e-42ceef5a494f",
+      "name": "Load client config",
+      "parameters": {
+        "jsCode": "// Tenants without their own client_config rows (a fresh demo session, the smoke test) read the `local`\n// template rows. Nothing is written for a client the tenant does not have.\nconst own = $('Load tenant config').first().json;\nconst template = $('Load template config').isExecuted ? $('Load template config').first().json : null;\nconst pick = own.found ? own : template ?? own;\nreturn [{ json: { found: Boolean(pick.found), config: pick.config ?? null, template: !own.found, now: own.now } }];\n"
+      },
+      "position": [
+        960,
+        300
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "2c9d995b-391f-5089-996a-71afc3101913",
+      "name": "Plan calendar query",
+      "parameters": {
+        "jsCode": "// <library calendar> planSlotQuery, generated from src/code-nodes/calendar.ts (tested in tests/code-nodes/calendar.test.ts). Edit there, then run npm run code-nodes:sync.\n\n/** Offset of `timeZone` from UTC at the given instant, in ms (e.g. +11 h for Melbourne in summer). */\nfunction tzOffsetMs(utcMs, timeZone) {\n  const parts = new Intl.DateTimeFormat('en-US', {\n    timeZone,\n    hourCycle: 'h23',\n    year: 'numeric',\n    month: '2-digit',\n    day: '2-digit',\n    hour: '2-digit',\n    minute: '2-digit',\n    second: '2-digit',\n  }).formatToParts(new Date(utcMs));\n  const p = Object.fromEntries(parts.map((x) => [x.type, Number(x.value)]));\n  const asUtc = Date.UTC(\n    p.year ?? 0,\n    (p.month ?? 1) - 1,\n    p.day ?? 1,\n    p.hour ?? 0,\n    p.minute ?? 0,\n    p.second ?? 0,\n  );\n  return asUtc - Math.floor(utcMs / 1000) * 1000;\n}\n\n/** Epoch ms of 00:00 local time on `date` (YYYY-MM-DD) in `timeZone`. */\nfunction localMidnightMs(date, timeZone) {\n  const [y, m, d] = date.split('-').map(Number);\n  const guess = Date.UTC(y, (m) - 1, d);\n  const first = guess - tzOffsetMs(guess, timeZone);\n  return guess - tzOffsetMs(first, timeZone);\n}\n\n/** YYYY-MM-DD of an instant in `timeZone`. */\nfunction localDate(ms, timeZone) {\n  return new Intl.DateTimeFormat('en-CA', {\n    timeZone,\n    year: 'numeric',\n    month: '2-digit',\n    day: '2-digit',\n  }).format(new Date(ms));\n}\n\nfunction addDays(date, days) {\n  const [y, m, d] = date.split('-').map(Number);\n  return new Date(Date.UTC(y, (m) - 1, (d) + days)).toISOString().slice(0, 10);\n}\n\nconst DATE = /^\\d{4}-\\d{2}-\\d{2}$/;\n\n/** Turn the model's date range into a valid free-slots query: dates in the business timezone, from <= to,\n *  at most `maxDays` days. Past dates are passed through (the calendar returns nothing for them), which keeps\n *  recorded conversations replayable on any day. */\nfunction planSlotQuery(\n  dateFrom,\n  dateTo,\n  timeZone,\n  nowMs,\n  maxDays = 14,\n) {\n  const adjusted = [];\n  const today = localDate(nowMs, timeZone);\n  let from = DATE.test(String(dateFrom).slice(0, 10)) ? String(dateFrom).slice(0, 10) : '';\n  let to = DATE.test(String(dateTo).slice(0, 10)) ? String(dateTo).slice(0, 10) : '';\n  if (!from) {\n    from = today;\n    adjusted.push('date_from missing or invalid: using today');\n  }\n  if (!to || to < from) {\n    to = addDays(from, 2);\n    adjusted.push('date_to missing or before date_from: using date_from + 2 days');\n  }\n  if (to > addDays(from, maxDays - 1)) {\n    to = addDays(from, maxDays - 1);\n    adjusted.push(`range capped at ${maxDays} days`);\n  }\n  return {\n    date_from: from,\n    date_to: to,\n    start_ms: localMidnightMs(from, timeZone),\n    end_ms: localMidnightMs(addDays(to, 1), timeZone),\n    adjusted,\n  };\n}\n\n// </library>\n\nconst input = $('When called by another workflow').first().json;\nconst loaded = $('Load client config').first().json;\nconst cfg = loaded.config;\nif (!loaded.found || !cfg) return [{ json: { connected: false, reason: 'unknown_client' } }];\nconst timezone = cfg.timezone;\n// Business time for this tenant (its demo clock when set), from sub-load-client-config.\nconst nowMs = Date.parse($('Load tenant config').first().json.now ?? '') || Date.now();\nconst query = planSlotQuery(input.date_from, input.date_to, timezone, nowMs);\nconst base = cfg.settings?.vendor_base_urls?.ghl ?? 'https://services.leadconnectorhq.com';\nconst slotMinutes = Number(cfg.settings?.booking_slot_minutes ?? (cfg.vertical === 'dental' ? 60 : 120));\nreturn [{ json: {\n  connected: Boolean(cfg.ghl_calendar_id),\n  reason: cfg.ghl_calendar_id ? null : 'no_calendar_connected',\n  url: `${base}/calendars/${encodeURIComponent(cfg.ghl_calendar_id ?? '')}/free-slots`,\n  timezone, slot_minutes: slotMinutes, ...query,\n} }];\n"
+      },
+      "position": [
+        1200,
+        300
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "43a2ffbc-1d63-582f-b591-32a39ad9ee37",
+      "name": "Calendar connected?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "3e8c5b29-3f4d-5cf5-8bf7-e4c27581629d",
+              "leftValue": "={{ $json.connected }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": true
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "position": [
+        1440,
+        300
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "cred-ghl",
+          "name": "GoHighLevel private integration"
+        }
+      },
+      "id": "fa4634a6-5ce5-5188-88d5-b713160a13dc",
+      "maxTries": 3,
+      "name": "Get free slots",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "={{ $('Load client config').first().json.config.settings.ghl_calendar_api_version || $('Load client config').first().json.config.settings.ghl_api_version }}"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "x-backburner-tenant",
+              "value": "={{ $('When called by another workflow').first().json.tenant_id }}"
+            }
+          ]
+        },
+        "method": "GET",
+        "options": {
+          "timeout": 10000
+        },
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "startDate",
+              "value": "={{ $('Plan calendar query').first().json.start_ms }}"
+            },
+            {
+              "name": "endDate",
+              "value": "={{ $('Plan calendar query').first().json.end_ms }}"
+            },
+            {
+              "name": "timezone",
+              "value": "={{ $('Plan calendar query').first().json.timezone }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "sendQuery": true,
+        "url": "={{ $('Plan calendar query').first().json.url }}"
+      },
+      "position": [
+        1680,
+        200
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "waitBetweenTries": 1000
+    },
+    {
+      "id": "e02247f6-65ce-5d55-8c58-4a81e4e4e9f4",
+      "name": "Shape slots",
+      "parameters": {
+        "jsCode": "// <library calendar> shapeFreeSlots, generated from src/code-nodes/calendar.ts (tested in tests/code-nodes/calendar.test.ts). Edit there, then run npm run code-nodes:sync.\n\n/** Offset of `timeZone` from UTC at the given instant, in ms (e.g. +11 h for Melbourne in summer). */\nfunction tzOffsetMs(utcMs, timeZone) {\n  const parts = new Intl.DateTimeFormat('en-US', {\n    timeZone,\n    hourCycle: 'h23',\n    year: 'numeric',\n    month: '2-digit',\n    day: '2-digit',\n    hour: '2-digit',\n    minute: '2-digit',\n    second: '2-digit',\n  }).formatToParts(new Date(utcMs));\n  const p = Object.fromEntries(parts.map((x) => [x.type, Number(x.value)]));\n  const asUtc = Date.UTC(\n    p.year ?? 0,\n    (p.month ?? 1) - 1,\n    p.day ?? 1,\n    p.hour ?? 0,\n    p.minute ?? 0,\n    p.second ?? 0,\n  );\n  return asUtc - Math.floor(utcMs / 1000) * 1000;\n}\n\n/** ISO 8601 with the zone's offset, e.g. 2026-11-30T09:00:00+11:00 (the form GHL returns). */\nfunction isoInZone(ms, timeZone) {\n  const offset = tzOffsetMs(ms, timeZone);\n  const local = new Date(ms + offset).toISOString().slice(0, 19);\n  const sign = offset >= 0 ? '+' : '-';\n  const abs = Math.abs(offset) / 60000;\n  return `${local}${sign}${String(Math.floor(abs / 60)).padStart(2, '0')}:${String(abs % 60).padStart(2, '0')}`;\n}\n\nconst DATE = /^\\d{4}-\\d{2}-\\d{2}$/;\n\n/** GHL free-slots response -> [{start, end}] in the business timezone, sorted, deduped, capped. Non-date\n *  keys (e.g. traceId) are ignored. Slot starts may be strings or { start } objects. */\nfunction shapeFreeSlots(response, slotMinutes, timeZone, limit = 8) {\n  const body = (response && typeof response === 'object' ? response : {});\n  const starts = new Set ();\n  for (const [key, value] of Object.entries(body)) {\n    if (!DATE.test(key)) continue;\n    const slots = (value)?.slots ?? [];\n    for (const s of slots) {\n      const iso = typeof s === 'string' ? s : (s)?.start;\n      const ms = iso ? Date.parse(iso) : Number.NaN;\n      if (!Number.isNaN(ms)) starts.add(ms);\n    }\n  }\n  return [...starts]\n    .sort((a, b) => a - b)\n    .slice(0, limit)\n    .map((ms) => ({ start: isoInZone(ms, timeZone), end: isoInZone(ms + slotMinutes * 60000, timeZone) }));\n}\n\n// </library>\n\nconst q = $('Plan calendar query').first().json;\nconst fromCalendar = $('Get free slots').isExecuted;\nconst res = fromCalendar ? ($input.first().json ?? {}) : {};\n// The HTTP node's error output carries { error }; a free-slots body is keyed by date.\nconst failed = fromCalendar && 'error' in res;\nconst response = failed ? {} : res;\nconst slots = q.connected && !failed ? shapeFreeSlots(response, q.slot_minutes, q.timezone) : [];\nconst note = !q.connected ? q.reason : failed ? 'calendar_unavailable' : slots.length ? null : 'no_free_slots';\nconst timezone = q.timezone ?? null;\n// What the calendar answered, when it did: a repeat in this turn is \"the same slots\" only if it matches.\nconst answer = q.connected && !failed ? { timezone, slots, note } : null;\nreturn [{ json: { timezone, slots, date_from: q.date_from, date_to: q.date_to, note, adjusted: q.adjusted ?? [], answer } }];\n"
+      },
+      "position": [
+        1920,
+        300
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "2f898769-0f43-589c-8ce4-5fe124a0a46e",
+      "name": "Log availability",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('When called by another workflow').first().json.tenant_id, $('When called by another workflow').first().json.client_id || '', $workflow.id, $execution.id, 'Get free slots', '' || '', '' || '', JSON.stringify([{ type: 'tool.check_availability', summary: `Calendar ${$('Shape slots').first().json.date_from} to ${$('Shape slots').first().json.date_to}: ${$('Shape slots').first().json.slots.length} free slot(s)${$('Shape slots').first().json.note ? ' (' + $('Shape slots').first().json.note + ')' : ''}`, payload: { date_from: $('Shape slots').first().json.date_from, date_to: $('Shape slots').first().json.date_to, slots: $('Shape slots').first().json.slots.slice(0, 4), count: $('Shape slots').first().json.slots.length, note: $('Shape slots').first().json.note, turn: $('When called by another workflow').first().json.turn_execution ?? '', answer: $('Shape slots').first().json.answer, repeat: Number($('Earlier calls this turn').first().json.n) > 0 } }])] }}"
+        },
+        "query": "INSERT INTO events (tenant_id, client_id, type, summary, workflow_id, execution_id, node, conversation_id, contact_id, payload)\nSELECT $1, NULLIF($2, ''), e.type, left(e.summary, 200), $3, $4, $5, NULLIF($6, '')::uuid, NULLIF($7, '')::uuid, coalesce(e.payload, '{}'::jsonb)\nFROM jsonb_to_recordset($8::jsonb) AS e(type text, summary text, payload jsonb)\nRETURNING event_id"
+      },
+      "position": [
+        2400,
+        300
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "cd503b75-e025-5f6c-aff7-5b4aa9443902",
+      "name": "Return slots",
+      "parameters": {
+        "jsCode": "// <library calendar> availabilityAnswer, generated from src/code-nodes/calendar.ts (tested in tests/code-nodes/calendar.test.ts). Edit there, then run npm run code-nodes:sync.\n\n/**\n * What check_availability tells the model when the same turn asks for the same dates again: the same slots,\n * and that the question is answered. A model that keeps asking then replies instead of looping until the\n * turn's iteration cap.\n */\nconst ALREADY_ANSWERED =\n  'You already looked up these dates in this reply, and these are the same slots. Do not call check_availability again for them: reply to the customer now.';\n\nfunction availabilityAnswer(shaped, earlierCalls) {\n  const out = { timezone: shaped.timezone, slots: shaped.slots };\n  if (shaped.note) out.note = shaped.note;\n  if (earlierCalls > 0) out.already_answered = ALREADY_ANSWERED;\n  return out;\n}\n\n// </library>\n\nreturn [{ json: availabilityAnswer($('Shape slots').first().json, Number($('Earlier calls this turn').first().json.n ?? 0)) }];\n"
+      },
+      "position": [
+        2640,
+        300
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "304d283d-f7e4-548d-9628-4e4a4b9f3ca2",
+      "name": "Earlier calls this turn",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('When called by another workflow').first().json.tenant_id, String($('When called by another workflow').first().json.turn_execution ?? ''), $('Shape slots').first().json.date_from, $('Shape slots').first().json.date_to, $('Shape slots').first().json.answer ? JSON.stringify($('Shape slots').first().json.answer) : ''] }}"
+        },
+        "query": "-- Calls this agent turn already made for the same dates whose calendar answer was the one just received (a turn\n-- is one sub-agent-turn execution). None when the calendar did not answer this time ($5 empty).\nSELECT count(*)::int AS n FROM events\nWHERE tenant_id = $1 AND type = 'tool.check_availability' AND $2 <> ''\n  AND payload->>'turn' = $2 AND payload->>'date_from' = $3 AND payload->>'date_to' = $4\n  AND payload->'answer' = NULLIF($5, '')::jsonb"
+      },
+      "position": [
+        2160,
+        300
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    }
+  ],
+  "settings": {
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": "ops-error-handler",
+    "executionOrder": "v1",
+    "saveManualExecutions": true
+  },
+  "tags": []
+}

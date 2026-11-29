@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "crm": {
+      "type": "string",
+      "enum": [
+        "ghl",
+        "hubspot"
+      ]
+    },
+    "contact_external_id": {
+      "type": "string"
+    },
+    "opportunity_external_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "task_external_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "created": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "crm",
+    "contact_external_id",
+    "opportunity_external_id",
+    "task_external_id",
+    "created"
+  ]
+}

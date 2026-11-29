@@ -1,0 +1,18 @@
+{
+  "key": "platform-check@0/02f5efdd0a16/t1/s1",
+  "scenario_id": "platform-check",
+  "description": "Platform check: after the tool result, the model replies with the offered slots.",
+  "response": {
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "Thanks, sorry about the leak. I can get a plumber to you Tue 1 Dec, 9-11am or 1-3pm. Which suits? - Sam (automated assistant)"
+      }
+    ],
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "usage": { "input_tokens": 530, "output_tokens": 38 }
+  }
+}

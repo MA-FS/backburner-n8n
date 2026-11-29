@@ -1,0 +1,51 @@
+{
+  "case_id": "p-em-07",
+  "model": "claude-sonnet-5-5",
+  "recorded_at": "2026-11-29T15:57:44.773Z",
+  "calls": [
+    {
+      "turn": 1,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "8373dc5bd93b4a4c",
+      "latency_ms": 2380,
+      "response": {
+        "model": "claude-sonnet-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQS9gcKEAgUGAI4AUIIdGhpbmtpbmcSDNvGsFc1cuwZ6YN3pxoMyy10eCZjzXFjSp42IjDyzfiyFTa48FwF1YfEd0BYluRgotQGYtuhpDiu/VHFwEjnIwE5p/vuOnM0AuCkj9oqkwewCD3u6/q3ZpY5p+VvDVjuPdRVtE39a5NnxnOoOE2J3LIWl4J5H/n0r1CsIaeLnfPnLpWSywL8EXu5dj4A6z9B/XLI6MOC9Qg3WonJMIil6rdkg/xMjktWVmFbO1vrqQi3w2VpkdVtPldCgwWtO0hIxv6I/hqBSsqst5PU+RyfzNqymFbU949om6n1wyVAvSdeQ0XJUtsGfUupJVVF47mMQDeoZ/BCbCBegvIykrxkET6MCZDEaI0J/mOI9c8F7He/V4KtRmahx9rAKuqq43Mb8Ny+K/OvpBjs3wg0jF4XOM4M8uyaX33jvnd5mUCTt9gmbNA92Lnnz49iPqHzwc/SQVp9O+bCyWcO0QQo0k6DJID3dyogVJ6tEnsm/6tFfaI7Ga8hlpQ/kfPzBL6RWTn6xB8++ThaXq5Xn6H9cpZmh88cEoQ9J+6kqvYN/O4slEb6RfddlcYieynYuUKZU8LmDoTgTR0BZ14NJhlGZzH0qAAwGlOKufc6ghsQabAzhEnZKI8Ofub3gQadSV1L6PMDtMl0OYgeSV0WHNbp1ttnET1hqDst6x8gMA497g2T4HELoY5z3z3lIlvbV3mTJ38arf6An/eAu/sNf63X2aVoTkBnPPTxiBex/m0SFC7asa9kW7CfdQuBjT2+UMcLSkfYTCDsdPyfA03LdDHFCnEP3fzYeJV3K2wHZrafXr+CKzcWc6a9x7vP4P7ZdNR5f8r9fLMc96axV5WT2WOw93XLakubWDbC4/0ImHSXXb2wmjYI6nDxmLhuBEjTx8wEK3QOrJFTBQVRkFb6n6chn4vQEdURrHfovlQcvZNte8nrXoJwdUYyXnP0i2KeOeu3pVFEeFB59JvYDZ6iFJG3+/QYmUOQy7NvBOE1xX1jKBkU+VkLEuDJHm54rKTPQUz6xTRArRmexwfWyEBlGTE2kKKdXYduCo+uiM+MJ6k0PMFFyCbhLZmNa+82fGU427MedqW9QhaPkmOmS50qg1KG7BwxoPGmeymfG6dp0NYDa4XhgX7tGl993ZKNL+Wiv1DbLxpy0nDVlu+wBH2aGVURQ1niswlMYMVTW/IZRoaxJv/s/Fo7FEyXMCQnHlENx9GmabEQzu10elFo/fpHPWjwIToGA5hn2Wr4Yz/rhlFRE3VTXgVg3Hh/4/3VxPTIqtthxfFL15ejRE336oRv5ApOVciNfTHL2SklCHWAK0zx06wCjm9nM3YYAQ=="
+          },
+          {
+            "type": "text",
+            "text": "{\"reply\": \"Hi, thanks for getting in touch. We cover Northcote, and the plumber quotes toilet installs on site. Do you own the place or rent? And what day suits for a visit?\", \"fields\": {\"job_type\": \"quote for new toilet\", \"suburb\": \"Northcote\"}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2566,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 258,
+          "output_tokens_details": {
+            "thinking_tokens": 159
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    }
+  ]
+}

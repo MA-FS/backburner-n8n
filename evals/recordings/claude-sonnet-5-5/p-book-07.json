@@ -1,0 +1,51 @@
+{
+  "case_id": "p-book-07",
+  "model": "claude-sonnet-5-5",
+  "recorded_at": "2026-11-29T15:58:52.843Z",
+  "calls": [
+    {
+      "turn": 1,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "890b97eef5698fdc",
+      "latency_ms": 3704,
+      "response": {
+        "model": "claude-sonnet-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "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"
+          },
+          {
+            "type": "text",
+            "text": "{\"reply\": \"Hi, thanks for texting. A full hot water replacement is quoted on site once the plumber sees the system. Is it leaking or just not working, and do you own the place or rent?\", \"fields\": {\"job_type\": \"hot water system replacement\", \"suburb\": \"Brunswick East\"}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2566,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 433,
+          "output_tokens_details": {
+            "thinking_tokens": 334
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    }
+  ]
+}

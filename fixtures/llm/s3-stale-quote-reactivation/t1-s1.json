@@ -1,0 +1,45 @@
+{
+  "key": "plumbing@1/b84fd9418edf/t1/s1",
+  "scenario_id": "s3-stale-quote-reactivation",
+  "description": "Scenario 3 (interested reply to a stale-quote follow-up, handed to the qualification agent): turn 1, model call 2 (calls check_availability again for the same dates, without thinking first). Recorded live from claude-sonnet-5-5 at xhigh effort.",
+  "response": {
+    "model": "claude-sonnet-5-5",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01PALX6gSJwXcVYCUimLtVWx",
+        "name": "check_availability",
+        "input": {
+          "date_from": "2026-12-07",
+          "date_to": "2026-12-11"
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 3386,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 83,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

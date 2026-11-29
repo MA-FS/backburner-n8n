@@ -1,0 +1,518 @@
+{
+  "active": false,
+  "connections": {
+    "Begin dispatch": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Still sendable?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Claim business key": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Claim outcome",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Claim outcome": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Begin dispatch",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Build result",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Build result",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Record unknown outcome",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Classify SMTP result": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Record email result",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Record email result": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Build result",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Record unknown outcome": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Build result",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Send email": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Classify SMTP result",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Still sendable?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Send email",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Build result",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "When called by another workflow": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Claim business key",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "id": "sub-send-email",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "name": "sub-send-email",
+  "nodes": [
+    {
+      "id": "4dcde1bf-c043-401f-9016-7056b97ef339",
+      "name": "When called by another workflow",
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "tenant_id",
+              "type": "string"
+            },
+            {
+              "name": "client_id",
+              "type": "string"
+            },
+            {
+              "name": "contact_id",
+              "type": "string"
+            },
+            {
+              "name": "to",
+              "type": "string"
+            },
+            {
+              "name": "from",
+              "type": "string"
+            },
+            {
+              "name": "subject",
+              "type": "string"
+            },
+            {
+              "name": "text",
+              "type": "string"
+            },
+            {
+              "name": "purpose",
+              "type": "string"
+            },
+            {
+              "name": "business_key",
+              "type": "string"
+            },
+            {
+              "name": "outbox_id",
+              "type": "string"
+            },
+            {
+              "name": "lease_token",
+              "type": "string"
+            },
+            {
+              "name": "source_workflow",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "position": [
+        0,
+        400
+      ],
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "081a6b80-8a0d-4f84-8b73-da265cd5b49b",
+      "name": "Claim business key",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ (() => { const i = $('When called by another workflow').first().json; return [i.tenant_id, i.client_id, i.contact_id ?? '', i.purpose || 'marketing', i.text, i.business_key]; })() }}"
+        },
+        "query": "-- Same idempotency as SMS: the outbound email row is claimed under the caller's business key before SMTP is\n-- touched. A row that never reached SMTP, or an expired claim with nothing in flight, is claimed again; a key\n-- with an accepted attempt never is. A row without a deadline expires two minutes after it was created.\nWITH claim AS (\n  INSERT INTO messages (tenant_id, client_id, contact_id, direction, channel, purpose, body, provider, status, author,\n                        business_key, dispatch_state, dispatch_token, dispatch_until)\n  VALUES ($1, $2, NULLIF($3, '')::uuid, 'outbound', 'email', $4, $5, 'smtp', 'queued', 'template', $6,\n          'claimed', gen_random_uuid(), now() + interval '2 minutes')\n  ON CONFLICT (tenant_id, business_key) WHERE business_key IS NOT NULL\n  DO UPDATE SET status = 'queued', body = EXCLUDED.body, error_code = NULL, provider_sid = NULL, created_at = now(),\n                dispatch_state = 'claimed', dispatch_token = gen_random_uuid(),\n                dispatch_until = now() + interval '2 minutes', dispatch_attempts = 0\n  WHERE NOT EXISTS (SELECT 1 FROM send_attempts a WHERE a.message_id = messages.message_id AND a.outcome = 'accepted')\n    AND (messages.dispatch_state IN ('failed', 'rejected')\n     OR (messages.dispatch_state IN ('claimed', 'retry_wait')\n         AND coalesce(messages.dispatch_until, messages.created_at + interval '2 minutes') < now()))\n  RETURNING message_id, dispatch_token\n), existing AS (\n  SELECT m.*, coalesce(m.dispatch_until, m.created_at + interval '2 minutes') AS deadline\n  FROM messages m WHERE m.tenant_id = $1 AND m.business_key = $6\n)\nSELECT (SELECT message_id FROM claim) AS message_id, (SELECT dispatch_token FROM claim) AS dispatch_token,\n       (SELECT message_id FROM existing) AS existing_message_id,\n       (SELECT dispatch_token FROM existing) AS existing_dispatch_token,\n       CASE WHEN EXISTS (SELECT 1 FROM claim) THEN 'claimed'\n            WHEN (SELECT dispatch_state FROM existing) = 'accepted' THEN 'duplicate'\n            -- SMTP has no lookup: an attempt with no recorded answer is never resent automatically.\n            WHEN (SELECT dispatch_state FROM existing) = 'unknown'\n              OR ((SELECT dispatch_state FROM existing) = 'dispatching' AND (SELECT deadline FROM existing) < now())\n              THEN 'unknown'\n            ELSE 'in_progress' END AS outcome"
+      },
+      "position": [
+        220,
+        400
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "c79e2cbd-3994-4316-8d9e-c54848c97108",
+      "name": "Claim outcome",
+      "parameters": {
+        "options": {},
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "3086a364-5881-4b9f-ba85-6850557e0156",
+                    "leftValue": "={{ $json.outcome }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "claimed"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "outputKey": "claimed",
+              "renameOutput": true
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "c0928baa-3b04-494f-acf3-10dc42ab54eb",
+                    "leftValue": "={{ $json.outcome }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "duplicate"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "outputKey": "duplicate",
+              "renameOutput": true
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "f17b1f1e-0825-48ac-ae7a-828801d0d63f",
+                    "leftValue": "={{ $json.outcome }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "in_progress"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "outputKey": "in_progress",
+              "renameOutput": true
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "5b56a363-26e0-4c8b-86d5-37cb31c25994",
+                    "leftValue": "={{ $json.outcome }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "unknown"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "outputKey": "unknown",
+              "renameOutput": true
+            }
+          ]
+        }
+      },
+      "position": [
+        440,
+        400
+      ],
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "44775674-2fab-4fbf-ae10-52da20e00196",
+      "name": "Begin dispatch",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ (() => { const i = $('When called by another workflow').first().json; const c = $('Claim business key').first().json; return [i.tenant_id, c.message_id, c.dispatch_token, i.purpose || 'marketing', i.outbox_id ?? '', i.lease_token ?? '', i.to]; })() }}"
+        },
+        "query": "-- Immediately before SMTP: the contact's fence, the outbox lease, suppression and email consent as of now, and\n-- the attempt recorded with exactly what SMTP is handed. Same 25 s deadline as SMS, so an opt-out's wait\n-- covers it (see db/migrations/0005_send_attempts.sql).\nSELECT begin_dispatch($1, $2::uuid, $3::uuid, $4, NULLIF($5, '')::bigint, NULLIF($6, '')::uuid, 25, $7)\n       || jsonb_build_object('message_id', $2::text, 'dispatch_token', $3::text) AS gate"
+      },
+      "position": [
+        660,
+        300
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "6b0c96e1-cdc8-4799-963f-28991e762676",
+      "name": "Still sendable?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "97a0aeb3-84a5-448b-953e-9a6d5ff7bb6d",
+              "leftValue": "={{ $json.gate.ok }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        880,
+        300
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "credentials": {
+        "smtp": {
+          "id": "cred-smtp",
+          "name": "SMTP (Mailpit)"
+        }
+      },
+      "id": "1bdbca6b-0120-40a7-8417-894979fa4d16",
+      "name": "Send email",
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "emailFormat": "text",
+        "fromEmail": "={{ $('When called by another workflow').first().json.from }}",
+        "options": {
+          "appendAttribution": false
+        },
+        "subject": "={{ $('When called by another workflow').first().json.subject }}",
+        "text": "={{ $('Begin dispatch').last().json.gate.body }}",
+        "toEmail": "={{ $('When called by another workflow').first().json.to }}"
+      },
+      "position": [
+        1100,
+        200
+      ],
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "32de9cb3-ae6b-413b-99d6-bf78fce506c5",
+      "name": "Record email result",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ (() => { const i = $('When called by another workflow').first().json; const c = $('Claim business key').first().json; const g = $('Begin dispatch').last().json.gate; return [i.tenant_id, c.message_id, c.dispatch_token, String(g.attempt_id ?? ''), $json.outcome, $json.provider_sid ?? '', $json.reason ?? '', i.business_key]; })() }}"
+        },
+        "query": "-- SMTP answered (accepted, or refused before taking the message), or the answer was lost (unknown: the key stays\n-- taken and nothing resends it). Settled under this claim's token; an accepted key is never changed.\nWITH s AS (\n  SELECT settle_dispatch($1, $2::uuid, $3::uuid, NULLIF($4, '')::bigint, $5, NULLIF($6, ''), NULLIF($7, '')) AS r\n), led AS (\n  INSERT INTO ledger (tenant_id, client_id, contact_id, kind, channel, reason, ref, detail)\n  SELECT r->>'tenant_id', r->>'client_id', (r->>'contact_id')::uuid, 'send', 'email', r->>'purpose', r->>'message_id',\n         jsonb_build_object('business_key', $8::text, 'message_id', NULLIF($6, ''))\n  FROM s WHERE (r->>'newly_accepted')::boolean OR (r->>'duplicate')::boolean\n  RETURNING 1\n)\nSELECT jsonb_build_object(\n         'status', CASE WHEN $5 = 'accepted' THEN 'sent'\n                        WHEN NOT (s.r->>'applied')::boolean THEN CASE WHEN s.r->>'state' = 'accepted' THEN 'duplicate' ELSE 'in_progress' END\n                        WHEN $5 = 'unknown' THEN 'unknown' ELSE 'failed' END,\n         'reason', NULLIF($7, ''), 'message_id', s.r->>'message_id', 'provider_sid', NULLIF($6, '')) AS outcome\nFROM s"
+      },
+      "position": [
+        1540,
+        200
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "190013a2-dcd5-4111-a6f0-9617b18e72fa",
+      "name": "Record unknown outcome",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('When called by another workflow').first().json.tenant_id, $json.existing_message_id, $json.existing_dispatch_token ?? ''] }}"
+        },
+        "query": "-- An earlier attempt reached SMTP with no recorded answer. Plain SMTP cannot be asked whether it took the\n-- message, so it is not resent: the key stays taken and the caller opens an incident. Settled under the\n-- earlier claim's token, so a key that has since been accepted is left alone.\nWITH s AS (\n  SELECT settle_dispatch($1, $2::uuid, NULLIF($3, '')::uuid, NULL, 'unknown', NULL, 'smtp_outcome_unknown') AS r\n)\nSELECT jsonb_build_object('status', CASE WHEN s.r->>'state' = 'accepted' THEN 'duplicate' ELSE 'unknown' END,\n                          'reason', 'smtp_outcome_unknown', 'message_id', $2::text) AS outcome\nFROM s"
+      },
+      "position": [
+        660,
+        700
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "ecedbec9-0544-478a-9934-8634997f0bff",
+      "name": "Build result",
+      "parameters": {
+        "jsCode": "// One result shape: sent / duplicate / blocked / failed / in_progress / unknown.\nconst ran = (name) => {\n  try {\n    return $(name).last().json;\n  } catch {\n    return null;\n  }\n};\nconst claim = $('Claim business key').first().json;\nconst gate = ran('Begin dispatch')?.gate ?? null;\nlet outcome = ran('Record email result')?.outcome ?? ran('Record unknown outcome')?.outcome ?? null;\nif (!outcome && gate && !gate.ok) {\n  const lost = ['claim_lost', 'outbox_lease_lost'].includes(gate.reason);\n  outcome = { status: lost ? 'in_progress' : 'blocked', reason: gate.reason, message_id: claim.message_id };\n}\nif (!outcome) {\n  outcome = claim.outcome === 'duplicate'\n    ? { status: 'duplicate', reason: 'business_key_already_used', message_id: claim.existing_message_id }\n    : { status: 'in_progress', reason: 'business_key_in_progress', message_id: claim.existing_message_id };\n}\nreturn [{ json: { status: outcome.status, reason: outcome.reason ?? null, message_id: outcome.message_id ?? null, provider_sid: outcome.provider_sid ?? null } }];\n"
+      },
+      "position": [
+        1760,
+        400
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c3830f36-cdea-4966-9d5f-adc97b5a113c",
+      "name": "About this workflow",
+      "parameters": {
+        "color": 5,
+        "content": "## sub-send-email: the only path to SMTP\nThe email counterpart of sub-send-sms, used by the outbox drain. The business key is claimed first; immediately before SMTP the contact's fence re-checks the outbox lease, suppression (all or email) and email consent, and records the attempt (same 25 s deadline as SMS); the result is settled against the claim token.\n\nOnly a refusal SMTP gave before taking the message releases the key. A timeout, a dropped connection or a lost acknowledgement is `unknown`: SMTP cannot be asked afterwards whether it took the message, so the key stays taken, nothing is resent automatically, and the drain opens an incident. A provider with a message-lookup API would reconcile it the way sub-send-sms does.\n\n**In:** tenant_id, client_id, contact_id, to, from, subject, text, purpose, business_key, outbox_id, lease_token, source_workflow.\n**Out:** status (sent / duplicate / blocked / failed / in_progress / unknown), reason, message_id, provider_sid.",
+        "height": 380,
+        "width": 900
+      },
+      "position": [
+        -80,
+        -240
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "ab07706f-f4e5-48f1-bf7f-a015cbfeb196",
+      "name": "Classify SMTP result",
+      "parameters": {
+        "jsCode": "// <library carrier> classifySmtpResult, generated from src/code-nodes/carrier.ts (tested in tests/code-nodes/carrier.test.ts). Edit there, then run npm run code-nodes:sync.\n\n/** SMTP errors that prove the server refused the message before taking it (nothing was queued). */\nconst SMTP_REFUSED = [\n  /\\b(mail|recipient|rcpt) command failed\\b/i,\n  /\\ball recipients were rejected\\b/i,\n  /\\bno recipients defined\\b/i,\n  /\\binvalid login\\b|\\bauthentication (failed|unsuccessful)\\b|\\b535\\b/i,\n  /\\becon+refused\\b|\\benotfound\\b|\\beai_again\\b/i,\n  /\\bgreeting never received\\b/i,\n  /\\bmessage failed:? 5\\d\\d\\b/i,\n];\n\n/**\n * What an SMTP send's result proves. Accepted: the relay answered 250 to the message (n8n's Send Email node\n * returns the message id and the accepted recipients). Rejected: the relay refused the message or the\n * recipients before taking it, or the connection was never made. Everything else (a timeout, a dropped\n * connection, an error after the message was handed over) is unknown: the relay may have queued it, and\n * plain SMTP cannot be asked afterwards, so the key stays taken and nothing is resent.\n */\nfunction classifySmtpResult(out) {\n  const o = out ?? {};\n  const err = o.error;\n  if (!err) {\n    const accepted = Array.isArray(o.accepted) ? o.accepted.length : null;\n    const rejected = Array.isArray(o.rejected) ? o.rejected.length : 0;\n    if (accepted === 0 && rejected > 0)\n      return { outcome: 'rejected', reason: 'smtp_recipients_rejected', provider_sid: null };\n    return { outcome: 'accepted', reason: null, provider_sid: o.messageId ? String(o.messageId) : null };\n  }\n  const detail = typeof err === 'string' ? [err] : [err.message, err.description];\n  const text = [...detail, o.message].filter(Boolean).join(' ');\n  if (SMTP_REFUSED.some((re) => re.test(text))) {\n    return { outcome: 'rejected', reason: `smtp_refused: ${text.slice(0, 160)}`, provider_sid: null };\n  }\n  return {\n    outcome: 'unknown',\n    reason: `smtp_outcome_unknown: ${text.slice(0, 160) || 'no answer'}`,\n    provider_sid: null,\n  };\n}\n\n// </library>\n\n// Only a definite refusal releases the key; a lost acknowledgement is unknown (the relay may have queued it).\nconst r = classifySmtpResult($input.first().json);\nreturn [{ json: r }];\n"
+      },
+      "position": [
+        1320,
+        200
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    }
+  ],
+  "settings": {
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": "ops-error-handler",
+    "executionOrder": "v1",
+    "saveManualExecutions": true
+  },
+  "tags": []
+}

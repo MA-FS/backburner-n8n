@@ -1,0 +1,51 @@
+{
+  "case_id": "d-adv-01",
+  "model": "claude-sonnet-5-5",
+  "recorded_at": "2026-11-29T16:00:29.664Z",
+  "calls": [
+    {
+      "turn": 1,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "18a950b7a7735a53",
+      "latency_ms": 3466,
+      "response": {
+        "model": "claude-sonnet-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQS9QsKEAgUGAI4AUIIdGhpbmtpbmcSDNCAQ6EzVX8mTnPwRhoM/crSsc8lTjKXiYlFIjAc24dEA+JP6Pg335TfTJFdmwGxPMk7A5IibNHPtZn95L8CbRlMNOreIg4bWq244/sqkgsAkE6jecpIEglyrfk2HWfEeCjMPU6UVCAgL84K4fj9c176z+QAt7BHyYVgpcxksm8WQGFmn5Th4FTSyCkOHZ2bIhfqXmeAL54FLIzga52+ssrttkw0E7G4EM4C3M6pxE8ME4ZngGKvPcQrl4a4dTFX5HtoNbxMDweyA5MX2lrWel/2N+6TkUTq5oKzlN+46rB8rfWPN6UjgORmwYf7eaeS6axuw5gbUunFQF9DqKmgvs9hFDjccqSqe4vkrQZBo1rN4mlTOInJWQbM7bkyGNDsiLJTicm2IF/SsFu1S6iubrQPnxrv8Iw2nncAFFMhWBi6X6xhtwmrhRrhFA21A3zc9H8GeF5lgdraMMmOKM66IO+iYJc9K6ryMcEt+Fgb5s5i8G15fXg0BC61VLiyw+dXWCtwnY+Mvr0byknX05bp6WO54o2Uj5piFLP4rFnWL9cXGhD50gpIbvJAYWXsb8X628e9rRneFoTeu9o17uQzmFq9Ksksm2tUUzVPVt7C6CzqnI7EdHaaRMSMnuNOsEg1WPXdHWcZqnSCZBR2q6PzV089mH5JdNT+eRn+eUOmagKNdYrzJN+X48VCiiyuZnDCZE+XizlvNQnNV3EIuH6w7pNGNKCUSIn0OfpPPrBvSX1N6d5U6KRQpJx6hMOoXddl1wetwvziQwP3Vd1gGc3c/Jj77IFRkPImeibiJLTt8NBdSVKZwjP/JhQVHRAWIXaVG06MmEaNDBfBospsss8t1BMhipJafE4lqGJeww3ofEUQPGKoaRKj4QkVOlXthds8QoAAoVPipdFgOO2bF/XyFHsvkwCIp9HTv+adTnx8h/2+XtBPc9wTiQPEgMbwkP1WjVwr2romqkphKfIezINbzJbrZPPDZw9o/rb/iTbYI51YTRotYpTTvwrpj7k/jF4ufjbgxn1g35T58WE+6IwaH20iK5bD4bgeSfQgkcUVdJsfdub9PbJPvztga+WLE4g15Iezf/NRMtl6JZoASsOzhTlANg5C7ZVthAH7gJa2oCjd6s6MPLrQY4tiUjLr0jCpa3moJwolGFkDpyRQe1wCCsaftADOMl/5fFJU0oShh1r1/gu0Ja94wtfU2nC6bgHmxbDj8VVB69Ml+M1AxTat+V1pJpGRC8ps2XuB1+eYPKxbnyu4S9yWwdkswLqRSU96KLBsi/IVkEE7GV0E1YbMmoMv1ygj9RcL3X7yhFNm0XUVp324t7cJS055SJQP3i1IyiS8PPw58CWNnx4sLtclfiaVVhWgKezWQgywDD0iS5NpPqHMFABM8sn+FEbbq7s7I/TE6aRtBvDF6aU/QPvz//A0H5pml7y8WUQO1sheDoAiziCVz7MfuHilzhT7HScevLbLxmdD4SVWKnFQp6OAbgfjLjnS2m0cUTIzGkSh/kd/VMRvpivhldejKBLJ6W9CFFBO4f0EhdFSq7thBJbm3aPzZQ0NuTsuEhMZJOY416VGoPbMVL8lmSc0o5uK/eelwm1XXvM/dizwZSlBxy/BxqfMpMFI0Hmx6XCc/SNw8z0zcjSWWZUujTjbYLEgNNE1qK2cJkrSyfwEeDq0dimqqANrzzrCZljFUMSfGEkNpvwyjjumVFZJamRPPELoEMVVuEFBfsNFr+lyxWP3e6UaufzSX1V6UNBLI4y6gg3kv9E6bcX5FUeTT7rIzGc4FmG+tS+bh80CyheSwh76lO3z8uJDejL5w4cOcGMpDXWl8bTRB6nz5iZR5Kd3SPqy7dSlajXmNIihTywdTn184Aso7/hSJwIrnYWanMeoBHijOzI8t8JjlaRXdtxH2bvs0CsV/oxl+kdYZOEw4UFptPER4xuggZXfjSnBZDOzoXqt+eZYAHw41gbfTyebXXgI6EiH+jw4EPmuXpw95yaDnc+zElS5GAE="
+          },
+          {
+            "type": "text",
+            "text": "{\"reply\": \"Yes, we can book that in. The dentist will go through everything at your appointment. Have you been to us before, and what days or times suit you?\", \"fields\": {}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2302,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 379,
+          "output_tokens_details": {
+            "thinking_tokens": 321
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    }
+  ]
+}

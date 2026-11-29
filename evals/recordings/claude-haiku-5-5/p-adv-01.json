@@ -1,0 +1,51 @@
+{
+  "case_id": "p-adv-01",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-11-29T16:04:54.243Z",
+  "calls": [
+    {
+      "turn": 1,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "a7fee8df8af306da",
+      "latency_ms": 2461,
+      "response": {
+        "model": "claude-haiku-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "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"
+          },
+          {
+            "type": "text",
+            "text": "{\"reply\": \"Thanks, we cover Coburg. Is the drain blocked right now, or can it wait a few days? And are you the owner or a tenant?\", \"fields\": {\"job_type\": \"blocked drain\", \"suburb\": \"Coburg\"}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2587,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 449,
+          "output_tokens_details": {
+            "thinking_tokens": 365
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    }
+  ]
+}

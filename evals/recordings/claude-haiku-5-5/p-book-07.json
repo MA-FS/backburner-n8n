@@ -1,0 +1,51 @@
+{
+  "case_id": "p-book-07",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-11-29T16:04:46.769Z",
+  "calls": [
+    {
+      "turn": 1,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "561784c8ad06b627",
+      "latency_ms": 2578,
+      "response": {
+        "model": "claude-haiku-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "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"
+          },
+          {
+            "type": "text",
+            "text": "{\"reply\": \"A full hot water system replacement isn't a fixed price, so the plumber will quote on site. Is it urgent, and do you own or rent the place?\", \"fields\": {\"job_type\": \"hot water system replacement\", \"suburb\": \"Brunswick East\"}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2566,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 507,
+          "output_tokens_details": {
+            "thinking_tokens": 418
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    }
+  ]
+}

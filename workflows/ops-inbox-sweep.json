@@ -1,0 +1,279 @@
+{
+  "active": false,
+  "connections": {
+    "Claim unfinished work": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Take each conversation turn",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Every minute": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Read sweep request",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Read sweep request": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Claim unfinished work",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Run from ops webhook": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Read sweep request",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "id": "ops-inbox-sweep",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "name": "ops-inbox-sweep",
+  "nodes": [
+    {
+      "id": "d7d595ae-bf0f-4da2-a351-8dec264833c2",
+      "name": "Every minute",
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 1
+            }
+          ]
+        }
+      },
+      "position": [
+        0,
+        300
+      ],
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2
+    },
+    {
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "cred-ops-webhook",
+          "name": "Ops webhook token"
+        }
+      },
+      "id": "10c7b1bd-9cef-4309-80f7-e4632396b4e4",
+      "name": "Run from ops webhook",
+      "parameters": {
+        "authentication": "headerAuth",
+        "httpMethod": "POST",
+        "options": {},
+        "path": "ops/inbox-sweep",
+        "responseMode": "onReceived"
+      },
+      "position": [
+        0,
+        80
+      ],
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "webhookId": "e45b5541-0628-44e8-ab8d-c2b420788659"
+    },
+    {
+      "id": "54133b22-42e8-4c01-8f0b-f624b722229f",
+      "name": "Read sweep request",
+      "parameters": {
+        "jsCode": "// Scheduled ticks sweep every tenant; an ops call can name one tenant and a shorter grace period (tests).\nconst j = $input.first().json;\nconst headers = j.headers ?? {};\nconst body = j.body ?? {};\nreturn [{ json: {\n  tenant_id: headers['x-backburner-tenant'] && body.all_tenants !== true ? String(headers['x-backburner-tenant']) : '',\n  grace_seconds: Number(body.grace_seconds ?? 30),\n} }];\n"
+      },
+      "position": [
+        240,
+        200
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "857a7e10-8d02-4c40-860f-e15ea9596455",
+      "name": "Claim unfinished work",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$json.tenant_id, $json.grace_seconds, $workflow.id, $execution.id] }}"
+        },
+        "query": "-- Inbound work that was acknowledged but never finished: a message nobody picked up within the grace period\n-- (the webhook's execution died after the acknowledgement), or a batch whose turn's lease ran out. Rows are\n-- re-queued, reserved for three minutes so overlapping sweeps skip them, and their conversation is handed to a\n-- recovery turn, which claims them under its own token whatever newer messages have been answered since.\n-- Attempts: a claim counts one (claim_turn); a message re-queued here that nobody claimed since it arrived or\n-- since the last re-queue counts one more. After five a row is failed and left for a person.\nWITH stale AS (\n  SELECT i.inbox_id FROM inbox i\n  WHERE ($1 = '' OR i.tenant_id = $1) AND i.source IN ('ghl', 'twilio')\n    AND ((i.status = 'received' AND i.received_at < now() - make_interval(secs => $2::int)\n          AND (i.lease_until IS NULL OR i.lease_until < now()))\n      OR (i.status = 'processing' AND i.lease_until < now()))\n    AND EXISTS (SELECT 1 FROM messages m WHERE m.tenant_id = i.tenant_id AND m.provider = i.source\n                  AND m.provider_sid = i.event_key AND m.direction = 'inbound')\n  ORDER BY i.received_at\n  LIMIT 200\n  FOR UPDATE SKIP LOCKED\n),\nrequeued AS (\n  UPDATE inbox i SET\n    attempts = i.attempts + CASE WHEN i.status = 'received' THEN 1 ELSE 0 END,\n    status = CASE WHEN i.attempts + CASE WHEN i.status = 'received' THEN 1 ELSE 0 END >= 5 THEN 'failed' ELSE 'received' END,\n    lease_until = CASE WHEN i.attempts + CASE WHEN i.status = 'received' THEN 1 ELSE 0 END >= 5 THEN NULL\n                       ELSE now() + interval '3 minutes' END,\n    lease_token = NULL,\n    error = CASE WHEN i.attempts + CASE WHEN i.status = 'received' THEN 1 ELSE 0 END >= 5\n                 THEN 'gave up after 5 attempts' ELSE i.error END\n  FROM stale s WHERE i.inbox_id = s.inbox_id\n  RETURNING i.inbox_id, i.tenant_id, i.client_id, i.source, i.event_key, i.status, i.attempts\n),\ngave_up AS (\n  INSERT INTO incidents (tenant_id, client_id, workflow_id, workflow_name, execution_id, node, class, message, detail)\n  SELECT r.tenant_id, r.client_id, $3, 'ops-inbox-sweep', $4, 'Claim unfinished work', 'unknown',\n         format('Inbound message %s could not be processed after %s attempts', r.event_key, r.attempts),\n         jsonb_build_object('inbox_id', r.inbox_id, 'source', r.source)\n  FROM requeued r WHERE r.status = 'failed'\n  RETURNING 1\n),\nwork AS (\n  SELECT r.tenant_id, r.client_id, m.conversation_id, m.contact_id, r.source,\n         (array_agg(m.message_id ORDER BY m.created_at DESC, m.message_id DESC))[1] AS message_id,\n         count(*)::int AS messages, jsonb_agg(r.inbox_id) AS inbox_ids\n  FROM requeued r\n  JOIN messages m ON m.tenant_id = r.tenant_id AND m.provider = r.source AND m.provider_sid = r.event_key AND m.direction = 'inbound'\n  WHERE r.status = 'received' AND m.conversation_id IS NOT NULL\n  GROUP BY r.tenant_id, r.client_id, m.conversation_id, m.contact_id, r.source\n),\nev AS (\n  INSERT INTO events (tenant_id, client_id, type, summary, workflow_id, execution_id, node, conversation_id, contact_id, payload)\n  SELECT w.tenant_id, w.client_id, 'inbound.recovered',\n         format('%s unfinished message%s picked up again', w.messages, CASE WHEN w.messages = 1 THEN '' ELSE 's' END),\n         $3, $4, 'Claim unfinished work', w.conversation_id, w.contact_id, jsonb_build_object('inbox_ids', w.inbox_ids)\n  FROM work w\n  RETURNING 1\n)\nSELECT w.*, (SELECT count(*) FROM gave_up)::int AS gave_up FROM work w"
+      },
+      "position": [
+        480,
+        200
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "a6520a48-2f31-4efa-9d7c-d43819f3a4a8",
+      "name": "Take each conversation turn",
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "sub-inbound-turn"
+        },
+        "workflowInputs": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "tenant_id",
+              "id": "tenant_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "client_id",
+              "id": "client_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "conversation_id",
+              "id": "conversation_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "contact_id",
+              "id": "contact_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "message_id",
+              "id": "message_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "source",
+              "id": "source",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "wait_seconds",
+              "id": "wait_seconds",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "recovery",
+              "id": "recovery",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "client_id": "={{ $json.client_id }}",
+            "contact_id": "={{ $json.contact_id }}",
+            "conversation_id": "={{ $json.conversation_id }}",
+            "message_id": "={{ $json.message_id }}",
+            "recovery": "true",
+            "source": "={{ $json.source }}",
+            "tenant_id": "={{ $json.tenant_id }}",
+            "wait_seconds": "0"
+          }
+        }
+      },
+      "position": [
+        720,
+        200
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2
+    },
+    {
+      "id": "8342d9cc-dd05-4711-b6be-9ee2426e8c9b",
+      "name": "About this workflow",
+      "parameters": {
+        "color": 5,
+        "content": "## ops-inbox-sweep: finish acknowledged work\nEvery minute. The inbound webhooks store a message and apply any opt-out **before** they acknowledge, then run the turn. If that execution dies after the acknowledgement (a restart, a crash, a deploy), the vendor will not redeliver: the row would sit in `inbox` unanswered. This sweep finds rows nobody picked up within 30 s and batches whose turn's lease ran out, re-queues them, and runs a **recovery** turn for each conversation, which claims them whatever newer messages have been answered since.\nA claim counts an attempt; a re-queue of a message nobody claimed counts one too. After five a message fails and an incident opens. A reply that a dead turn already sent is not sent again (its business key is already accepted).\n\n`POST /webhook/ops/inbox-sweep` (ops token, tenant header, optional `grace_seconds`) runs one sweep now.",
+        "height": 300,
+        "width": 1000
+      },
+      "position": [
+        -80,
+        -260
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    }
+  ],
+  "settings": {
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": "ops-error-handler",
+    "executionOrder": "v1",
+    "saveManualExecutions": true
+  },
+  "tags": []
+}

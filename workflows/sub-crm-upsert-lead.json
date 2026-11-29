@@ -1,0 +1,1672 @@
+{
+  "active": false,
+  "connections": {
+    "Add GHL note": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Collect GHL ids",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Fail GHL sync",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Add HubSpot note": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Collect HubSpot ids",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Fail HubSpot sync",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Collect GHL ids": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Save CRM mappings",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Collect HubSpot ids": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Save CRM mappings",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Create GHL task": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Has GHL note?",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Fail GHL sync",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Create HubSpot task": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Has HubSpot note?",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Fail HubSpot sync",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Find open GHL opportunity": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Plan GHL updates",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Fail GHL sync",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Find the created opportunity": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Update the created opportunity",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Fail GHL sync",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Has GHL note?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Add GHL note",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Collect GHL ids",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Has GHL task?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Create GHL task",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Has GHL note?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Has HubSpot note?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Add HubSpot note",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Collect HubSpot ids",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Has HubSpot task?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Create HubSpot task",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Has HubSpot note?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Has deal?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Save HubSpot deal",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Has HubSpot task?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Has opportunity?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Save GHL opportunity",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Has GHL task?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Load CRM mappings": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Prepare lead",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Load client config": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Load CRM mappings",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Lost create?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Find the created opportunity",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Fail GHL sync",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Plan GHL updates": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Has opportunity?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Plan HubSpot updates": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Has deal?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Prepare lead": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Route by CRM",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Route by CRM": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Upsert GHL contact",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Upsert HubSpot contact",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Save CRM mappings": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Return result",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Save GHL opportunity": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Has GHL task?",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Lost create?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Save HubSpot deal": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Has HubSpot task?",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Fail HubSpot sync",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Update the created opportunity": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Has GHL task?",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Fail GHL sync",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Upsert GHL contact": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Find open GHL opportunity",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Fail GHL sync",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Upsert HubSpot contact": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Plan HubSpot updates",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Fail HubSpot sync",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "When called by another workflow": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Load client config",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "id": "sub-crm-upsert-lead",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "name": "sub-crm-upsert-lead",
+  "nodes": [
+    {
+      "id": "4a98c7a3-95b9-52d2-a21f-dc4a670a9457",
+      "name": "About this workflow",
+      "parameters": {
+        "color": 5,
+        "content": "## sub-crm-upsert-lead: one lead model, any CRM\nCallers describe a lead once (contact, opportunity stage `new / qualified / booked / won / lost`, task, note). `client_config.crm` picks the adapter: **GoHighLevel v2** or **HubSpot CRM v3**. External ids are kept in `crm_mappings`, so a second call for the same `opportunity.local_id` updates the deal instead of creating another. A stage only moves forward: asking for an earlier one than the deal has (a call-back after a booking) keeps the later one.\n\n**In:** tenant_id, client_id, contact, opportunity, task, note, source (empty object / string = skip that part).\n**Out:** crm, contact_external_id, opportunity_external_id, task_external_id, created.",
+        "height": 260,
+        "width": 980
+      },
+      "position": [
+        -80,
+        -40
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "7878084d-30ff-507b-9832-8aea421c0f5a",
+      "name": "Note: 1. Load and plan",
+      "parameters": {
+        "color": 7,
+        "content": "## 1. Load and plan\nClient config, existing CRM ids for this contact and opportunity, then the contact upsert body for the client's CRM (field mapping lives in the shared library).",
+        "height": 520,
+        "width": 1180
+      },
+      "position": [
+        -80,
+        240
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "918ede89-ccb4-57ab-a487-3568f34f10f8",
+      "name": "When called by another workflow",
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "tenant_id",
+              "type": "string"
+            },
+            {
+              "name": "client_id",
+              "type": "string"
+            },
+            {
+              "name": "contact",
+              "type": "object"
+            },
+            {
+              "name": "opportunity",
+              "type": "object"
+            },
+            {
+              "name": "task",
+              "type": "object"
+            },
+            {
+              "name": "note",
+              "type": "string"
+            },
+            {
+              "name": "source",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "position": [
+        0,
+        500
+      ],
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1
+    },
+    {
+      "id": "03fcde11-f674-56f0-a1f2-035f610fec39",
+      "name": "Load client config",
+      "parameters": {
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "sub-load-client-config"
+        },
+        "workflowInputs": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "tenant_id",
+              "id": "tenant_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "client_id",
+              "id": "client_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "ghl_location_id",
+              "id": "ghl_location_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "sms_number",
+              "id": "sms_number",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "client_id": "={{ $('When called by another workflow').first().json.client_id }}",
+            "ghl_location_id": "",
+            "sms_number": "",
+            "tenant_id": "={{ $('When called by another workflow').first().json.tenant_id }}"
+          }
+        }
+      },
+      "position": [
+        220,
+        500
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "d662a416-9956-5d40-86a8-42d845a4d4dc",
+      "name": "Load CRM mappings",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ (() => { const t = $('When called by another workflow').first().json; const crm = $json.config?.crm ?? 'ghl'; return [t.tenant_id, t.client_id, crm, t.contact?.contact_id ?? '', crm === 'hubspot' ? 'deal' : 'opportunity', t.opportunity?.local_id ?? '']; })() }}"
+        },
+        "query": "SELECT\n  (SELECT external_id FROM crm_mappings\n   WHERE tenant_id = $1 AND client_id = $2 AND system = $3 AND object = 'contact' AND local_id = NULLIF($4, '')) AS contact_external_id,\n  (SELECT external_id FROM crm_mappings\n   WHERE tenant_id = $1 AND client_id = $2 AND system = $3 AND object = $5 AND local_id = NULLIF($6, '')) AS opportunity_external_id,\n  -- The stage last written to that opportunity: a later call never moves it back (stageToWrite).\n  (SELECT meta->>'stage' FROM crm_mappings\n   WHERE tenant_id = $1 AND client_id = $2 AND system = $3 AND object = $5 AND local_id = NULLIF($6, '')) AS opportunity_stage,\n  -- What is stored for the contact: a caller may pass just its id, and what it does pass wins.\n  (SELECT jsonb_strip_nulls(jsonb_build_object('phone_e164', k.phone_e164, 'email', k.email, 'first_name', k.first_name,\n                                               'last_name', k.last_name, 'suburb', k.suburb, 'state', k.state))\n   FROM contacts k WHERE k.tenant_id = $1 AND k.contact_id::text = NULLIF($4, '')) AS stored_contact"
+      },
+      "position": [
+        440,
+        500
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "01e7b60f-996f-541c-bc4a-04e75b2142ff",
+      "name": "Prepare lead",
+      "parameters": {
+        "jsCode": "// <library crm phone> ghlContactUpsertBody, hubspotContactUpsertBody, toE164Au, generated from src/code-nodes/crm.ts, src/code-nodes/phone.ts (tested in tests/code-nodes/crm.test.ts, tests/code-nodes/phone.test.ts). Edit there, then run npm run code-nodes:sync.\n\nfunction compact (obj) {\n  return Object.fromEntries(\n    Object.entries(obj).filter(([, v]) => v !== undefined && v !== null && v !== ''),\n  );\n}\n\n/** POST /contacts/upsert */\nfunction ghlContactUpsertBody(client, contact, source) {\n  return compact({\n    locationId: client.ghl_location_id,\n    phone: contact.phone_e164,\n    email: contact.email,\n    firstName: contact.first_name,\n    lastName: contact.last_name,\n    city: contact.suburb,\n    state: contact.state,\n    country: 'AU',\n    source: source || 'backburner',\n  });\n}\n\n/** POST /crm/v3/objects/contacts/batch/upsert, keyed on the unique custom property phone_e164 (or email). */\nfunction hubspotContactUpsertBody(contact, source) {\n  const byPhone = Boolean(contact.phone_e164);\n  return {\n    inputs: [\n      {\n        idProperty: byPhone ? 'phone_e164' : 'email',\n        id: byPhone ? contact.phone_e164 : contact.email,\n        properties: compact({\n          phone_e164: contact.phone_e164,\n          phone: contact.phone_e164,\n          email: contact.email,\n          firstname: contact.first_name,\n          lastname: contact.last_name,\n          city: contact.suburb,\n          state: contact.state,\n          hs_lead_status: 'NEW',\n          lead_source: source || undefined,\n        }),\n      },\n    ],\n  };\n}\n\n/** '0491 570 006', '+61 491 570 006', '61491570006', '(03) 5550 1234' -> '+61491570006' / '+61355501234'. */\nfunction toE164Au(input) {\n  if (!input) return null;\n  const trimmed = String(input).trim();\n  const digits = trimmed.replace(/[^0-9]/g, '');\n  if (trimmed.startsWith('+')) return /^[1-9][0-9]{6,14}$/.test(digits) ? `+${digits}` : null;\n  if (/^61[2-478][0-9]{8}$/.test(digits)) return `+${digits}`;\n  if (/^0[2-478][0-9]{8}$/.test(digits)) return `+61${digits.slice(1)}`;\n  return null;\n}\n\n// </library>\n\nconst input = $('When called by another workflow').first().json;\nconst { found, config } = $('Load client config').first().json;\nif (!found) throw new Error(`sub-crm-upsert-lead: unknown client ${input.client_id} for tenant ${input.tenant_id}`);\nconst given = Object.fromEntries(Object.entries(input.contact ?? {}).filter(([, v]) => v !== null && v !== undefined && v !== ''));\nconst contact = { ...($input.first().json.stored_contact ?? {}), ...given };\nif (contact.phone_e164) contact.phone_e164 = toE164Au(contact.phone_e164) ?? contact.phone_e164;\nif (!contact.phone_e164 && !contact.email) throw new Error('sub-crm-upsert-lead: contact needs phone_e164 or email');\nconst crm = config.crm;\nconst source = input.source || 'backburner';\nreturn [{\n  json: {\n    crm,\n    config,\n    contact,\n    opportunity: input.opportunity ?? {},\n    task: input.task ?? {},\n    note: input.note ?? '',\n    source,\n    mappings: {\n      contact_external_id: $input.first().json.contact_external_id,\n      opportunity_external_id: $input.first().json.opportunity_external_id,\n      opportunity_stage: $input.first().json.opportunity_stage ?? null,\n    },\n    contact_body: crm === 'hubspot' ? hubspotContactUpsertBody(contact, source) : ghlContactUpsertBody(config, contact, source),\n  },\n}];\n"
+      },
+      "position": [
+        660,
+        500
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "e8268d23-a3f6-5807-8ee4-742ee6ad5908",
+      "name": "Route by CRM",
+      "parameters": {
+        "options": {},
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "ed41d050-8e0d-500b-b235-d517b0b7f240",
+                    "leftValue": "={{ $json.crm }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "ghl"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "outputKey": "ghl",
+              "renameOutput": true
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "0ff282b2-cca2-5ed1-a5ab-fdaef00d8468",
+                    "leftValue": "={{ $json.crm }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "hubspot"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                }
+              },
+              "outputKey": "hubspot",
+              "renameOutput": true
+            }
+          ]
+        }
+      },
+      "position": [
+        880,
+        500
+      ],
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2
+    },
+    {
+      "id": "7f235965-5654-5d2c-b96b-6778c1d62768",
+      "name": "Note: 2a. GoHighLevel v2",
+      "parameters": {
+        "color": 4,
+        "content": "## 2a. GoHighLevel v2\n`POST /contacts/upsert`, then find the contact's open opportunity in the pipeline (`GET /opportunities/search`) and `PUT /opportunities/{id}` it, or `POST /opportunities/` when there is none. GHL allows one open opportunity per contact per pipeline, so a create whose response was lost (the retry is refused as a duplicate) is found and updated instead of failing the sync. Then `POST /contacts/{id}/tasks`, `POST /contacts/{id}/notes`. Version header 2021-07-28. Built-in retry: 3 tries, 2 s apart. If they all fail, *Fail GHL sync* stops the execution with the node, status and tenant in the message, and ops-error-handler opens an incident.",
+        "height": 800,
+        "width": 2800
+      },
+      "position": [
+        1120,
+        -100
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "cred-ghl",
+          "name": "GoHighLevel private integration"
+        }
+      },
+      "id": "23d7abd0-2d7a-5d78-91ea-bd0269a0657c",
+      "maxTries": 3,
+      "name": "Upsert GHL contact",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "x-backburner-tenant",
+              "value": "={{ $('When called by another workflow').first().json.tenant_id }}"
+            }
+          ]
+        },
+        "jsonBody": "={{ JSON.stringify($('Prepare lead').first().json.contact_body) }}",
+        "method": "POST",
+        "options": {
+          "timeout": 15000
+        },
+        "sendBody": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "url": "={{ $('Prepare lead').first().json.config.settings.vendor_base_urls.ghl }}/contacts/upsert"
+      },
+      "position": [
+        1160,
+        360
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "waitBetweenTries": 2000
+    },
+    {
+      "id": "911c31f1-fcdf-5a9d-99c7-626bacd9c2a7",
+      "name": "Plan GHL updates",
+      "parameters": {
+        "jsCode": "// <library crm> ghlOpportunityBody, ghlStageFromId, ghlTaskBody, stageToWrite, generated from src/code-nodes/crm.ts (tested in tests/code-nodes/crm.test.ts). Edit there, then run npm run code-nodes:sync.\n\n/**\n * The CRM user id for a staff member named in config, or undefined. GHL's `assignedTo` and HubSpot's\n * `hubspot_owner_id` take user ids, never display names, so an unmapped name leaves the record unassigned\n * (the task still lands on the contact) rather than sending a name the CRM would refuse. A value that is\n * already one of the mapped ids passes through.\n */\nfunction crmOwnerId(\n  client,\n  crm,\n  nameOrId,\n) {\n  if (!nameOrId) return undefined;\n  const map = client.settings?.crm_owner_ids ?? {};\n  const mapped = map[nameOrId]?.[crm];\n  if (mapped) return mapped;\n  return Object.values(map).some((ids) => ids?.[crm] === nameOrId) ? nameOrId : undefined;\n}\n\nfunction compact (obj) {\n  return Object.fromEntries(\n    Object.entries(obj).filter(([, v]) => v !== undefined && v !== null && v !== ''),\n  );\n}\n\n/** How far a deal has got. `lost` stands outside the order: the deal ended without work. */\nconst STAGE_ORDER = ['new', 'qualified', 'booked', 'won'];\n\n/**\n * The stage to write over an opportunity that is at `current` (null when not known) when a caller asks for\n * `requested`. An opportunity only moves forward: a request for an earlier stage keeps the later one, so a\n * call-back, an emergency or a missed call after a booking leaves the deal at booked (the call-back is a task on\n * it). `lost` is always written when asked for, and a lost deal takes whatever stage a caller asks for next,\n * since that means the customer is back. A request with no stage keeps the current one.\n */\nfunction stageToWrite(\n  current,\n  requested,\n) {\n  const asked = requested ?? current ?? 'new';\n  if (!current || current === 'lost' || asked === 'lost') return asked;\n  return STAGE_ORDER.indexOf(asked) < STAGE_ORDER.indexOf(current) ? current : asked;\n}\n\n/** The stage a GHL pipeline stage id stands for (the reverse of ghlStageIdFor), or null for an unknown id. */\nfunction ghlStageFromId(client, stageId) {\n  if (!stageId) return null;\n  const stages = [...STAGE_ORDER, 'lost'];\n  return stages.find((stage) => ghlStageIdFor(client, stage) === stageId) ?? null;\n}\n\nfunction ghlStatusFor(stage) {\n  return stage === 'won' ? 'won' : stage === 'lost' ? 'lost' : 'open';\n}\n\nfunction ghlStageIdFor(client, stage) {\n  return client.settings.ghl_stage_ids?.[stage] ?? stage;\n}\n\nfunction opportunityName(\n  client,\n  contact,\n  opp,\n  source,\n) {\n  if (opp.name) return opp.name;\n  const who =\n    [contact.first_name, contact.last_name].filter(Boolean).join(' ') || contact.phone_e164 || 'New lead';\n  return `${who} - ${source || client.display_name}`;\n}\n\n/** POST /opportunities/ (create) when `opportunityId` is null, else PUT /opportunities/{id} (update). */\nfunction ghlOpportunityBody(\n  client,\n  contactExternalId,\n  contact,\n  opp,\n  source,\n  existing,\n) {\n  const stage = opp.stage ?? 'new';\n  const common = compact({\n    pipelineId: client.ghl_pipeline_id,\n    pipelineStageId: ghlStageIdFor(client, stage),\n    status: ghlStatusFor(stage),\n    monetaryValue: opp.value_cents === undefined ? undefined : opp.value_cents / 100,\n    assignedTo: crmOwnerId(client, 'ghl', opp.owner),\n    name: existing && !opp.name ? undefined : opportunityName(client, contact, opp, source),\n  });\n  return existing ? common : { ...common, locationId: client.ghl_location_id, contactId: contactExternalId };\n}\n\n/** POST /contacts/{contactId}/tasks. Due tomorrow unless the caller says otherwise. */\nfunction ghlTaskBody(\n  task,\n  note,\n  nowIso,\n  client,\n) {\n  return compact({\n    title: task.title,\n    body: note || undefined,\n    dueDate: task.due_at ?? new Date(Date.parse(nowIso) + 24 * 3600 * 1000).toISOString(),\n    completed: false,\n    assignedTo: client ? crmOwnerId(client, 'ghl', task.assignee) : undefined,\n  });\n}\n\n// </library>\n\nconst lead = $('Prepare lead').first().json;\nconst contactId = $('Upsert GHL contact').first().json.contact.id;\n// Update the opportunity we know, else the contact's open one in this pipeline: GHL allows one open\n// opportunity per contact per pipeline, and a create whose response was lost has already made it.\nconst open = $input.first().json.opportunities?.[0] ?? null;\nconst found = open?.id ?? null;\nconst existing = lead.mappings.opportunity_external_id ?? found;\nconst now = new Date().toISOString();\nconst hasOpportunity = Object.keys(lead.opportunity).length > 0;\n// Never move the opportunity back a stage: what we last wrote to it, else the stage of the open one we found.\nconst current = lead.mappings.opportunity_stage ?? (existing === found ? ghlStageFromId(lead.config, open?.pipelineStageId) : null);\nconst opportunity = { ...lead.opportunity, stage: stageToWrite(current, lead.opportunity.stage) };\nreturn [{\n  json: {\n    contact_id: contactId,\n    contact_created: Boolean($('Upsert GHL contact').first().json.new),\n    opportunity: hasOpportunity ? {\n      method: existing ? 'PUT' : 'POST',\n      path: existing ? `/opportunities/${existing}` : '/opportunities/',\n      body: ghlOpportunityBody(lead.config, contactId, lead.contact, opportunity, lead.source, Boolean(existing)),\n      // The same change as an update, for when the create turns out to have happened already.\n      update_body: ghlOpportunityBody(lead.config, contactId, lead.contact, opportunity, lead.source, true),\n    } : null,\n    stage: hasOpportunity ? opportunity.stage : null,\n    task: lead.task.title ? ghlTaskBody(lead.task, lead.note, now, lead.config) : null,\n    note: lead.note ? { body: lead.note } : null,\n  },\n}];\n"
+      },
+      "position": [
+        1600,
+        360
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "ddd210e1-f4e0-59de-9cee-e2cd9a288df1",
+      "name": "Has opportunity?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "6621d393-2bf4-5f33-9e3d-2b1e7c13214b",
+              "leftValue": "={{ $json.opportunity }}",
+              "operator": {
+                "operation": "notEmpty",
+                "singleValue": true,
+                "type": "object"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        1820,
+        360
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "cred-ghl",
+          "name": "GoHighLevel private integration"
+        }
+      },
+      "id": "43e7c09a-1255-559f-b79d-4e4ef4b718d9",
+      "maxTries": 3,
+      "name": "Save GHL opportunity",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "x-backburner-tenant",
+              "value": "={{ $('When called by another workflow').first().json.tenant_id }}"
+            }
+          ]
+        },
+        "jsonBody": "={{ JSON.stringify($('Plan GHL updates').first().json.opportunity.body) }}",
+        "method": "={{ $('Plan GHL updates').first().json.opportunity.method }}",
+        "options": {
+          "timeout": 15000
+        },
+        "sendBody": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "url": "={{ $('Prepare lead').first().json.config.settings.vendor_base_urls.ghl }}{{ $('Plan GHL updates').first().json.opportunity.path }}"
+      },
+      "position": [
+        2040,
+        260
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "waitBetweenTries": 2000
+    },
+    {
+      "id": "e5c89fbb-0922-5111-9530-a03de26c8ea0",
+      "name": "Has GHL task?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c00e41b1-f521-525d-abdd-9102a47c7d39",
+              "leftValue": "={{ $('Plan GHL updates').first().json.task }}",
+              "operator": {
+                "operation": "notEmpty",
+                "singleValue": true,
+                "type": "object"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        2920,
+        360
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "cred-ghl",
+          "name": "GoHighLevel private integration"
+        }
+      },
+      "id": "99bf5aa3-6c41-569b-9be0-ea7ca47e4ddc",
+      "maxTries": 3,
+      "name": "Create GHL task",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "x-backburner-tenant",
+              "value": "={{ $('When called by another workflow').first().json.tenant_id }}"
+            }
+          ]
+        },
+        "jsonBody": "={{ JSON.stringify($('Plan GHL updates').first().json.task) }}",
+        "method": "POST",
+        "options": {
+          "timeout": 15000
+        },
+        "sendBody": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "url": "={{ $('Prepare lead').first().json.config.settings.vendor_base_urls.ghl }}/contacts/{{ $('Plan GHL updates').first().json.contact_id }}/tasks"
+      },
+      "position": [
+        3140,
+        260
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "waitBetweenTries": 2000
+    },
+    {
+      "id": "e916d1ed-7a38-527a-b64a-798ea6a67754",
+      "name": "Has GHL note?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "05879d84-b947-57ae-b055-536dcdf01151",
+              "leftValue": "={{ $('Plan GHL updates').first().json.note }}",
+              "operator": {
+                "operation": "notEmpty",
+                "singleValue": true,
+                "type": "object"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        3360,
+        360
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "cred-ghl",
+          "name": "GoHighLevel private integration"
+        }
+      },
+      "id": "2a13e89c-9210-5935-8fcf-b13f58c71ef9",
+      "maxTries": 3,
+      "name": "Add GHL note",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "x-backburner-tenant",
+              "value": "={{ $('When called by another workflow').first().json.tenant_id }}"
+            }
+          ]
+        },
+        "jsonBody": "={{ JSON.stringify($('Plan GHL updates').first().json.note) }}",
+        "method": "POST",
+        "options": {
+          "timeout": 15000
+        },
+        "sendBody": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "url": "={{ $('Prepare lead').first().json.config.settings.vendor_base_urls.ghl }}/contacts/{{ $('Plan GHL updates').first().json.contact_id }}/notes"
+      },
+      "position": [
+        3580,
+        260
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "waitBetweenTries": 2000
+    },
+    {
+      "id": "7c9f44f4-4100-527d-98e3-c9f4aba362de",
+      "name": "Collect GHL ids",
+      "parameters": {
+        "jsCode": "const ran = (name) => {\n  try {\n    return $(name).first().json;\n  } catch {\n    return null;\n  }\n};\nconst plan = $('Plan GHL updates').first().json;\nreturn [{\n  json: {\n    crm: 'ghl',\n    contact_external_id: plan.contact_id,\n    contact_created: plan.contact_created,\n    opportunity_external_id:\n      ran('Update the created opportunity')?.opportunity?.id ?? ran('Save GHL opportunity')?.opportunity?.id ?? null,\n    opportunity_created: plan.opportunity?.method === 'POST',\n    opportunity_stage: plan.stage,\n    task_external_id: ran('Create GHL task')?.task?.id ?? null,\n    note_external_id: ran('Add GHL note')?.note?.id ?? null,\n  },\n}];\n"
+      },
+      "position": [
+        3800,
+        360
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "066f126f-8d38-5108-b321-f17671bdea39",
+      "name": "Note: 2b. HubSpot CRM v3",
+      "parameters": {
+        "color": 6,
+        "content": "## 2b. HubSpot CRM v3\n`POST /crm/v3/objects/contacts/batch/upsert` keyed on the unique property `phone_e164` (or email), then deals (`POST`, or `PATCH /deals/{id}`), tasks and notes, each associated to the contact (default association types 3, 204, 202). Same retry and failure rules as GHL.",
+        "height": 460,
+        "width": 2800
+      },
+      "position": [
+        1120,
+        720
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "cred-hubspot",
+          "name": "HubSpot private app"
+        }
+      },
+      "id": "d2c8c9af-9d0b-58fa-9c6a-01945f437ee5",
+      "maxTries": 3,
+      "name": "Upsert HubSpot contact",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "x-backburner-tenant",
+              "value": "={{ $('When called by another workflow').first().json.tenant_id }}"
+            }
+          ]
+        },
+        "jsonBody": "={{ JSON.stringify($('Prepare lead').first().json.contact_body) }}",
+        "method": "POST",
+        "options": {
+          "timeout": 15000
+        },
+        "sendBody": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "url": "={{ $('Prepare lead').first().json.config.settings.vendor_base_urls.hubspot }}/crm/v3/objects/contacts/batch/upsert"
+      },
+      "position": [
+        1160,
+        880
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "waitBetweenTries": 2000
+    },
+    {
+      "id": "4f93f04f-2923-596c-aa71-594f7cfc37a0",
+      "name": "Plan HubSpot updates",
+      "parameters": {
+        "jsCode": "// <library crm> hubspotDealBody, hubspotNoteBody, hubspotTaskBody, stageToWrite, generated from src/code-nodes/crm.ts (tested in tests/code-nodes/crm.test.ts). Edit there, then run npm run code-nodes:sync.\n\n/**\n * The CRM user id for a staff member named in config, or undefined. GHL's `assignedTo` and HubSpot's\n * `hubspot_owner_id` take user ids, never display names, so an unmapped name leaves the record unassigned\n * (the task still lands on the contact) rather than sending a name the CRM would refuse. A value that is\n * already one of the mapped ids passes through.\n */\nfunction crmOwnerId(\n  client,\n  crm,\n  nameOrId,\n) {\n  if (!nameOrId) return undefined;\n  const map = client.settings?.crm_owner_ids ?? {};\n  const mapped = map[nameOrId]?.[crm];\n  if (mapped) return mapped;\n  return Object.values(map).some((ids) => ids?.[crm] === nameOrId) ? nameOrId : undefined;\n}\n\n/** HubSpot's default sales pipeline stage ids. Accounts with a custom pipeline set settings.hubspot_stage_ids. */\nconst HUBSPOT_DEFAULT_STAGES = {\n  new: 'appointmentscheduled',\n  qualified: 'qualifiedtobuy',\n  booked: 'presentationscheduled',\n  won: 'closedwon',\n  lost: 'closedlost',\n};\n\n/** HubSpot v4 default association type ids (HUBSPOT_DEFINED). */\nconst HUBSPOT_ASSOCIATION = { dealToContact: 3, noteToContact: 202, taskToContact: 204 };\n\nfunction compact (obj) {\n  return Object.fromEntries(\n    Object.entries(obj).filter(([, v]) => v !== undefined && v !== null && v !== ''),\n  );\n}\n\n/** How far a deal has got. `lost` stands outside the order: the deal ended without work. */\nconst STAGE_ORDER = ['new', 'qualified', 'booked', 'won'];\n\n/**\n * The stage to write over an opportunity that is at `current` (null when not known) when a caller asks for\n * `requested`. An opportunity only moves forward: a request for an earlier stage keeps the later one, so a\n * call-back, an emergency or a missed call after a booking leaves the deal at booked (the call-back is a task on\n * it). `lost` is always written when asked for, and a lost deal takes whatever stage a caller asks for next,\n * since that means the customer is back. A request with no stage keeps the current one.\n */\nfunction stageToWrite(\n  current,\n  requested,\n) {\n  const asked = requested ?? current ?? 'new';\n  if (!current || current === 'lost' || asked === 'lost') return asked;\n  return STAGE_ORDER.indexOf(asked) < STAGE_ORDER.indexOf(current) ? current : asked;\n}\n\nfunction hubspotStageIdFor(client, stage) {\n  return client.settings.hubspot_stage_ids?.[stage] ?? HUBSPOT_DEFAULT_STAGES[stage];\n}\n\nfunction opportunityName(\n  client,\n  contact,\n  opp,\n  source,\n) {\n  if (opp.name) return opp.name;\n  const who =\n    [contact.first_name, contact.last_name].filter(Boolean).join(' ') || contact.phone_e164 || 'New lead';\n  return `${who} - ${source || client.display_name}`;\n}\n\n/** POST /crm/v3/objects/deals (with the contact association) or PATCH /crm/v3/objects/deals/{id}. */\nfunction hubspotDealBody(\n  client,\n  contactExternalId,\n  contact,\n  opp,\n  source,\n  existing,\n) {\n  const stage = opp.stage ?? 'new';\n  const properties = compact({\n    dealname: existing && !opp.name ? undefined : opportunityName(client, contact, opp, source),\n    pipeline: client.settings.hubspot_pipeline_id ?? 'default',\n    dealstage: hubspotStageIdFor(client, stage),\n    amount: opp.value_cents === undefined ? undefined : (opp.value_cents / 100).toFixed(2),\n    hubspot_owner_id: crmOwnerId(client, 'hubspot', opp.owner),\n  });\n  if (existing) return { properties };\n  return {\n    properties,\n    associations: [\n      {\n        to: { id: contactExternalId },\n        types: [\n          { associationCategory: 'HUBSPOT_DEFINED', associationTypeId: HUBSPOT_ASSOCIATION.dealToContact },\n        ],\n      },\n    ],\n  };\n}\n\n/** POST /crm/v3/objects/tasks */\nfunction hubspotTaskBody(\n  task,\n  note,\n  contactExternalId,\n  nowIso,\n  client,\n) {\n  return {\n    properties: compact({\n      hs_timestamp: task.due_at ?? new Date(Date.parse(nowIso) + 24 * 3600 * 1000).toISOString(),\n      hs_task_subject: task.title,\n      hs_task_body: note || undefined,\n      hs_task_status: 'NOT_STARTED',\n      hs_task_priority: 'HIGH',\n      hs_task_type: 'CALL',\n      hubspot_owner_id: client ? crmOwnerId(client, 'hubspot', task.assignee) : undefined,\n    }),\n    associations: [\n      {\n        to: { id: contactExternalId },\n        types: [\n          { associationCategory: 'HUBSPOT_DEFINED', associationTypeId: HUBSPOT_ASSOCIATION.taskToContact },\n        ],\n      },\n    ],\n  };\n}\n\n/** POST /crm/v3/objects/notes */\nfunction hubspotNoteBody(note, contactExternalId, nowIso) {\n  return {\n    properties: { hs_note_body: note, hs_timestamp: nowIso },\n    associations: [\n      {\n        to: { id: contactExternalId },\n        types: [\n          { associationCategory: 'HUBSPOT_DEFINED', associationTypeId: HUBSPOT_ASSOCIATION.noteToContact },\n        ],\n      },\n    ],\n  };\n}\n\n// </library>\n\nconst lead = $('Prepare lead').first().json;\nconst result = $input.first().json.results?.[0];\nif (!result?.id) throw new Error('HubSpot contact upsert returned no id');\nconst existing = lead.mappings.opportunity_external_id;\nconst now = new Date().toISOString();\nconst hasDeal = Object.keys(lead.opportunity).length > 0;\n// Never move the deal back a stage from what we last wrote to it.\nconst deal = { ...lead.opportunity, stage: stageToWrite(lead.mappings.opportunity_stage, lead.opportunity.stage) };\nreturn [{\n  json: {\n    contact_id: String(result.id),\n    contact_created: Boolean(result.new),\n    deal: hasDeal ? {\n      method: existing ? 'PATCH' : 'POST',\n      path: existing ? `/crm/v3/objects/deals/${existing}` : '/crm/v3/objects/deals',\n      body: hubspotDealBody(lead.config, String(result.id), lead.contact, deal, lead.source, Boolean(existing)),\n    } : null,\n    stage: hasDeal ? deal.stage : null,\n    task: lead.task.title ? hubspotTaskBody(lead.task, lead.note, String(result.id), now, lead.config) : null,\n    note: lead.note ? hubspotNoteBody(lead.note, String(result.id), now) : null,\n  },\n}];\n"
+      },
+      "position": [
+        1380,
+        880
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "f2180c8d-7245-5136-9d12-d0d729bc69f1",
+      "name": "Has deal?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "325bb04a-3fb8-55d3-b7ee-7da7d7429124",
+              "leftValue": "={{ $json.deal }}",
+              "operator": {
+                "operation": "notEmpty",
+                "singleValue": true,
+                "type": "object"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        1600,
+        880
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "cred-hubspot",
+          "name": "HubSpot private app"
+        }
+      },
+      "id": "5bf149fd-3363-5d07-a701-8b9fa7077e69",
+      "maxTries": 3,
+      "name": "Save HubSpot deal",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "x-backburner-tenant",
+              "value": "={{ $('When called by another workflow').first().json.tenant_id }}"
+            }
+          ]
+        },
+        "jsonBody": "={{ JSON.stringify($('Plan HubSpot updates').first().json.deal.body) }}",
+        "method": "={{ $('Plan HubSpot updates').first().json.deal.method }}",
+        "options": {
+          "timeout": 15000
+        },
+        "sendBody": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "url": "={{ $('Prepare lead').first().json.config.settings.vendor_base_urls.hubspot }}{{ $('Plan HubSpot updates').first().json.deal.path }}"
+      },
+      "position": [
+        1820,
+        780
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "waitBetweenTries": 2000
+    },
+    {
+      "id": "82642763-fd24-5fa4-b276-a9880f8f22ae",
+      "name": "Has HubSpot task?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "856b765f-29b2-5f94-96cd-e90326b4dceb",
+              "leftValue": "={{ $('Plan HubSpot updates').first().json.task }}",
+              "operator": {
+                "operation": "notEmpty",
+                "singleValue": true,
+                "type": "object"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        2040,
+        880
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "cred-hubspot",
+          "name": "HubSpot private app"
+        }
+      },
+      "id": "56d4fcb8-328a-588f-aca5-6a6903eaa3cd",
+      "maxTries": 3,
+      "name": "Create HubSpot task",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "x-backburner-tenant",
+              "value": "={{ $('When called by another workflow').first().json.tenant_id }}"
+            }
+          ]
+        },
+        "jsonBody": "={{ JSON.stringify($('Plan HubSpot updates').first().json.task) }}",
+        "method": "POST",
+        "options": {
+          "timeout": 15000
+        },
+        "sendBody": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "url": "={{ $('Prepare lead').first().json.config.settings.vendor_base_urls.hubspot }}/crm/v3/objects/tasks"
+      },
+      "position": [
+        2260,
+        780
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "waitBetweenTries": 2000
+    },
+    {
+      "id": "d62b4c8b-08d3-53e4-8f03-e24f51e55612",
+      "name": "Has HubSpot note?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "b70eef22-c5c3-552a-8e47-0bef33feddb2",
+              "leftValue": "={{ $('Plan HubSpot updates').first().json.note }}",
+              "operator": {
+                "operation": "notEmpty",
+                "singleValue": true,
+                "type": "object"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        2480,
+        880
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "cred-hubspot",
+          "name": "HubSpot private app"
+        }
+      },
+      "id": "354f1ab1-61b8-5a4d-8a19-7362c5749749",
+      "maxTries": 3,
+      "name": "Add HubSpot note",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "x-backburner-tenant",
+              "value": "={{ $('When called by another workflow').first().json.tenant_id }}"
+            }
+          ]
+        },
+        "jsonBody": "={{ JSON.stringify($('Plan HubSpot updates').first().json.note) }}",
+        "method": "POST",
+        "options": {
+          "timeout": 15000
+        },
+        "sendBody": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "url": "={{ $('Prepare lead').first().json.config.settings.vendor_base_urls.hubspot }}/crm/v3/objects/notes"
+      },
+      "position": [
+        2700,
+        780
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "waitBetweenTries": 2000
+    },
+    {
+      "id": "d1eb7cc1-e82c-55a8-a118-22c67f307ca2",
+      "name": "Collect HubSpot ids",
+      "parameters": {
+        "jsCode": "const ran = (name) => {\n  try {\n    return $(name).first().json;\n  } catch {\n    return null;\n  }\n};\nconst plan = $('Plan HubSpot updates').first().json;\nconst id = (name) => (ran(name)?.id === undefined ? null : String(ran(name).id));\nreturn [{\n  json: {\n    crm: 'hubspot',\n    contact_external_id: plan.contact_id,\n    contact_created: plan.contact_created,\n    opportunity_external_id: id('Save HubSpot deal'),\n    opportunity_created: plan.deal?.method === 'POST',\n    opportunity_stage: plan.stage,\n    task_external_id: id('Create HubSpot task'),\n    note_external_id: id('Add HubSpot note'),\n  },\n}];\n"
+      },
+      "position": [
+        2920,
+        880
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c0eee642-ab2e-5c39-b242-54ca1ec74f4b",
+      "name": "Note: 3. Remember the ids",
+      "parameters": {
+        "color": 3,
+        "content": "## 3. Remember the ids\n`crm_mappings` links local contacts and conversations to CRM records (the next call updates instead of duplicating), and one trace event per CRM write feeds the console.",
+        "height": 520,
+        "width": 520
+      },
+      "position": [
+        4000,
+        240
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "564c1886-6709-5b77-84f5-a8496f16a2ef",
+      "name": "Save CRM mappings",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ (() => { const t = $('When called by another workflow').first().json; const ids = $json; return [t.tenant_id, t.client_id, ids.crm, t.contact?.contact_id ?? '', ids.contact_external_id, t.opportunity?.local_id ?? '', ids.opportunity_external_id ?? '', ids.crm === 'hubspot' ? 'deal' : 'opportunity', ids.task_external_id ?? '', ids.note_external_id ?? '', $workflow.id, $execution.id, ids.crm === 'hubspot' ? 'HubSpot' : 'GHL', ids.contact_created, ids.opportunity_stage ?? 'new']; })() }}"
+        },
+        "query": "WITH r AS (\n  SELECT $1::text AS tenant_id, $2::text AS client_id, $3::text AS crm, NULLIF($4, '') AS contact_local,\n         $5::text AS contact_ext, NULLIF($6, '') AS opp_local, NULLIF($7, '') AS opp_ext, $8::text AS opp_object,\n         NULLIF($9, '') AS task_ext, NULLIF($10, '') AS note_ext\n), maps AS (\n  -- An opportunity's row keeps the stage just written to it, which the next call reads (Load CRM mappings).\n  INSERT INTO crm_mappings (tenant_id, client_id, system, object, local_id, external_id, meta)\n  SELECT tenant_id, client_id, crm, 'contact', contact_local, contact_ext, '{}'::jsonb FROM r WHERE contact_local IS NOT NULL\n  UNION ALL\n  SELECT tenant_id, client_id, crm, opp_object, opp_local, opp_ext, jsonb_build_object('stage', $15::text)\n  FROM r WHERE opp_local IS NOT NULL AND opp_ext IS NOT NULL\n  ON CONFLICT (tenant_id, client_id, system, object, local_id)\n  DO UPDATE SET external_id = EXCLUDED.external_id, meta = crm_mappings.meta || EXCLUDED.meta, updated_at = now()\n  RETURNING object\n), ev AS (\n  INSERT INTO events (tenant_id, client_id, type, summary, workflow_id, execution_id, node, contact_id, payload)\n  SELECT r.tenant_id, r.client_id, e.type, e.summary, $11, $12, 'Save CRM mappings',\n         CASE WHEN r.contact_local ~ '^[0-9a-f-]{36}$' THEN r.contact_local::uuid END, e.payload\n  FROM r, LATERAL (VALUES\n    ('crm.contact_upserted', format('%s contact %s %s', $13, r.contact_ext, CASE WHEN $14::boolean THEN 'created' ELSE 'updated' END),\n     jsonb_build_object('crm', r.crm, 'external_id', r.contact_ext), true),\n    ('crm.opportunity_upserted', format('%s %s %s (%s)', $13, CASE WHEN r.crm = 'hubspot' THEN 'deal' ELSE 'opportunity' END, r.opp_ext, $15),\n     jsonb_build_object('crm', r.crm, 'external_id', r.opp_ext, 'stage', $15), r.opp_ext IS NOT NULL),\n    ('crm.task_created', format('%s task %s created', $13, r.task_ext), jsonb_build_object('crm', r.crm, 'external_id', r.task_ext), r.task_ext IS NOT NULL),\n    ('crm.note_added', format('%s note %s added', $13, r.note_ext), jsonb_build_object('crm', r.crm, 'external_id', r.note_ext), r.note_ext IS NOT NULL)\n  ) AS e(type, summary, payload, wanted)\n  WHERE e.wanted\n  RETURNING event_id\n)\nSELECT (SELECT count(*) FROM maps) AS mappings, (SELECT count(*) FROM ev) AS events"
+      },
+      "position": [
+        4040,
+        500
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "8061a8d8-bb46-5f98-9b16-1dc3f44ec743",
+      "name": "Return result",
+      "parameters": {
+        "jsCode": "const ids = $('Collect GHL ids').isExecuted ? $('Collect GHL ids').first().json : $('Collect HubSpot ids').first().json;\nreturn [{\n  json: {\n    crm: ids.crm,\n    contact_external_id: ids.contact_external_id,\n    opportunity_external_id: ids.opportunity_external_id,\n    task_external_id: ids.task_external_id,\n    created: Boolean(ids.contact_created || (ids.opportunity_external_id && ids.opportunity_created)),\n  },\n}];\n"
+      },
+      "position": [
+        4280,
+        500
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "69ccb735-d281-5527-ab39-57ba71b351f9",
+      "name": "Fail GHL sync",
+      "parameters": {
+        "errorMessage": "={{ (() => { const e = $json.error; const msg = typeof e === 'string' ? e : (e?.message ?? 'request failed'); const code = typeof e === 'object' ? (e?.httpCode ?? e?.status ?? '') : ''; const t = $('When called by another workflow').first().json; return `'${$prevNode.name}' failed: ${msg}${code ? ` (HTTP ${code})` : ''} [tenant=${t.tenant_id} client=${t.client_id} workflow=${$workflow.id}]`; })() }}",
+        "errorType": "errorMessage"
+      },
+      "position": [
+        3800,
+        520
+      ],
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1
+    },
+    {
+      "id": "edd107d5-57ae-58a8-9036-964445188f95",
+      "name": "Fail HubSpot sync",
+      "parameters": {
+        "errorMessage": "={{ (() => { const e = $json.error; const msg = typeof e === 'string' ? e : (e?.message ?? 'request failed'); const code = typeof e === 'object' ? (e?.httpCode ?? e?.status ?? '') : ''; const t = $('When called by another workflow').first().json; return `'${$prevNode.name}' failed: ${msg}${code ? ` (HTTP ${code})` : ''} [tenant=${t.tenant_id} client=${t.client_id} workflow=${$workflow.id}]`; })() }}",
+        "errorType": "errorMessage"
+      },
+      "position": [
+        2920,
+        1040
+      ],
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1
+    },
+    {
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "cred-ghl",
+          "name": "GoHighLevel private integration"
+        }
+      },
+      "id": "d56b2a36-3bee-573d-a723-9f5c4e48b92d",
+      "maxTries": 3,
+      "name": "Find open GHL opportunity",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "x-backburner-tenant",
+              "value": "={{ $('When called by another workflow').first().json.tenant_id }}"
+            }
+          ]
+        },
+        "method": "GET",
+        "options": {
+          "timeout": 15000
+        },
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "location_id",
+              "value": "={{ $('Prepare lead').first().json.config.ghl_location_id }}"
+            },
+            {
+              "name": "contact_id",
+              "value": "={{ $json.contact.id }}"
+            },
+            {
+              "name": "pipeline_id",
+              "value": "={{ $('Prepare lead').first().json.config.ghl_pipeline_id }}"
+            },
+            {
+              "name": "status",
+              "value": "open"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "sendQuery": true,
+        "url": "={{ $('Prepare lead').first().json.config.settings.vendor_base_urls.ghl }}/opportunities/search"
+      },
+      "position": [
+        1380,
+        360
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "waitBetweenTries": 2000
+    },
+    {
+      "id": "093d4fbd-dd5e-55fe-aa33-0745e4bdf037",
+      "name": "Lost create?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "724d7a58-b112-587d-82b4-87177217c62b",
+              "leftValue": "={{ $('Plan GHL updates').first().json.opportunity?.method === 'POST' && JSON.stringify($json.error ?? $json).toLowerCase().includes('duplicate opportunity') }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        2260,
+        100
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "cred-ghl",
+          "name": "GoHighLevel private integration"
+        }
+      },
+      "id": "8b29ff40-bbc4-5fa6-9567-befaf0d815a8",
+      "maxTries": 3,
+      "name": "Find the created opportunity",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "x-backburner-tenant",
+              "value": "={{ $('When called by another workflow').first().json.tenant_id }}"
+            }
+          ]
+        },
+        "method": "GET",
+        "options": {
+          "timeout": 15000
+        },
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "location_id",
+              "value": "={{ $('Prepare lead').first().json.config.ghl_location_id }}"
+            },
+            {
+              "name": "contact_id",
+              "value": "={{ $('Plan GHL updates').first().json.contact_id }}"
+            },
+            {
+              "name": "pipeline_id",
+              "value": "={{ $('Prepare lead').first().json.config.ghl_pipeline_id }}"
+            },
+            {
+              "name": "status",
+              "value": "open"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "sendQuery": true,
+        "url": "={{ $('Prepare lead').first().json.config.settings.vendor_base_urls.ghl }}/opportunities/search"
+      },
+      "position": [
+        2480,
+        100
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "waitBetweenTries": 2000
+    },
+    {
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "cred-ghl",
+          "name": "GoHighLevel private integration"
+        }
+      },
+      "id": "f0c6a2a4-1693-5e59-82be-f7603281d7ae",
+      "maxTries": 3,
+      "name": "Update the created opportunity",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "x-backburner-tenant",
+              "value": "={{ $('When called by another workflow').first().json.tenant_id }}"
+            }
+          ]
+        },
+        "jsonBody": "={{ JSON.stringify($('Plan GHL updates').first().json.opportunity.update_body) }}",
+        "method": "PUT",
+        "options": {
+          "timeout": 15000
+        },
+        "sendBody": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "url": "={{ $('Prepare lead').first().json.config.settings.vendor_base_urls.ghl }}/opportunities/{{ $json.opportunities[0].id }}"
+      },
+      "position": [
+        2700,
+        100
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "waitBetweenTries": 2000
+    }
+  ],
+  "settings": {
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": "ops-error-handler",
+    "executionOrder": "v1",
+    "saveManualExecutions": true
+  },
+  "tags": []
+}

@@ -1,0 +1,15 @@
+{
+  "object": "job",
+  "entry": [
+    {
+      "changed_fields": [
+        "status",
+        "completion_date",
+        "payment_received"
+      ],
+      "time": "{{now|utc}}",
+      "uuid": "458d4b03-e2f3-5dc2-a0c3-2c8725b71098"
+    }
+  ],
+  "resource_url": "https://api.servicem8.com/api_1.0/job/458d4b03-e2f3-5dc2-a0c3-2c8725b71098.json"
+}

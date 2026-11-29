@@ -1,0 +1,1270 @@
+{
+  "active": false,
+  "connections": {
+    "Acknowledge": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "New delivery?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Already marked won?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Queue check-in",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Mark opportunity won",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Determine job outcome": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Route by job status",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Fetch job contact": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Pick the customer",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Fetch the job": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Determine job outcome",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Find the client": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Verify webhook",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Load client config": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Fetch the job",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Log job completed": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Already marked won?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Log rejected webhook": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Reject",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Mark opportunity won": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Record the win",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Match local records": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Log job completed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "New delivery?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Load client config",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Log duplicate",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Pick the customer": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Match local records",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Read webhook": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Find the client",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Receive ServiceM8 webhook": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Read webhook",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Record in inbox": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Acknowledge",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Record the win": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Queue check-in",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Route by job status": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Fetch job contact",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Close reactivated quote",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Mark inbox ignored",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Subscription check?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Answer the challenge",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Record in inbox",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Verified?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Subscription check?",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Log rejected webhook",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Verify webhook": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Verified?",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "id": "sync-servicem8-job-completed",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "name": "sync-servicem8-job-completed",
+  "nodes": [
+    {
+      "id": "ca79a318-d715-51ee-b556-82146e65cea5",
+      "name": "Receive ServiceM8 webhook",
+      "parameters": {
+        "httpMethod": "POST",
+        "options": {
+          "rawBody": true
+        },
+        "path": "servicem8/job-updated",
+        "responseMode": "responseNode"
+      },
+      "position": [
+        0,
+        300
+      ],
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "webhookId": "a4d17cdb-a6f5-50c8-bf38-0bead442c88c"
+    },
+    {
+      "id": "67e3598d-ed67-55fb-a10e-ab8972b02684",
+      "name": "Read webhook",
+      "parameters": {
+        "jsCode": "// <library webhook-body> bodyDigest, formEncode, generated from src/code-nodes/webhook-body.ts (tested in tests/code-nodes/webhook-body.test.ts). Edit there, then run npm run code-nodes:sync.\n\nconst { createHash } = require('crypto');\n\n/** SHA-256 of the raw body, hex. The inbox stores it next to the vendor's event id. */\nfunction bodyDigest(raw) {\n  return createHash('sha256').update(raw, 'utf8').digest('hex');\n}\n\n/** Fields as application/x-www-form-urlencoded, in their own order: a body or query string n8n has already\n *  parsed, written back the way it was posted. */\nfunction formEncode(fields) {\n  return Object.entries(fields)\n    .map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(String(v))}`)\n    .join('&');\n}\n\n// </library>\n\n// ServiceM8 webhooks are thin: { object, entry: [{ uuid, changed_fields, time }], resource_url }. We keep the raw\n// body for the signature check and the digest, and rebuild the full callback URL (query string included).\nconst input = $input.first();\nconst item = input.json;\nconst raw = input.binary?.data ? (await this.helpers.getBinaryDataBuffer(0, 'data')).toString('utf8') : JSON.stringify(item.body ?? {});\nconst headers = item.headers ?? {};\nconst query = item.query ?? {};\nconst qs = formEncode(query);\nlet body = item.body ?? {};\nif (typeof body === 'string') { try { body = JSON.parse(body); } catch { body = {}; } }\nconst entry = Array.isArray(body.entry) ? body.entry[0] ?? {} : {};\nreturn [{ json: {\n  tenant_id: headers['x-backburner-tenant'] || 'local',\n  client_id: String(query.client || ''),\n  raw_body: raw,\n  raw_digest: bodyDigest(raw),\n  headers,\n  url: `${item.webhookUrl ?? ''}${qs ? `?${qs}` : ''}`,\n  body,\n  object: body.object ?? null,\n  job_uuid: entry.uuid ?? null,\n  changed_fields: entry.changed_fields ?? [],\n  changed_at: entry.time ?? null,\n  challenge: body.mode === 'subscribe' ? String(body.challenge ?? '') : null,\n} }];\n"
+      },
+      "position": [
+        220,
+        300
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "94bc8089-db7a-578c-8658-479379741f59",
+      "name": "Find the client",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$json.tenant_id, $json.client_id] }}"
+        },
+        "query": "-- A ServiceM8 callback carries no account id, so each client's subscription URL names the client (?client=).\n-- With a single ServiceM8 client on the tenant the parameter can be left off.\nSELECT client_id FROM client_config\nWHERE tenant_id = $1 AND active AND servicem8_enabled AND ($2 = '' OR client_id = $2)\nORDER BY client_id LIMIT 1"
+      },
+      "position": [
+        440,
+        300
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "44ef487c-fd75-59f8-b534-e620b9d25975",
+      "name": "Verify webhook",
+      "parameters": {
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "sub-verify-signature"
+        },
+        "workflowInputs": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "scheme",
+              "id": "scheme",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "raw_body",
+              "id": "raw_body",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "headers",
+              "id": "headers",
+              "removed": false,
+              "required": false,
+              "type": "object"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "url",
+              "id": "url",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "tenant_id",
+              "id": "tenant_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "client_id",
+              "id": "client_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "client_id": "={{ $json.client_id || '' }}",
+            "headers": "={{ $('Read webhook').first().json.headers }}",
+            "raw_body": "={{ $('Read webhook').first().json.raw_body }}",
+            "scheme": "servicem8",
+            "tenant_id": "={{ $('Read webhook').first().json.tenant_id }}",
+            "url": "={{ $('Read webhook').first().json.url }}"
+          }
+        }
+      },
+      "position": [
+        660,
+        300
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2
+    },
+    {
+      "id": "43440e63-1070-52ba-ad7f-cbf23e30fe6e",
+      "name": "Verified?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "4dcbaeb9-6c78-5ea0-9cb0-4f38f9a1b61a",
+              "leftValue": "={{ $json.valid && Boolean($('Find the client').first().json.client_id) }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": true
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "position": [
+        880,
+        300
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "abfe7781-1117-5c24-b155-3c90571be88b",
+      "name": "Log rejected webhook",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('Read webhook').first().json.tenant_id, `ServiceM8 webhook rejected: ${$json.reason || 'unknown client'}`, $workflow.id, $execution.id, JSON.stringify({ reason: $json.reason || 'no ServiceM8 client for this tenant' })] }}"
+        },
+        "query": "INSERT INTO events (tenant_id, type, summary, workflow_id, execution_id, node, payload)\nVALUES ($1, 'signature.rejected', left($2, 200), $3, $4, 'Verify webhook', $5::jsonb)\nRETURNING event_id"
+      },
+      "position": [
+        1100,
+        500
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "0e60e9a7-9d74-5135-bd7e-2a6b590bd747",
+      "name": "Reject",
+      "parameters": {
+        "options": {
+          "responseCode": 401
+        },
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, error: 'rejected' } }}"
+      },
+      "position": [
+        1320,
+        500
+      ],
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5
+    },
+    {
+      "id": "c279c846-ebd4-58f5-9215-7218e3a6e694",
+      "name": "Subscription check?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "fdf6f61e-42e6-5ff5-97c8-6cdd398fc645",
+              "leftValue": "={{ $('Read webhook').first().json.challenge !== null }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": true
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "position": [
+        1100,
+        300
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "id": "2d243f9f-0211-5f25-8fc0-82aecbadb711",
+      "name": "Answer the challenge",
+      "parameters": {
+        "options": {
+          "responseCode": 200
+        },
+        "respondWith": "text",
+        "responseBody": "={{ $('Read webhook').first().json.challenge }}"
+      },
+      "position": [
+        1320,
+        120
+      ],
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "1096dac6-2293-5673-86b6-cb51cff792ea",
+      "name": "Record in inbox",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ (() => { const r = $('Read webhook').first().json; return [r.tenant_id, $('Find the client').first().json.client_id, `${r.object ?? 'unknown'}.updated`, `${r.job_uuid}:${r.changed_at}:${[].concat(r.changed_fields).sort().join(',')}`, r.raw_digest, JSON.stringify(r.body)]; })() }}"
+        },
+        "query": "WITH ins AS (\n  INSERT INTO inbox (tenant_id, client_id, source, event_type, event_key, raw_digest, payload, status)\n  VALUES ($1, $2, 'servicem8', $3, $4, $5, $6::jsonb, 'processing')\n  ON CONFLICT (tenant_id, source, event_key) DO NOTHING\n  RETURNING inbox_id\n)\nSELECT (SELECT inbox_id FROM ins) AS inbox_id, EXISTS (SELECT 1 FROM ins) AS inserted"
+      },
+      "position": [
+        1320,
+        300
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "12d75835-9845-57ac-b6fa-b16a2d1c5dc2",
+      "name": "Acknowledge",
+      "parameters": {
+        "options": {
+          "responseCode": 200
+        },
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, inbox_id: $json.inbox_id } }}"
+      },
+      "position": [
+        1540,
+        300
+      ],
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5
+    },
+    {
+      "id": "5928b721-11aa-500e-b4e9-a88449523b21",
+      "name": "New delivery?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "d9f956e0-830f-5bc5-b003-3ab1b720f80a",
+              "leftValue": "={{ $('Record in inbox').first().json.inserted }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": true
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "position": [
+        1760,
+        300
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "637a80d7-91d5-52ee-830c-d2dec14aa421",
+      "name": "Log duplicate",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('Read webhook').first().json.tenant_id, $('Find the client').first().json.client_id, $workflow.id, $execution.id, JSON.stringify({ job_uuid: $('Read webhook').first().json.job_uuid, changed_fields: $('Read webhook').first().json.changed_fields })] }}"
+        },
+        "query": "INSERT INTO events (tenant_id, client_id, type, summary, workflow_id, execution_id, node, payload)\nVALUES ($1, $2, 'inbound.duplicate', 'Duplicate ServiceM8 delivery ignored', $3, $4, 'Record in inbox', $5::jsonb)\nRETURNING event_id"
+      },
+      "position": [
+        1980,
+        480
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "cred-servicem8",
+          "name": "ServiceM8 API key"
+        }
+      },
+      "id": "d33d1875-33ae-5de5-be18-0ab3da171957",
+      "maxTries": 3,
+      "name": "Fetch the job",
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-backburner-tenant",
+              "value": "={{ $('Read webhook').first().json.tenant_id }}"
+            }
+          ]
+        },
+        "method": "GET",
+        "options": {
+          "timeout": 15000
+        },
+        "sendHeaders": true,
+        "url": "={{ $('Load client config').first().json.config.settings.vendor_base_urls.servicem8 }}/api_1.0/job/{{ $('Read webhook').first().json.job_uuid }}.json"
+      },
+      "position": [
+        2200,
+        300
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "waitBetweenTries": 2000
+    },
+    {
+      "id": "d88e1996-55d9-531a-8f5f-5fab60dca643",
+      "name": "Load client config",
+      "parameters": {
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "sub-load-client-config"
+        },
+        "workflowInputs": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "tenant_id",
+              "id": "tenant_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "client_id",
+              "id": "client_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "ghl_location_id",
+              "id": "ghl_location_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "sms_number",
+              "id": "sms_number",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "client_id": "={{ $('Find the client').first().json.client_id }}",
+            "ghl_location_id": "",
+            "sms_number": "",
+            "tenant_id": "={{ $('Read webhook').first().json.tenant_id }}"
+          }
+        }
+      },
+      "position": [
+        1980,
+        300
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2
+    },
+    {
+      "id": "2c0083a5-5f99-567f-8587-fc69c00b875f",
+      "name": "Determine job outcome",
+      "parameters": {
+        "jsCode": "// The job record decides what happened. Only a completed job with full payment closes the loop; a job that\n// moved to Work Order means a quote was accepted.\nconst job = $json;\nconst r = $('Read webhook').first().json;\nconst paid = job.status === 'Completed' && Number(job.payment_received ?? 0) === 1;\nconst accepted = job.status === 'Work Order';\nreturn [{ json: {\n  ...job,\n  tenant_id: r.tenant_id,\n  client_id: $('Find the client').first().json.client_id,\n  inbox_id: $('Record in inbox').first().json.inbox_id,\n  outcome: paid ? 'completed_paid' : accepted ? 'quote_accepted' : 'other',\n  invoiced_cents: Math.round(Number(job.total_invoice_amount || 0) * 100),\n} }];\n"
+      },
+      "position": [
+        2420,
+        300
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "20f6c56a-5164-5fd8-b805-3c3be511b877",
+      "name": "Route by job status",
+      "parameters": {
+        "options": {},
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "674aa1dc-558a-511e-8fdc-47e9e149bb13",
+                    "leftValue": "={{ $json.outcome }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "completed_paid"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                }
+              },
+              "outputKey": "completed_paid",
+              "renameOutput": true
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "9ba69737-7516-5f4c-8829-e2f448aff12e",
+                    "leftValue": "={{ $json.outcome }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "quote_accepted"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                }
+              },
+              "outputKey": "quote_accepted",
+              "renameOutput": true
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "beece517-b337-55bc-aed7-27298c484886",
+                    "leftValue": "={{ $json.outcome }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "other"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                }
+              },
+              "outputKey": "other",
+              "renameOutput": true
+            }
+          ]
+        }
+      },
+      "position": [
+        2640,
+        300
+      ],
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2
+    },
+    {
+      "alwaysOutputData": true,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "cred-servicem8",
+          "name": "ServiceM8 API key"
+        }
+      },
+      "id": "7105e55a-c89a-5bad-bba2-81ec6661727a",
+      "maxTries": 3,
+      "name": "Fetch job contact",
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-backburner-tenant",
+              "value": "={{ $('Determine job outcome').first().json.tenant_id }}"
+            }
+          ]
+        },
+        "method": "GET",
+        "options": {
+          "timeout": 15000
+        },
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "$filter",
+              "value": "={{ `job_uuid eq '${ $('Determine job outcome').first().json.uuid }' and active eq 1` }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "sendQuery": true,
+        "url": "={{ $('Load client config').first().json.config.settings.vendor_base_urls.servicem8 }}/api_1.0/jobcontact.json"
+      },
+      "position": [
+        2880,
+        120
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "waitBetweenTries": 2000
+    },
+    {
+      "id": "17e6d985-8991-5f9a-9baf-9b798a77ccea",
+      "name": "Pick the customer",
+      "parameters": {
+        "jsCode": "// Choose the job contact, normalise their phone, and carry the job forward.\nconst job = $('Determine job outcome').first().json;\nconst people = $input.all().map((i) => i.json).filter((c) => c.uuid && Number(c.active ?? 1) === 1);\nconst p = people.find((c) => /^(JOB|Job Contact)$/i.test(c.type || '')) ?? people.find((c) => /BILLING/i.test(c.type || '')) ?? people[0] ?? {};\nconst e164 = (raw) => {\n  const d = String(raw || '').replace(/[^0-9+]/g, '');\n  if (/^\\+61[0-9]{9}$/.test(d)) return d;\n  if (/^0[2-478][0-9]{8}$/.test(d)) return `+61${d.slice(1)}`;\n  return null;\n};\nconst clean = (s) => (s === undefined || s === null || String(s).trim() === '' ? null : String(s).trim());\nreturn [{ json: {\n  job,\n  person: {\n    phone_e164: e164(p.mobile) ?? e164(p.phone),\n    email: clean(p.email)?.toLowerCase() ?? null,\n    first_name: clean(p.first),\n    last_name: clean(p.last),\n  },\n} }];\n"
+      },
+      "position": [
+        3100,
+        120
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "31401920-a2d8-59c6-8205-a14e90fe2684",
+      "name": "Match local records",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('Determine job outcome').first().json.tenant_id, $('Determine job outcome').first().json.client_id, $json.person.phone_e164 || '', $json.person.email || '', $json.person.first_name || '', $json.person.last_name || '', $('Determine job outcome').first().json.uuid] }}"
+        },
+        "query": "-- Match the job to what we already know: the contact (created if ServiceM8 knows someone we do not), the\n-- opportunity the job belongs to (crm_mappings servicem8/job), and a reactivation enrollment if this job was a\n-- stale quote that came back.\nWITH p AS (\n  SELECT $1::text AS tenant_id, $2::text AS client_id, nullif($3, '') AS phone, nullif($4, '') AS email,\n         nullif($5, '') AS first_name, nullif($6, '') AS last_name, $7::text AS job_uuid\n),\nby_phone AS (\n  INSERT INTO contacts (tenant_id, client_id, phone_e164, email, first_name, last_name, synthetic)\n  SELECT tenant_id, client_id, phone, email, first_name, last_name,\n         coalesce((SELECT (settings->>'synthetic_data')::boolean FROM client_config c WHERE c.tenant_id = p.tenant_id AND c.client_id = p.client_id), true)\n  FROM p WHERE phone IS NOT NULL\n  ON CONFLICT (tenant_id, client_id, phone_e164) WHERE phone_e164 IS NOT NULL\n  DO UPDATE SET email = coalesce(contacts.email, EXCLUDED.email), updated_at = now()\n  RETURNING contact_id, phone_e164, email, first_name, last_name\n),\nby_email AS (\n  INSERT INTO contacts (tenant_id, client_id, phone_e164, email, first_name, last_name, synthetic)\n  SELECT tenant_id, client_id, NULL, email, first_name, last_name, true FROM p WHERE phone IS NULL AND email IS NOT NULL\n  ON CONFLICT (tenant_id, client_id, lower(email)) WHERE email IS NOT NULL AND phone_e164 IS NULL\n  DO UPDATE SET updated_at = now()\n  RETURNING contact_id, phone_e164, email, first_name, last_name\n),\nc AS (SELECT * FROM by_phone UNION ALL SELECT * FROM by_email),\njob_map AS (\n  SELECT local_id, meta FROM crm_mappings m, p\n  WHERE m.tenant_id = p.tenant_id AND m.client_id = p.client_id AND m.system = 'servicem8' AND m.object = 'job'\n    AND m.external_id = p.job_uuid\n),\nenr AS (\n  SELECT e.enrollment_id, e.campaign, e.quoted_value_cents FROM enrollments e, p\n  WHERE e.tenant_id = p.tenant_id AND e.client_id = p.client_id AND e.source_ref = p.job_uuid\n  ORDER BY e.enrolled_at DESC LIMIT 1\n)\nSELECT c.contact_id, c.phone_e164, c.email, coalesce(c.first_name, 'there') AS first_name, c.last_name,\n       coalesce((SELECT local_id FROM job_map), 'servicem8:' || (SELECT job_uuid FROM p)) AS opportunity_local_id,\n       (SELECT meta ? 'won_at' FROM job_map) IS TRUE AS already_won,\n       (SELECT enrollment_id FROM enr) AS enrollment_id, (SELECT campaign FROM enr) AS campaign\nFROM c"
+      },
+      "position": [
+        3320,
+        120
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "1626fc65-f518-5462-8c35-8d3069951b69",
+      "name": "Log job completed",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('Determine job outcome').first().json.tenant_id, $('Determine job outcome').first().json.client_id, `Job #${ $('Determine job outcome').first().json.generated_job_id ?? '' } completed and paid: $${ ($('Determine job outcome').first().json.invoiced_cents / 100).toFixed(2) } invoiced`, $workflow.id, $execution.id, $json.contact_id, JSON.stringify({ job_uuid: $('Determine job outcome').first().json.uuid, job_number: $('Determine job outcome').first().json.generated_job_id ?? null, invoiced_cents: $('Determine job outcome').first().json.invoiced_cents, completion_date: $('Determine job outcome').first().json.completion_date ?? null })] }}"
+        },
+        "query": "INSERT INTO events (tenant_id, client_id, type, summary, workflow_id, execution_id, node, contact_id, payload)\nVALUES ($1, $2, 'job.completed', left($3, 200), $4, $5, 'Fetch the job', $6::uuid, $7::jsonb)\nRETURNING event_id"
+      },
+      "position": [
+        3540,
+        120
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "db1af5d5-fc7a-57bc-ae64-04ad5f1d48e6",
+      "name": "Already marked won?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "5e5dcbaa-89a4-5b73-b306-ec6ef11b717f",
+              "leftValue": "={{ $('Match local records').first().json.already_won }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": true
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "position": [
+        3760,
+        120
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "id": "f2910a4e-9c5c-5e43-8ed1-987d0c958d35",
+      "name": "Mark opportunity won",
+      "parameters": {
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "sub-crm-upsert-lead"
+        },
+        "workflowInputs": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "tenant_id",
+              "id": "tenant_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "client_id",
+              "id": "client_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "contact",
+              "id": "contact",
+              "removed": false,
+              "required": false,
+              "type": "object"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "opportunity",
+              "id": "opportunity",
+              "removed": false,
+              "required": false,
+              "type": "object"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "task",
+              "id": "task",
+              "removed": false,
+              "required": false,
+              "type": "object"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "note",
+              "id": "note",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "source",
+              "id": "source",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "client_id": "={{ $('Determine job outcome').first().json.client_id }}",
+            "contact": "={{ { contact_id: $('Match local records').first().json.contact_id, phone_e164: $('Match local records').first().json.phone_e164 ?? undefined, email: $('Match local records').first().json.email ?? undefined, first_name: $('Match local records').first().json.first_name, last_name: $('Match local records').first().json.last_name ?? undefined } }}",
+            "note": "={{ `Job #${ $('Determine job outcome').first().json.generated_job_id ?? '' } completed ${ $('Determine job outcome').first().json.completion_date ?? '' } and paid in full. Invoiced $${ ($('Determine job outcome').first().json.invoiced_cents / 100).toFixed(2) } (ServiceM8).` }}",
+            "opportunity": "={{ { local_id: $('Match local records').first().json.opportunity_local_id, stage: 'won', value_cents: $('Determine job outcome').first().json.invoiced_cents, name: `Job #${ $('Determine job outcome').first().json.generated_job_id ?? '' }: ${ ($('Determine job outcome').first().json.job_description || 'completed job').slice(0, 60) }` } }}",
+            "source": "servicem8",
+            "task": "={{ {} }}",
+            "tenant_id": "={{ $('Determine job outcome').first().json.tenant_id }}"
+          }
+        }
+      },
+      "position": [
+        3980,
+        -60
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "81418346-48e3-5bdb-93c1-f7c6a202f936",
+      "name": "Record the win",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('Determine job outcome').first().json.tenant_id, $('Determine job outcome').first().json.client_id, $('Match local records').first().json.opportunity_local_id, $('Determine job outcome').first().json.uuid, $('Determine job outcome').first().json.invoiced_cents, $('Match local records').first().json.enrollment_id || '', `Opportunity won: $${ ($('Determine job outcome').first().json.invoiced_cents / 100).toFixed(2) } invoiced (job #${ $('Determine job outcome').first().json.generated_job_id ?? '' })`, $workflow.id, $execution.id, $('Match local records').first().json.contact_id, $json.crm || '', $json.opportunity_external_id || ''] }}"
+        },
+        "query": "-- Remember that this job has been marked won (so a second webhook for the same job does nothing), close a\n-- reactivation enrollment as completed, and trace it.\nWITH m AS (\n  INSERT INTO crm_mappings (tenant_id, client_id, system, object, local_id, external_id, meta)\n  VALUES ($1, $2, 'servicem8', 'job', $3, $4, jsonb_build_object('won_at', now(), 'invoiced_cents', $5::bigint))\n  ON CONFLICT (tenant_id, client_id, system, object, local_id) DO UPDATE\n    SET meta = crm_mappings.meta || EXCLUDED.meta, updated_at = now()\n  RETURNING local_id\n),\nenr AS (\n  UPDATE enrollments SET status = 'completed', exit_reason = 'job_invoiced', updated_at = now()\n  WHERE enrollment_id = nullif($6, '')::uuid\n  RETURNING enrollment_id, campaign, quoted_value_cents\n),\nev AS (\n  INSERT INTO events (tenant_id, client_id, type, summary, workflow_id, execution_id, node, contact_id, payload)\n  VALUES ($1, $2, 'crm.opportunity_won', left($7, 200), $8, $9, 'Mark opportunity won', $10::uuid,\n          jsonb_build_object('opportunity_local_id', $3, 'job_uuid', $4, 'value_cents', $5::bigint, 'crm', $11,\n                             'opportunity_external_id', nullif($12, ''),\n                             'reactivated', EXISTS (SELECT 1 FROM enr), 'campaign', (SELECT campaign FROM enr)))\n  RETURNING 1\n)\nSELECT (SELECT count(*) FROM m)::int AS mapped"
+      },
+      "position": [
+        4200,
+        -60
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "54f5b3fb-9086-5fdf-ab51-5769a6d80639",
+      "name": "Queue check-in",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('Determine job outcome').first().json.tenant_id, $('Determine job outcome').first().json.client_id, $('Match local records').first().json.contact_id, $('Determine job outcome').first().json.uuid, $('Match local records').first().json.phone_e164 || '', $('Match local records').first().json.first_name, $('Determine job outcome').first().json.generated_job_id ?? '', $workflow.id, $execution.id, $('Determine job outcome').first().json.inbox_id] }}"
+        },
+        "query": "-- A check-in with the review link goes to every customer whose job is completed and paid. There is no\n-- satisfaction filter in front of it (no review gating): the same message also invites a private reply if\n-- anything was not right. Queued in the outbox, so the drain sends it inside the customer's conversational\n-- window and a repeated webhook cannot send it twice.\nWITH k AS (\n  SELECT $1::text AS tenant_id, $2::text AS client_id, $3::uuid AS contact_id, $4::text AS job_uuid,\n         COALESCE((t.meta->>'clock_now')::timestamptz + (now() - COALESCE((t.meta->>'clock_set_at')::timestamptz, now())), now())\n           + make_interval(mins => coalesce((c.settings->>'review_request_delay_minutes')::int, 0)) AS due_at,\n         nullif(c.settings->>'review_url', '') AS review_url\n  FROM tenants t JOIN client_config c ON c.tenant_id = t.tenant_id AND c.client_id = $2\n  WHERE t.tenant_id = $1\n),\nblocked AS (\n  SELECT CASE\n    WHEN (SELECT review_url FROM k) IS NULL THEN 'no_review_url'\n    WHEN $5 = '' OR $5 NOT LIKE '+614%' THEN 'no_mobile'\n    WHEN EXISTS (SELECT 1 FROM suppressions s, k WHERE s.tenant_id = k.tenant_id AND s.contact_id = k.contact_id\n                   AND s.channel IN ('all', 'sms')) THEN 'suppressed'\n  END AS reason\n),\nqueued AS (\n  INSERT INTO outbox (tenant_id, client_id, contact_id, business_key, channel, purpose, template, payload, due_at)\n  SELECT k.tenant_id, k.client_id, k.contact_id, 'review-request:' || k.job_uuid, 'sms', 'transactional',\n         'review-request/sms-1', jsonb_build_object('first_name', $6, 'job_uuid', k.job_uuid, 'job_number', $7), k.due_at\n  FROM k WHERE (SELECT reason FROM blocked) IS NULL\n  ON CONFLICT (tenant_id, business_key) DO NOTHING\n  RETURNING outbox_id, due_at\n),\nled AS (\n  INSERT INTO ledger (tenant_id, client_id, contact_id, kind, channel, reason, ref, detail)\n  SELECT k.tenant_id, k.client_id, k.contact_id, 'review_request', 'sms', coalesce((SELECT reason FROM blocked), 'queued'),\n         (SELECT outbox_id::text FROM queued),\n         jsonb_build_object('job_uuid', k.job_uuid, 'gated', false, 'review_url', k.review_url)\n  FROM k WHERE EXISTS (SELECT 1 FROM queued) OR (SELECT reason FROM blocked) IS NOT NULL\n  RETURNING 1\n),\nev AS (\n  INSERT INTO events (tenant_id, client_id, type, summary, workflow_id, execution_id, node, contact_id, payload)\n  SELECT k.tenant_id, k.client_id,\n         CASE WHEN (SELECT reason FROM blocked) IS NULL THEN 'review.requested' ELSE 'review.skipped' END,\n         CASE WHEN (SELECT reason FROM blocked) IS NULL\n              THEN 'Check-in with review link queued (sent to every completed job, no gating)'\n              ELSE format('Check-in not sent: %s', replace((SELECT reason FROM blocked), '_', ' ')) END,\n         $8, $9, 'Queue check-in', k.contact_id,\n         jsonb_build_object('job_uuid', k.job_uuid, 'outbox_id', (SELECT outbox_id FROM queued), 'due_at', k.due_at,\n                            'duplicate', NOT EXISTS (SELECT 1 FROM queued) AND (SELECT reason FROM blocked) IS NULL,\n                            'gated', false, 'reason', (SELECT reason FROM blocked))\n  FROM k\n  RETURNING 1\n),\ndone AS (UPDATE inbox SET status = 'done', processed_at = now() WHERE inbox_id = $10::bigint RETURNING 1)\nSELECT (SELECT outbox_id FROM queued) AS outbox_id, (SELECT reason FROM blocked) AS skipped"
+      },
+      "position": [
+        4420,
+        120
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "ec821a02-8231-51b2-9149-bf8e77d1409a",
+      "name": "Close reactivated quote",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('Determine job outcome').first().json.tenant_id, $('Determine job outcome').first().json.client_id, $('Determine job outcome').first().json.uuid, $workflow.id, $execution.id, $('Determine job outcome').first().json.inbox_id] }}"
+        },
+        "query": "-- A quote moved to Work Order: if it was in a reactivation sequence, the sequence has done its job. Stop it and\n-- count the booking against the campaign.\nWITH enr AS (\n  UPDATE enrollments SET status = 'booked', exit_reason = 'quote_accepted', updated_at = now()\n  WHERE tenant_id = $1 AND client_id = $2 AND source_ref = $3 AND status IN ('active', 'replied')\n  RETURNING enrollment_id, contact_id, campaign, quoted_value_cents\n),\ncancelled AS (\n  UPDATE outbox o SET status = 'cancelled', hold_reason = 'quote_accepted', lease_until = NULL, updated_at = now()\n  FROM enr WHERE o.enrollment_id = enr.enrollment_id AND o.status IN ('pending', 'held')\n  RETURNING o.outbox_id, o.contact_id, o.channel, o.business_key\n),\nled AS (\n  INSERT INTO ledger (tenant_id, client_id, contact_id, kind, channel, reason, ref, detail)\n  SELECT $1, $2, contact_id, 'touch_cancelled', channel, 'quote_accepted', outbox_id::text, jsonb_build_object('business_key', business_key)\n  FROM cancelled RETURNING 1\n),\nev AS (\n  INSERT INTO events (tenant_id, client_id, type, summary, workflow_id, execution_id, node, contact_id, payload)\n  SELECT $1, $2, 'campaign.quote_accepted',\n         format('Reactivated quote accepted in ServiceM8 ($%s); %s remaining touches cancelled', round(quoted_value_cents / 100.0),\n                (SELECT count(*) FROM cancelled)),\n         $4, $5, 'Close reactivated quote', contact_id,\n         jsonb_build_object('job_uuid', $3, 'campaign', campaign, 'quoted_value_cents', quoted_value_cents)\n  FROM enr\n  RETURNING 1\n),\ndone AS (UPDATE inbox SET status = 'done', processed_at = now() WHERE inbox_id = $6::bigint RETURNING 1)\nSELECT (SELECT count(*) FROM enr)::int AS enrollments_closed"
+      },
+      "position": [
+        2880,
+        360
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "7bc86635-7979-556b-8445-4473846f9ebb",
+      "name": "Mark inbox ignored",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('Determine job outcome').first().json.inbox_id, `job status ${ $('Determine job outcome').first().json.status }, payment_received ${ $('Determine job outcome').first().json.payment_received }`] }}"
+        },
+        "query": "UPDATE inbox SET status = 'ignored', processed_at = now(), error = left($2, 200) WHERE inbox_id = $1::bigint\nRETURNING inbox_id"
+      },
+      "position": [
+        2880,
+        560
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "34d698a3-6112-5df5-b7ed-4272b0787cc0",
+      "name": "About this workflow",
+      "parameters": {
+        "color": 5,
+        "content": "## ServiceM8 closed loop\nServiceM8 webhooks are thin (a job uuid and the fields that changed) and unsigned, so the subscription URL carries a shared secret that `sub-verify-signature` checks, and the job is always re-fetched from the API before anything is trusted.\n\nverify -> inbox (dedupe on uuid + time + fields) -> acknowledge (ServiceM8 retries non-200s for 72 h) -> re-fetch -> act.",
+        "height": 240,
+        "width": 760
+      },
+      "position": [
+        -40,
+        -40
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "ccc59346-73c5-5838-bc2a-fb1a040bb4f4",
+      "name": "Note: Completed and paid",
+      "parameters": {
+        "color": 7,
+        "content": "## Completed and paid\nThe CRM opportunity is marked **Won** with the invoiced amount (GHL or HubSpot, via `sub-crm-upsert-lead`), once per job. Every customer then gets the same check-in with the review link and an invite to reply privately if anything was not right: **no review gating**.",
+        "height": 550,
+        "width": 1720
+      },
+      "position": [
+        2840,
+        -260
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "5d116981-4019-53a9-afa8-901ba8841e24",
+      "name": "Note: Quote accepted",
+      "parameters": {
+        "color": 7,
+        "content": "## Quote accepted\nA quote that moves to Work Order ends its reactivation sequence and counts as booked pipeline.",
+        "height": 140,
+        "width": 440
+      },
+      "position": [
+        3060,
+        330
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    }
+  ],
+  "settings": {
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": "ops-error-handler",
+    "executionOrder": "v1",
+    "saveManualExecutions": true
+  },
+  "tags": []
+}

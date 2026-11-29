@@ -1,0 +1,220 @@
+// Scaffolds a config pack for a new client: one `client_config` row (validated against the contract), an
+// idempotent SQL file to load it, and a checklist of what is still needed before go-live.
+//
+//   npm run new-client -- --id example-plumbing --name "Example Plumbing Co" \
+//     --sms-number +61491570006 --on-call-mobile +61491570313 [--vertical plumbing] [--timezone Australia/Sydney]
+//     [--sms-provider ghl|twilio] [--crm ghl|hubspot] [--agent-name Sam] [--sandbox] [--out clients]
+//
+// The same workflows serve every client: nothing in n8n changes. Prices, service area and safety scripts start
+// empty on purpose, so the agent cannot quote or advise until the client has approved them.
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { parseArgs } from 'node:util';
+import { ClientConfig } from '../contracts/db.js';
+
+export type NewClientOptions = {
+  id: string;
+  name: string;
+  smsNumber: string;
+  onCallMobile: string;
+  onCallName?: string;
+  vertical?: 'plumbing' | 'dental';
+  timezone?: string;
+  smsProvider?: 'ghl' | 'twilio';
+  crm?: 'ghl' | 'hubspot';
+  agentName?: string;
+  /** Point vendor base URLs at the local sandbox mocks instead of the real APIs. */
+  sandbox?: boolean;
+};
+
+const REAL_HOSTS = {
+  ghl: 'https://services.leadconnectorhq.com',
+  servicem8: 'https://api.servicem8.com',
+  twilio: 'https://api.twilio.com',
+  hubspot: 'https://api.hubapi.com',
+};
+
+export function buildClientPack(o: NewClientOptions) {
+  const vertical = o.vertical ?? 'plumbing';
+  const sandboxUrl = (vendor: string) => `__SANDBOX__/vendors/${vendor}`;
+  const config = ClientConfig.parse({
+    tenant_id: 'local',
+    client_id: o.id,
+    display_name: o.name,
+    vertical,
+    agent_name: o.agentName ?? 'Sam',
+    sender_name: o.name.replace(/\s*(Pty|Ltd|&).*$/, '').trim() || o.name,
+    timezone: o.timezone ?? 'Australia/Melbourne',
+    sms_provider: o.smsProvider ?? 'ghl',
+    crm: o.crm ?? 'ghl',
+    sms_number: o.smsNumber,
+    ghl_location_id: null,
+    ghl_calendar_id: null,
+    ghl_pipeline_id: null,
+    servicem8_enabled: vertical === 'plumbing',
+    model_agent: 'claude-sonnet-5-5',
+    model_classify: 'claude-haiku-5-5',
+    prompt_pack: `${vertical}@1`,
+    hours: {
+      conversational: {
+        days: ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'],
+        start: '08:00',
+        end: '20:00',
+      },
+      reactivation: { days: ['tue', 'wed', 'thu'], start: '09:00', end: '17:00' },
+      business: { days: ['mon', 'tue', 'wed', 'thu', 'fri'], start: '07:00', end: '17:00' },
+    },
+    service_area: { postcodes: [], suburbs: [] },
+    price_book: [],
+    on_call: { name: o.onCallName ?? 'On call', mobile: o.onCallMobile, safety_scripts: {} },
+    limits: {
+      max_agent_turns: 8,
+      max_segments: 2,
+      marketing_touches_per_week: 2,
+      sends_per_minute: 30,
+      optout_circuit_breaker_rate: 0.025,
+      capacity_pause_utilisation: 0.85,
+      inferred_consent_max_age_days: { quote: 180, service: 548 },
+      debounce_seconds: 4,
+    },
+    settings: {
+      vendor_base_urls: o.sandbox
+        ? {
+            ghl: sandboxUrl('ghl'),
+            servicem8: sandboxUrl('servicem8'),
+            twilio: sandboxUrl('twilio'),
+            hubspot: sandboxUrl('hubspot'),
+          }
+        : REAL_HOSTS,
+      webhook_secrets: {},
+      // Sandbox clients accept the committed fixture webhook keys and the per-visitor tenant header.
+      webhook_sandbox: Boolean(o.sandbox),
+      // Staff names used in this config -> CRM user ids (GHL assignedTo, HubSpot hubspot_owner_id).
+      crm_owner_ids: {},
+      // Web forms and what each may assert about consent ('express_checkbox' or 'none').
+      lead_forms: {},
+      ghl_api_version: '2021-07-28',
+    },
+    active: false,
+  });
+  return { config, sql: toSql(config), checklist: checklist(config) };
+}
+
+const lit = (v: unknown): string => {
+  if (v === null || v === undefined) return 'NULL';
+  if (typeof v === 'boolean') return v ? 'true' : 'false';
+  if (typeof v === 'number') return String(v);
+  const s = typeof v === 'string' ? v : JSON.stringify(v);
+  return `'${s.replaceAll("'", "''")}'`;
+};
+
+function toSql(c: ReturnType<typeof ClientConfig.parse>): string {
+  const cols = Object.keys(c) as (keyof typeof c)[];
+  const jsonCols = new Set(['hours', 'service_area', 'price_book', 'on_call', 'limits', 'settings']);
+  const values = cols.map((k) => {
+    const v = c[k];
+    if (k === 'settings' && JSON.stringify(v).includes('__SANDBOX__')) {
+      return `replace(${lit(v)}, '__SANDBOX__', current_setting('backburner.sandbox_url'))::jsonb`;
+    }
+    return jsonCols.has(k) ? `${lit(v)}::jsonb` : lit(v);
+  });
+  const updates = cols
+    .filter((k) => k !== 'tenant_id' && k !== 'client_id')
+    .map((k) => `  ${k} = EXCLUDED.${k}`);
+  return `-- Client config for ${c.display_name} (${c.client_id}). Generated by \`npm run new-client\`; idempotent.
+-- Starts inactive with an empty price book, service area and safety scripts: fill those in from what the
+-- client approved in writing, then set active = true.
+INSERT INTO client_config (${cols.join(', ')})
+VALUES (${values.join(',\n  ')})
+ON CONFLICT (tenant_id, client_id) DO UPDATE SET
+${updates.join(',\n')},
+  updated_at = now();
+`;
+}
+
+function checklist(c: ReturnType<typeof ClientConfig.parse>): string {
+  const sms = c.sms_provider === 'ghl' ? 'GHL LC Phone' : 'Twilio';
+  const crm = c.crm === 'ghl' ? 'GoHighLevel' : 'HubSpot';
+  return `# ${c.display_name}: config pack
+
+Generated by \`npm run new-client\`. The row in \`client_config.sql\` is inactive until every box is ticked.
+
+## Fill in (from the signed scope)
+
+- [ ] \`price_book\`: every price ${c.agent_name} may quote (GST inclusive, cents; \`from: true\` for "from" prices)
+- [ ] \`service_area\`: suburbs and postcodes served
+- [ ] \`on_call.safety_scripts\`: the owner-approved wording for each emergency type
+- [ ] \`on_call\`: name and mobile of whoever is rostered (${c.on_call.mobile} for now)
+- [ ] \`hours\`: conversational, reactivation and business windows (defaults: 08:00-20:00 daily; Tue-Thu 09:00-17:00)
+- [ ] \`prompt_pack\`: ${c.prompt_pack} (copy and adjust in \`prompts/\` if the tone or questions differ)
+${c.crm === 'ghl' ? '- [ ] `ghl_location_id`, `ghl_calendar_id`, `ghl_pipeline_id` from the sub-account\n' : '- [ ] `settings.hubspot_pipeline_id`\n'}
+## Access (docs/client/ACCESS-CHECKLIST.md)
+
+- [ ] SMS: ${sms}, dedicated +614 number ${c.sms_number}
+- [ ] CRM: ${crm} credentials in n8n
+${c.servicem8_enabled ? '- [ ] ServiceM8 API key and webhook subscription\n' : ''}- [ ] Webhook signing secrets in \`settings.webhook_secrets\` (production values, never committed)
+
+## Go live (docs/client/GO-LIVE.md)
+
+- [ ] Load: \`psql "$DATABASE_URL" -f client_config.sql\` (or add it under \`db/seed/\` for the demo stack)
+- [ ] UAT signed, then \`UPDATE client_config SET active = true WHERE client_id = '${c.client_id}';\`
+`;
+}
+
+function main() {
+  const { values } = parseArgs({
+    options: {
+      id: { type: 'string' },
+      name: { type: 'string' },
+      'sms-number': { type: 'string' },
+      'on-call-mobile': { type: 'string' },
+      'on-call-name': { type: 'string' },
+      vertical: { type: 'string', default: 'plumbing' },
+      timezone: { type: 'string', default: 'Australia/Melbourne' },
+      'sms-provider': { type: 'string', default: 'ghl' },
+      crm: { type: 'string', default: 'ghl' },
+      'agent-name': { type: 'string', default: 'Sam' },
+      sandbox: { type: 'boolean', default: false },
+      out: { type: 'string', default: 'clients' },
+    },
+  });
+  if (!values.id || !values.name || !values['sms-number'] || !values['on-call-mobile']) {
+    console.error(
+      'usage: npm run new-client -- --id <client-id> --name "<Business name>" --sms-number +614xxxxxxxx --on-call-mobile +614xxxxxxxx\n' +
+        '       [--vertical plumbing|dental] [--timezone Australia/Sydney] [--sms-provider ghl|twilio] [--crm ghl|hubspot]\n' +
+        '       [--agent-name Sam] [--on-call-name "Dan"] [--sandbox] [--out clients]',
+    );
+    process.exit(2);
+  }
+  let pack: ReturnType<typeof buildClientPack>;
+  try {
+    pack = buildClientPack({
+      id: values.id,
+      name: values.name,
+      smsNumber: values['sms-number'],
+      onCallMobile: values['on-call-mobile'],
+      onCallName: values['on-call-name'],
+      vertical: values.vertical as 'plumbing' | 'dental',
+      timezone: values.timezone,
+      smsProvider: values['sms-provider'] as 'ghl' | 'twilio',
+      crm: values.crm as 'ghl' | 'hubspot',
+      agentName: values['agent-name'],
+      sandbox: values.sandbox,
+    });
+  } catch (err) {
+    const issues = (err as { issues?: { path: (string | number)[]; message: string }[] }).issues;
+    console.error(issues ? issues.map((i) => `  ${i.path.join('.')}: ${i.message}`).join('\n') : String(err));
+    process.exit(1);
+  }
+  const dir = join(values.out, pack.config.client_id);
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, 'client_config.json'), `${JSON.stringify(pack.config, null, 2)}\n`);
+  writeFileSync(join(dir, 'client_config.sql'), pack.sql);
+  writeFileSync(join(dir, 'CHECKLIST.md'), pack.checklist);
+  console.log(
+    `Created ${dir}/ (client_config.json, client_config.sql, CHECKLIST.md). Next: work through CHECKLIST.md.`,
+  );
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();

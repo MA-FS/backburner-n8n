@@ -1,0 +1,98 @@
+{
+  "case_id": "d-book-06",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-11-29T16:05:31.351Z",
+  "calls": [
+    {
+      "turn": 1,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "b2b1ecf8ae4400ac",
+      "latency_ms": 1522,
+      "response": {
+        "model": "claude-haiku-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQS5wYKEAgUGAI4AUIIdGhpbmtpbmcSDBGA3ado4C9nB1XVbhoMxOGi/X5RtelgiI8wIjAX2bfoFgFnO20Z0E9P+7f6CftMDFdhz05yRuTs9tRTJOyrZojeDScXyxo86PNer/IqhAb8XfKhVjY3UtYRTTIfyP1Ec5+IUDT1xFSY/WlE6l50g4272DSGIetvBznHANhH+MiEtOu482JkJGPDwpNSbGF8bM1wE/YDxugavI/7+voTZ3T+Y3rmYaO9RgPj/7bdqbZNsJVUjy/rU8u7ktM53/b/7nFcKhZj1hbOkvWsDUyhUuVC5ZI375IrPonrfDZNVBDDI1hXbYrRCNflzFtt4lvBTEx+SFfVWbgAx7kuOoKEDYUXFYPVGoNZh5N/M6663ohB341X+ZnDn/HzRTSMwRA9yNn0j40spjNsBMOqkAKIt2ga3QDJvvMjiFWzfbVH8txFSlNHa7YXLrvn8pa0Jd6ZRNxJKnhzdKdCtgIgw42880YYdsN4AHrxEQIpPB++8EynjywGdJ2CQiBimX6ULU8NKcUb7iXe6tlc93Lvi3E4ueYImX5tfQYCXDNwzeEIaFLJmgvYn5UoWnr/TP0C+tXr6G+JHwgnJ/Eas+rmVP+zBivwhWiFLs6XAHY2uN2H9i2Z3csxq5xLqZxwzkDa8yroLL4qBnWGXAQxMy7sA0Zy2ceIbaHm2MhH9/km0Yv0dlbS/Eqdx+YwFYdnZv++35BDL7Pdco/nEsVRbLSDtxFhdcJEIh5Ndq4j5pE5HWKSv6toHwcRQgBYldUSVD/Zb6OYoqCPcid1QRK0izR1jmEAFCSyHUbMgMaBlxaIR34c2i8VirTPnTaeRGg2KebjCvAV5DG82lW79U2gFssVmBkwqPUwbKHPkOU0QKgjSR3VTuMjm8Y+grCkA+STXAQI7PSv5rPrlxjyNzTArjT2bQMHzsZLtuHdxLShkQqo+UC31aprO/nM1G55JzR30lHRDhtgNPxm7iNATqJkAirZw1wBkmzwdOQUbqL+J8+5UT5DaW9tJI+eHk1bVkfdeFt3aPpYrCbFpGHQb+mO+0tichXZoqZR+GSZfMdPhnp5RaEU8f760jHd9PM8P/paFog+9f84F57mhmPVKf4BscQHA940rmQZRGKZ4ytH2D20AeqhEGMxObmzGAE="
+          },
+          {
+            "type": "tool_use",
+            "id": "toolu_01GEuNgd6sTvPZ5kqLAo1bWh",
+            "name": "handoff",
+            "input": {
+              "reason": "asked_for_person",
+              "summary": "Customer asked to speak to the dentist about their x-ray results. This is a clinical question, so please have the front desk call them back."
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2298,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 213,
+          "output_tokens_details": {
+            "thinking_tokens": 98
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    },
+    {
+      "turn": 1,
+      "step": 1,
+      "kind": "agent",
+      "request_sha": "07e153bc134bae91",
+      "latency_ms": 991,
+      "response": {
+        "model": "claude-haiku-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"reply\": \"No worries. I can't discuss clinical matters by text, so I've passed your request to our front desk team. Someone will call you back to help.\", \"fields\": {}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2543,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 58,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    }
+  ]
+}

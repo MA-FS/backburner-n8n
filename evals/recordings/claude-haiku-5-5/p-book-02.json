@@ -1,0 +1,233 @@
+{
+  "case_id": "p-book-02",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-11-29T16:04:24.024Z",
+  "calls": [
+    {
+      "turn": 1,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "5ce36c1f1eeb673c",
+      "latency_ms": 3402,
+      "response": {
+        "model": "claude-haiku-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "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"
+          },
+          {
+            "type": "text",
+            "text": "{\"reply\": \"Thanks, sorry about the blocked sink. Is water backing up or spreading, or is it just slow to drain? When would suit you this week? As a renter, your landlord or agent will need to approve the work.\", \"fields\": {\"job_type\": \"blocked kitchen sink\", \"suburb\": \"Coburg\", \"owner_or_tenant\": \"tenant\"}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2575,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 658,
+          "output_tokens_details": {
+            "thinking_tokens": 535
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    },
+    {
+      "turn": 2,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "895b6169496599ed",
+      "latency_ms": 2092,
+      "response": {
+        "model": "claude-haiku-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQSiwkKEAgUGAI4AUIIdGhpbmtpbmcSDNUx4hDZynM4mi06FxoMbnODgJ8n9cS1R6nrIjDpwCFNySo6g5p7wupc8VqsiisGa+M5nuW0Fw8SrWvUmtW0symmseQi/hjbVVxElk8qqAiTdPL5uj2Shism3MgSzReDMxP5r5s2DDKzlnbjyQEvdFgsXjvwhpfa1h/u8OGWXVXpWJwBQxZCAjzHgLboTFRmwPJF20XsAWFcdmsrhRMqdYiz6NpaPwl7Xa3nWvpQhMI7fYGY6fl53gSf/k+j35XI/37NhHE78DtiYljgDCnI4bcLI6o0QmpXntccAG1tJjA/5gcHPVeJ6yKNGqSh6Zd/KT6C0PbZPxtLaAkURmVj7UF+wPKif21fWKRuem7OldqCCJ0Hl+XTpBLXjb1YrrogKG+mJmHAh+6Fk8njBuvxyEzWZGZwjWqb/rFjOsb9R4QzsSi32AZwWiKZOQ7wQm1b3h6ASTuI0V0krQgfNYaprzMBIiWCC9Mt+9azx8omj9cfoQdeDsOJHuMUQvWeRhBR1zn5iYyK0H5Lujj/QSLPd2Lubv5QKtYvmDnIX5WzFj98dZOpx93N0gVGNNU0VdB50HiGk0mmGaEqJRMECcDezcZj5SY7CeTQO3J/g7Pp/AjrTtSj13v4+dZKym6OnnBCYvc/qa0Pn5+Q/dBtBCuLGUhio0eWD7UIqfrUVQh7OaF2MkIhc2zfbcDijSCZ56G8kR3vzzKCMYH5kGzEUJ2GZAUTfCYVCo6aLRQ2Jo3HLggoY1rla6cZ90VvNNTOI2PEBNk1Ke/LQZeXF5ht0lLsl8X9LnmiKFm0Z5qNIN585jUvPqNB7fB5qEyfcoZuYiwklhzhLfeXZFX3/bJgZG2xa/NZL8uAcOWe8dhUdvhgk3fIDHY6EM/BW28tFwYK9EAfeF9fcy4v3tqV3A7sZ5ZRNv5n4PiV2Skh4xEmTlxjis2tOrVDJY+U6V5Gq3CvGXiIq9IdtzibUuIYk+ocGepjLEw0LY5Ly+xo4A3nvyetp+nTzRIUdZ2RB6uFzbAVOgTVAZwSkA3H+DOf0w1LzrG0eWsX1i9YHLIABUzNxgFvpam/bxaKM8e90zfi4x34yhmwIKRX9K65MGd+oTlsgiqKOF4nAXp+YKEXUgSrVA66VcGcP7+mJTxR2v86u6vEiwEoAgRUQQgXnvSbUmMIvR7mFtUOsBcoVKLB9k4J4W8JetPwQBqQwZIqEDhu3AoXi4IIlOXgNb24mKww29cZMt8fB1FAjU7+N8l5IfjN1uMlZvn58lAwMgjoNnKIXe4cL1CkdlBreKV28E3nkHCSw11+CZVFKGG1oaGt/TqXQw4+Vcrp98fJcLfQD7Sf5J5i8QEcKGx76fOk3jK4ifMoNy72T0bRVtS5vO/aiTuS5TO5fl28HoQ/crCvuVF/mYze774eC8/Qwx6bqqT209A02Ax8J4BWjsp3qopzY/BCUFzjzTUWMNxnc7c2D8G0Zdmb2/6fxr8V2uc9xzSMewBg0FXu53k/ESDllGonx6IjKZ1bhsC+tEdYqb9U5RgB"
+          },
+          {
+            "type": "tool_use",
+            "id": "toolu_01PkniJfY8mnggS5DuS7Kms4",
+            "name": "check_availability",
+            "input": {
+              "date_from": "2026-12-03",
+              "date_to": "2026-12-04"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2750,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 295,
+          "output_tokens_details": {
+            "thinking_tokens": 211
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    },
+    {
+      "turn": 2,
+      "step": 1,
+      "kind": "agent",
+      "request_sha": "0f3a34a33fc7af4d",
+      "latency_ms": 2293,
+      "response": {
+        "model": "claude-haiku-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQSyAgKEAgUGAI4AUIIdGhpbmtpbmcSDLcHjuPMNvrZyLOPIhoMJuKY69Kl2F91AvSsIjC271DzZtAmj4cx+eVLg2MxXomN4lXofoTKYloGwdWainHJoKCy3jpc8v5UcVV9ClAq5Qf9O8+t2OCGrcCpZ42uDfVzvQiikUr+dv4Rd00Ijlg8c3xxqNkhAaXU6y8O6afsi/2xfJ/QaxB6JYC1Ue6IKZLQ1c7BRuaCfTEgAoiiwNY1U6d7bG/n3rClWskB8Ue9iFGFrd9Wi7+v7ddzM/k2tTbCl9Bd7tin3bvtysXJTqDhZEW4SFP0JYeXRlChU/yBD7HXAuPPUowi7hDz9aVsU6KIyv0E7hJt8njAehic4QNBLg+EMY+7XGtLvx97fOInVL0kQtrtZziWvIZxMp60yWf881ufnmE9uUDwKJXfdkC/ub+XMyd7rcJkmv+5TDljp054mSRnB6Hp8Sx1G8/UlGkvE+AAuO+MdHfXdAJSz0Y4mb6fb6vTzYMaqrVHknt8nt8IUztIIdDobT5bjjUt0+MxhFfGNlDOoY6m2JN04gpJE8lves9ZUIU+hIstA06fWQmAv7ZCVSFD5XtNtUsd2qWjT7AE/qlbATUKMQdUcydbe6ijnZbVE7tI7T6+XGkrk/GEYVwYYqKDE58ZpgP1xMatyiojcBV05onPhVUqW4fbiUKCfVtwF4D8icLevxGMpD65oh3X3WT1fivWDuczJCZMoF2qWu269b8T8joTA1w/wAgoV24WmX6tqDe/cYhvU5S9aTpfeUevTwO3OCj3NWG1R/jb48I6bfDjRvLTA4g7ElMFK3ZLx9XSMWzfdP6oR4TJsAjubHmwx+7TkbL/eXBckN222k/Nvwg+24GDv0OVtbRqNKXBs+baPMtRD44b0dMjgMR3bHZfO8yJ2AdzFMBz8kZm4uKfurzVGtsdCQhvbLJ3HRq8GXUCKKIetrZMsNb8JCLI1fCMXB2Jv/avdl+DNJdsrgvVJSxhk/+LyVz3GPhGzVGmISK/MhC7X/w5kWBwlEiR/3Sf3Fdf5kJ8KAPQaZAKb2M1PYu/QmM2dWVXmy7aHAG1OXff6p9KklZQrQ2KGLm+FNkc4ZAyLMtkcQRwXgO7e4egBf9PtFH4Tan/XYBwzvukkcnMyMX37oel1/oEHpiZvzIzF1AAeKAwsK9iqbU3Yc1tsJRymhI/g0tRcgCWa7PS6x2xSb2yaEOTcTTLfupY0y1QwB5jgEYB5jbVjoKDxx+4TKy2hKIWtl2Av8G4rEffvniSFVqSwbcuZH8AohyE65iDcyhSdUQeeCz/F4EE5M911bQB10iD8k2sAMBBNfV/VpQ4xxgGSELqSX7gb5usiBjRnU0/7JsQl674SQRK65bpyoz5J+St/Iy2ZWZacEWdxkjC6VM4R/droALu8TSMQQnhB2QF8Qtm7BU14rwSQHkZ/88lECdn5ENUTAiuz7J7GAE="
+          },
+          {
+            "type": "text",
+            "text": "{\"reply\":\"Thanks. Thursday has these arrival windows: Thu 3 Dec, 9-11am, 11am-1pm or 1-3pm. Which suits you? Also, what's your name?\",\"fields\":{\"job_type\":\"blocked kitchen sink\",\"suburb\":\"Coburg\",\"urgency\":\"this_week\",\"owner_or_tenant\":\"tenant\",\"preferred_time\":\"Thursday 3 Dec\"}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 3419,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 360,
+          "output_tokens_details": {
+            "thinking_tokens": 216
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    },
+    {
+      "turn": 3,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "9d37f31d68886e2c",
+      "latency_ms": 1021,
+      "response": {
+        "model": "claude-haiku-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_011XbJW9JWZrRh7yLLcsvMyA",
+            "name": "book_slot",
+            "input": {
+              "slot_start": "2026-12-03T09:00:00+11:00",
+              "slot_end": "2026-12-03T11:00:00+11:00"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 3394,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 105,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    },
+    {
+      "turn": 3,
+      "step": 1,
+      "kind": "agent",
+      "request_sha": "e9d75fd26a676002",
+      "latency_ms": 1288,
+      "response": {
+        "model": "claude-haiku-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"reply\":\"Booked: Thu 3 Dec, 9-11am, for your blocked kitchen sink in Coburg. The plumber will call before arriving. The call-out and first 30 minutes are $129 incl. GST; final price depends on what the plumber finds.\",\"fields\":{\"job_type\":\"blocked kitchen sink\",\"suburb\":\"Coburg\",\"preferred_time\":\"Thursday 3 Dec, 9-11am\",\"urgency\":\"this_week\",\"owner_or_tenant\":\"tenant\"}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 3579,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 171,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    }
+  ]
+}

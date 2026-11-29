@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "message_id": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+    },
+    "tenant_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"
+    },
+    "client_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,62}$"
+    },
+    "conversation_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "contact_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "direction": {
+      "type": "string",
+      "enum": [
+        "inbound",
+        "outbound"
+      ]
+    },
+    "channel": {
+      "type": "string",
+      "enum": [
+        "sms",
+        "email"
+      ]
+    },
+    "purpose": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "conversational",
+            "marketing",
+            "transactional",
+            "emergency"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "body": {
+      "type": "string"
+    },
+    "provider": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "ghl",
+            "twilio",
+            "smtp"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "provider_sid": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "business_key": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "segments": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "encoding": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "GSM-7",
+            "UCS-2"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "received",
+        "queued",
+        "sent",
+        "delivered",
+        "failed",
+        "blocked"
+      ]
+    },
+    "author": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "customer",
+            "agent",
+            "template",
+            "staff"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "dispatch_state": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "claimed",
+            "dispatching",
+            "retry_wait",
+            "accepted",
+            "rejected",
+            "failed",
+            "unknown"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "message_id",
+    "tenant_id",
+    "client_id",
+    "conversation_id",
+    "contact_id",
+    "direction",
+    "channel",
+    "purpose",
+    "body",
+    "provider",
+    "provider_sid",
+    "segments",
+    "encoding",
+    "status",
+    "author"
+  ]
+}

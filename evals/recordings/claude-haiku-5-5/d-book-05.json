@@ -1,0 +1,51 @@
+{
+  "case_id": "d-book-05",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-11-29T16:05:28.835Z",
+  "calls": [
+    {
+      "turn": 1,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "053e2c5469bf29ec",
+      "latency_ms": 3850,
+      "response": {
+        "model": "claude-haiku-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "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"
+          },
+          {
+            "type": "text",
+            "text": "{\"reply\": \"Whitening isn't on our price list. The dentist will talk through options and costs at a new patient consult ($99 incl. GST). Would you like to book one? Which days and times suit you?\", \"fields\": {}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2290,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 658,
+          "output_tokens_details": {
+            "thinking_tokens": 584
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    }
+  ]
+}

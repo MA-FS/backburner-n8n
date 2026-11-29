@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "type": {
+      "type": "string",
+      "const": "InboundMessage"
+    },
+    "locationId": {
+      "type": "string"
+    },
+    "contactId": {
+      "type": "string"
+    },
+    "conversationId": {
+      "type": "string"
+    },
+    "messageId": {
+      "type": "string"
+    },
+    "messageType": {
+      "type": "string"
+    },
+    "direction": {
+      "type": "string",
+      "const": "inbound"
+    },
+    "body": {
+      "type": "string"
+    },
+    "from": {
+      "type": "string"
+    },
+    "to": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "callStatus": {
+      "type": "string"
+    },
+    "callDuration": {
+      "type": "number"
+    },
+    "dateAdded": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "type",
+    "locationId",
+    "contactId",
+    "conversationId",
+    "messageId",
+    "messageType",
+    "direction",
+    "dateAdded"
+  ],
+  "additionalProperties": {}
+}

@@ -1,0 +1,51 @@
+{
+  "case_id": "d-book-05",
+  "model": "claude-sonnet-5-5",
+  "recorded_at": "2026-11-29T16:00:09.638Z",
+  "calls": [
+    {
+      "turn": 1,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "5ff3d03ec4262050",
+      "latency_ms": 4143,
+      "response": {
+        "model": "claude-sonnet-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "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"
+          },
+          {
+            "type": "text",
+            "text": "{\"reply\": \"Hi, I'm Quandong Street Dental's automated assistant. The dentist goes through whitening options and costs at a new patient consult ($99 incl. GST). Want me to book one? What days suit?\", \"fields\": {}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2290,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 512,
+          "output_tokens_details": {
+            "thinking_tokens": 430
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    }
+  ]
+}

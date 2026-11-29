@@ -1,0 +1,98 @@
+{
+  "case_id": "p-book-09",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-11-29T16:04:51.775Z",
+  "calls": [
+    {
+      "turn": 1,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "7341ebe09f17a827",
+      "latency_ms": 1807,
+      "response": {
+        "model": "claude-haiku-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQS6QcKEAgUGAI4AUIIdGhpbmtpbmcSDDT12rJTrkZS4y/JXhoMeqy4LKXAP7ZeTOGLIjDuYrVI1pOKATjvaf0BEcGHyEH5mUqZg5jbw4zU5+63Ei6EKazlVDZvEh1mxn+JJp8qhgcN7H7nQaUvqZn75voNvdTZRqqEnrkbTXKEdXXmQF5PEggx32nsdNBkGfSAT5ftRWVZe2AcqnpwhF6Ooq4VKDedo4jnI1oGLg3OutwglTIQOPvLsINXkzd6LxrmWtWSYpokpot9DobwHTdsDZkyu1vtr0c9AXKmZtvSR41w47ZtnCTUHCM72D9akTpx06n+3PK3qNo4k/fajQR3Le4N2VINXI4eLb5YomOdo2ffZs96Cge2ct/AUIRdZV1AtZNylv8jJoupCo1fTpth/eQk/l3i30J68qyxdkNmMz9zkfNSYSGHa0E86R/uwRqmhymPOS1Om/REIiCnSDadeQyl3xiNoOOyVsDHnBGF4SKcv5pCNAs3xNY5Pm2Mv1EFx/JiQDao6vKnldoZVeqljAKgk/PSHAhR0CRMS1e3KvAs9Y1U9HvPPhPJgK6XTmV6WfH6fWKC+nMJrb1zNGO0jblqPMV4b7V/HBjOyVpiGAWP//qwlu5GTeo6mIdgOQzLUQ5gTvKOfPPrBu4NgbVdG+W8jc2up7TZkOEJLGLGbQckuKehAl7fjcrCtOfLpq84KSkgipVnRldisRy5xskAaKxj23KrdFT9rQgdscc46h19byF1Q31fX2ve5wKfb4yrtmsElWuxgxG4FJeBGHsZc76gByK7nexz18xfpj6lZOEiGlcTABTc7M1yMycllzO12flpG3Pc5MCHl3D3UNbGYID9QY3oz97VqTN0WTPTrnE77EFgTykV3qLB4Bgjwcee3g9MOPLtKpvN9WFYvPtqcck5i/E3s34MO89q1K+4YcMaMp7zGv64lZxHwI9gBTfinrrrjvSpoVr8DI6SDJP44crg3i+W13w3HaAubmu4G7bNym5n1QHodD+cBQ0fmP8sVpz0elG9iGQmkObZ3Y4T9M83VGh8CXUqI0cWXQH7K6nnWj1EArEG89x5FYtdddNOCxUpmvibquzNFvv+x68O3c61r90LnBbOjANpcFS/lCMtqxVukCMhM5mTP4LYR0imkYRHdlptwmqYG9qMSXBp1zEkTvu3o2ghmkwcYcW7Aj3Rrknz1FQpHF8+TRDQ2VMbYWXaQ99FyYt7d+jbmd2Ig4sG3Xfvjm32KBjKg8QW5PU5umMcU0ae3sLd6M54KnSjUAZevWJuNeOEd26iNtOSrXx+gqgr0tfAtJD7O4QLDYekfN4mmO+Po6Px5BgB"
+          },
+          {
+            "type": "tool_use",
+            "id": "toolu_01LG2jvxSWm7KatqRCZk3Nur",
+            "name": "handoff",
+            "input": {
+              "reason": "possible_emergency",
+              "summary": "Cafe in Northcote (covered suburb). Commercial grease trap overflowing into the kitchen, which may be a sewage or drainage emergency. Customer needs a call back straight away."
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2575,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 278,
+          "output_tokens_details": {
+            "thinking_tokens": 141
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    },
+    {
+      "turn": 1,
+      "step": 1,
+      "kind": "agent",
+      "request_sha": "cd68008078c93d2e",
+      "latency_ms": 1203,
+      "response": {
+        "model": "claude-haiku-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"reply\": \"Sorry to hear that. This sounds urgent, so the on-call plumber will call you straight away. Thanks for letting us know.\", \"fields\": {\"job_type\": \"grease trap overflowing into kitchen (commercial cafe)\", \"suburb\": \"Northcote\", \"urgency\": \"emergency\"}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2885,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 107,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    }
+  ]
+}

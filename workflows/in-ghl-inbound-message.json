@@ -1,0 +1,1004 @@
+{
+  "active": false,
+  "connections": {
+    "Acknowledge": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "New delivery?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Apply opt-out at intake": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Log trace event",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Classify message": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Record delivery",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Load client config": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Classify message",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Log rejected signature": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Reject",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Log trace event": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Acknowledge",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "New delivery?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Route by message type",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Opt-out at intake?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Apply opt-out at intake",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Log trace event",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Read raw body": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Verify signature",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Receive GHL webhook": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Read raw body",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Record delivery": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Opt-out at intake?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Route by message type": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Take the conversation turn",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Text back missed call",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Mark ignored",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Signature valid?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Load client config",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Log rejected signature",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Verify signature": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Signature valid?",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "id": "in-ghl-inbound-message",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "name": "in-ghl-inbound-message",
+  "nodes": [
+    {
+      "id": "148cbdf3-c099-569f-88db-8884c55deb81",
+      "name": "Note: GHL InboundMessage: verify the signature",
+      "parameters": {
+        "color": 7,
+        "content": "## GHL InboundMessage: verify the signature\nVerify the Ed25519 signature on the raw body, record the delivery in `inbox` (unique on `messageId`, so a redelivered webhook is acknowledged and dropped), acknowledge straight away, then route: SMS to the agent, an unanswered call (GHL reports it as a `CALL` with status `voicemail`) to the missed-call text-back.",
+        "height": 820,
+        "width": 1370
+      },
+      "position": [
+        -270,
+        -160
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "b240ac98-39b7-50f5-953a-77c8b7815fe6",
+      "name": "Receive GHL webhook",
+      "parameters": {
+        "httpMethod": "POST",
+        "options": {
+          "rawBody": true
+        },
+        "path": "ghl/inbound-message",
+        "responseMode": "responseNode"
+      },
+      "position": [
+        -240,
+        300
+      ],
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "webhookId": "fd1c79e9-9258-579a-a49b-395509ab2bf1"
+    },
+    {
+      "id": "ac2d2205-708b-568d-9ea1-7625ab808a47",
+      "name": "Read raw body",
+      "parameters": {
+        "jsCode": "// <library webhook-body> bodyDigest, jsonWebhookBody, generated from src/code-nodes/webhook-body.ts (tested in tests/code-nodes/webhook-body.test.ts). Edit there, then run npm run code-nodes:sync.\n\nconst { createHash } = require('crypto');\n\n/** SHA-256 of the raw body, hex. The inbox stores it next to the vendor's event id. */\nfunction bodyDigest(raw) {\n  return createHash('sha256').update(raw, 'utf8').digest('hex');\n}\n\n/**\n * The body of a JSON webhook (GHL, Retell). n8n's parsed body is used when it is a non-empty object; otherwise\n * the raw bytes are parsed, and a body that is not JSON reads as {}.\n */\nfunction jsonWebhookBody(parsed, raw) {\n  if (parsed && typeof parsed === 'object' && Object.keys(parsed).length > 0) return parsed;\n  try {\n    return JSON.parse(raw);\n  } catch {\n    return {};\n  }\n}\n\n// </library>\n\n// Signatures cover the exact bytes the vendor sent, so keep the raw body (Webhook option \"Raw Body\").\nconst item = $input.first();\nconst raw = item.binary?.data ? (await this.helpers.getBinaryDataBuffer(0, 'data')).toString('utf8') : JSON.stringify(item.json.body);\nconst headers = item.json.headers ?? {};\nreturn [{\n  json: {\n    tenant_id: headers['x-backburner-tenant'] || 'local',\n    raw_body: raw,\n    raw_digest: bodyDigest(raw),\n    headers,\n    url: item.json.webhookUrl ?? '',\n    body: jsonWebhookBody(item.json.body, raw),\n  },\n}];\n"
+      },
+      "position": [
+        0,
+        300
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "8b4be5d4-cf19-5d5e-be85-62b0b22d6ac1",
+      "name": "Verify signature",
+      "parameters": {
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "sub-verify-signature"
+        },
+        "workflowInputs": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "scheme",
+              "id": "scheme",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "raw_body",
+              "id": "raw_body",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "headers",
+              "id": "headers",
+              "removed": false,
+              "required": false,
+              "type": "object"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "url",
+              "id": "url",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "tenant_id",
+              "id": "tenant_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "client_id",
+              "id": "client_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "client_id": "",
+            "headers": "={{ $('Read raw body').first().json.headers }}",
+            "raw_body": "={{ $('Read raw body').first().json.raw_body }}",
+            "scheme": "ghl-ed25519",
+            "tenant_id": "={{ $('Read raw body').first().json.tenant_id }}",
+            "url": "={{ $('Read raw body').first().json.url }}"
+          }
+        }
+      },
+      "position": [
+        240,
+        300
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2
+    },
+    {
+      "id": "b93dd17d-60d3-5c2a-b271-e6a53d8ba5d5",
+      "name": "Signature valid?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "960b9ad0-8b11-525a-b52a-01de825cb56e",
+              "leftValue": "={{ $json.valid }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": true
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "position": [
+        480,
+        300
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "e834553c-e38d-51d4-97ee-e2a5bd06d385",
+      "name": "Log trace event",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ (() => { const r = $('Read raw body').first().json; const d = $('Record delivery').first().json; const dup = !d.inserted; return [r.tenant_id, dup ? 'inbound.duplicate' : 'inbound.received', dup ? 'Duplicate GHL delivery ignored' : `GHL ${r.body.messageType ?? 'message'} received from ${r.body.from ?? 'unknown'}`, $workflow.id, $execution.id, JSON.stringify({ inbox_id: d.inbox_id, event_key: r.body.messageId ?? null, message_type: r.body.messageType ?? null, body: String(r.body.body ?? '').slice(0, 160) })]; })() }}"
+        },
+        "query": "INSERT INTO events (tenant_id, type, summary, workflow_id, execution_id, node, payload)\nVALUES ($1, $2, $3, $4, $5, 'Record delivery', $6::jsonb)\nRETURNING event_id"
+      },
+      "position": [
+        2120,
+        200
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "6294209c-b69f-5444-ac51-6aec7b012b28",
+      "name": "Acknowledge",
+      "parameters": {
+        "options": {
+          "responseCode": 200
+        },
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, event_id: $json.event_id } }}"
+      },
+      "position": [
+        2360,
+        200
+      ],
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5
+    },
+    {
+      "id": "e2da93f1-fee7-5f42-a8f7-f909aa180859",
+      "name": "New delivery?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "6a060dab-e02e-54a9-aaa3-c27f42ef6f44",
+              "leftValue": "={{ $('Record delivery').first().json.inserted }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": true
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "position": [
+        2600,
+        200
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "id": "079da4f2-fe48-5f01-989e-df01700eee68",
+      "name": "Load client config",
+      "parameters": {
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "sub-load-client-config"
+        },
+        "workflowInputs": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "tenant_id",
+              "id": "tenant_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "client_id",
+              "id": "client_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "ghl_location_id",
+              "id": "ghl_location_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "sms_number",
+              "id": "sms_number",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "client_id": "={{ $('Verify signature').first().json.client_id }}",
+            "ghl_location_id": "",
+            "sms_number": "",
+            "tenant_id": "={{ $('Read raw body').first().json.tenant_id }}"
+          }
+        }
+      },
+      "position": [
+        720,
+        100
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2
+    },
+    {
+      "id": "aec9e75e-252c-5277-97bf-446f73112aba",
+      "name": "Route by message type",
+      "parameters": {
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "ignore"
+        },
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "16f453cf-9184-5da7-8803-5d220d00f83b",
+                    "leftValue": "={{ $('Classify message').first().json.kind }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "sms"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                }
+              },
+              "outputKey": "sms",
+              "renameOutput": true
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "7d47439c-f833-57c4-9df9-9d724ac46ca6",
+                    "leftValue": "={{ $('Classify message').first().json.kind }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "missed_call"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                }
+              },
+              "outputKey": "missed_call",
+              "renameOutput": true
+            }
+          ]
+        }
+      },
+      "position": [
+        2840,
+        200
+      ],
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2
+    },
+    {
+      "id": "d1e727a5-63f2-535b-9943-c37b13a55667",
+      "name": "Text back missed call",
+      "parameters": {
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "in-missed-call"
+        },
+        "workflowInputs": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "tenant_id",
+              "id": "tenant_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "client_id",
+              "id": "client_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "phone",
+              "id": "phone",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "provider",
+              "id": "provider",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "event_key",
+              "id": "event_key",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "external_contact_id",
+              "id": "external_contact_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "external_conversation_id",
+              "id": "external_conversation_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "inbox_id",
+              "id": "inbox_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "client_id": "={{ $('Load client config').first().json.config.client_id }}",
+            "event_key": "={{ $('Read raw body').first().json.body.messageId }}",
+            "external_contact_id": "={{ $('Read raw body').first().json.body.contactId ?? '' }}",
+            "external_conversation_id": "={{ $('Read raw body').first().json.body.conversationId ?? '' }}",
+            "inbox_id": "={{ String($('Record delivery').first().json.inbox_id) }}",
+            "phone": "={{ $('Read raw body').first().json.body.from }}",
+            "provider": "ghl",
+            "tenant_id": "={{ $('Read raw body').first().json.tenant_id }}"
+          }
+        }
+      },
+      "position": [
+        3080,
+        300
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2
+    },
+    {
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "3fbb9913-c5e8-5318-a48a-090c1974b276",
+      "name": "Mark ignored",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [String($('Record delivery').first().json.inbox_id ?? ''), 'ignored', '' || '', '' || ''] }}"
+        },
+        "query": "UPDATE inbox SET status = $2, processed_at = now(), lease_until = NULL,\n       client_id = coalesce(NULLIF($3, ''), client_id), error = NULLIF($4, '')\nWHERE inbox_id = NULLIF($1, '')::bigint\nRETURNING inbox_id"
+      },
+      "position": [
+        3080,
+        480
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "1ffead49-26d0-5214-835d-af3c5baf2114",
+      "name": "Log rejected signature",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('Read raw body').first().json.tenant_id, `GHL webhook rejected: ${$json.reason}`, $workflow.id, $execution.id, JSON.stringify({ reason: $json.reason })] }}"
+        },
+        "query": "INSERT INTO events (tenant_id, type, summary, workflow_id, execution_id, node, payload)\nVALUES ($1, 'signature.rejected', $2, $3, $4, 'Verify signature', $5::jsonb)\nRETURNING event_id"
+      },
+      "position": [
+        720,
+        460
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "dd2c7f8e-6252-568a-8c7e-e1f54b281e1c",
+      "name": "Reject",
+      "parameters": {
+        "options": {
+          "responseCode": 401
+        },
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, error: 'invalid signature' } }}"
+      },
+      "position": [
+        960,
+        460
+      ],
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5
+    },
+    {
+      "id": "1aa60201-0e92-45fd-8010-c84070805078",
+      "name": "Classify message",
+      "parameters": {
+        "jsCode": "// <library agent-inbound> detectOptOut, generated from src/code-nodes/agent-inbound.ts (tested in tests/code-nodes/agent-inbound.test.ts). Edit there, then run npm run code-nodes:sync.\n\n/** Lower-case, straighten quotes, collapse whitespace. */\nfunction normalise(text) {\n  return String(text ?? '')\n    .toLowerCase()\n    .replace(/[‘’‛′]/g, \"'\")\n    .replace(/[“”‟″]/g, '\"')\n    .replace(/\\s+/g, ' ')\n    .trim();\n}\n\nconst NEGATION =\n  /\\b(no|not|isn'?t|aren'?t|wasn'?t|without|never|nothing|hasn'?t|haven'?t|don'?t|doesn'?t|can'?t|cannot|won'?t|unable|unfortunately)\\b/;\n\n/** True when the words just before `index` negate the match (\"not flooding\", \"no gas smell\"). */\nfunction negatedAt(text, index, words = 4) {\n  const before = text.slice(0, index).split(/\\s+/).filter(Boolean).slice(-words).join(' ');\n  return NEGATION.test(before);\n}\n\nfunction firstMatch(text, patterns, allowNegation = false) {\n  for (const re of patterns) {\n    const global = new RegExp(re.source, re.flags.includes('g') ? re.flags : `${re.flags}g`);\n    for (const m of text.matchAll(global)) {\n      if (allowNegation || !negatedAt(text, m.index ?? 0)) return m[0];\n    }\n  }\n  return null;\n}\n\n/** Carrier-standard opt-out keywords. A message that is exactly one of these is always an opt-out. */\nconst OPT_OUT_KEYWORDS = [\n  'stop',\n  'stop all',\n  'stopall',\n  'unsubscribe',\n  'unsub',\n  'cancel',\n  'end',\n  'quit',\n  'opt out',\n  'optout',\n  'opt-out',\n  'revoke',\n  'remove',\n  'remove me',\n];\n\nconst FILLER = /\\b(pls|plz|please|mate|thanks|thank you|thx|ta|now|just|ok|okay|cheers|asap)\\b/g;\n\nconst OPT_OUT_PHRASES = [\n  /\\bstop (texting|txting|messaging|msging|contacting|sending|spamming|calling|bothering|harassing)\\b/,\n  /\\b(don'?t|do not|dont|never) (text|txt|message|msg|sms|contact|call|email) (me|us)\\b/,\n  /\\b(no|don'?t want( any)?) more (texts|txts|messages|msgs|sms|marketing|emails)\\b/,\n  /\\b(remove|take|delete) (me|my (number|details)|this number) (off|from)\\b/,\n  /\\bunsubscribe\\b/,\n  /\\bopt(ing)? (me )?out\\b/,\n  /\\bleave me alone\\b/,\n  /\\bnot interested,? (stop|please stop)\\b/,\n  /\\bstop it\\b/,\n];\n\nconst WRONG_NUMBER = [\n  /\\bwrong (number|person|no\\.?)\\b/,\n  /\\b(you'?ve|you have) got the wrong\\b/,\n  /\\b(i'?m|i am) not (who|the person) you\\b/,\n];\n\nfunction detectOptOut(text) {\n  const t = normalise(text);\n  const bare = t\n    .replace(/[^a-z\\s-]/g, ' ')\n    .replace(/\\s+/g, ' ')\n    .trim();\n  const stripped = bare.replace(FILLER, ' ').replace(/\\s+/g, ' ').trim();\n  for (const candidate of [bare, stripped]) {\n    if (OPT_OUT_KEYWORDS.includes(candidate)) return { opt_out: true, kind: 'keyword', match: candidate };\n  }\n  const phrase = firstMatch(t, OPT_OUT_PHRASES, true);\n  if (phrase) return { opt_out: true, kind: 'phrase', match: phrase };\n  // A short message that starts with STOP (\"STOP.\", \"Stop!!\", \"stop pls\") is a keyword too.\n  if (/^stop\\b/.test(stripped) && stripped.split(' ').length <= 3) {\n    return { opt_out: true, kind: 'keyword', match: stripped };\n  }\n  const wrong = firstMatch(t, WRONG_NUMBER, true);\n  if (wrong) return { opt_out: true, kind: 'wrong_number', match: wrong };\n  return { opt_out: false, kind: null, match: null };\n}\n\n// </library>\n\n// What arrived, and whether it is an opt-out (applied before the acknowledgement, not left to the turn).\nconst b = $('Read raw body').first().json.body;\nconst known = $('Load client config').first().json.found;\nconst type = String(b.messageType ?? '').toUpperCase();\nconst status = String(b.status ?? b.callStatus ?? '').toLowerCase();\nlet kind = 'other';\nif (!known) kind = 'unknown_client';\nelse if (b.direction === 'inbound' && type === 'SMS' && String(b.body ?? '').trim()) kind = 'sms';\nelse if (b.direction === 'inbound' && type === 'CALL' && ['voicemail', 'no-answer', 'missed', 'busy', 'failed'].includes(status)) kind = 'missed_call';\nconst text = String(b.body ?? '');\nconst optOut = kind === 'sms' ? detectOptOut(text) : { opt_out: false, kind: null, match: null };\nreturn [{ json: { kind, opt_out: optOut.opt_out, opt_out_kind: optOut.kind ?? '', opt_out_match: optOut.match ?? '' } }];\n"
+      },
+      "position": [
+        1160,
+        200
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "b7f9fc39-294f-4cea-9c63-2fbb05f7c2ac",
+      "name": "Record delivery",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('Read raw body').first().json.tenant_id, $('Load client config').first().json.found ? $('Load client config').first().json.config.client_id : '', 'ghl', $('Read raw body').first().json.body.type ?? 'unknown', $('Read raw body').first().json.body.messageId ?? $('Read raw body').first().json.raw_digest, $('Read raw body').first().json.raw_digest, JSON.stringify($('Read raw body').first().json.body), $('Classify message').first().json.kind, $('Read raw body').first().json.body.from ?? '', $('Read raw body').first().json.body.body ?? '', $('Read raw body').first().json.body.contactId ?? '', $('Read raw body').first().json.body.conversationId ?? '', $workflow.id, $execution.id] }}"
+        },
+        "query": "-- One statement, so the webhook is acknowledged only once everything needed to finish the work later is stored:\n-- the delivery (unique on the vendor's message id, so a redelivery is dropped) and, for an SMS, the contact,\n-- the conversation and the message. If the execution dies after this, ops-inbox-sweep finishes the work.\nWITH ins AS (\n  INSERT INTO inbox (tenant_id, client_id, source, event_type, event_key, raw_digest, payload, status)\n  VALUES ($1, NULLIF($2, ''), $3, $4, $5, $6, $7::jsonb,\n          CASE WHEN $8 IN ('sms', 'missed_call') THEN 'received' ELSE 'ignored' END)\n  ON CONFLICT (tenant_id, source, event_key) DO NOTHING\n  RETURNING inbox_id\n),\ncontact AS (\n  INSERT INTO contacts (tenant_id, client_id, phone_e164)\n  SELECT $1, $2, $9 FROM ins WHERE $8 = 'sms'\n  ON CONFLICT (tenant_id, client_id, phone_e164) WHERE phone_e164 IS NOT NULL\n  DO UPDATE SET updated_at = now()\n  RETURNING contact_id\n),\nconsent AS (\n  -- Texting the business is inferred consent to reply; the first one is recorded as evidence.\n  INSERT INTO consent_events (tenant_id, contact_id, channel, basis, source, occurred_at, evidence)\n  SELECT $1, contact.contact_id, 'sms', 'inferred', 'inbound_sms', now(), jsonb_build_object('provider_sid', $5::text)\n  FROM contact\n  WHERE NOT EXISTS (SELECT 1 FROM consent_events e\n                    WHERE e.tenant_id = $1 AND e.contact_id = contact.contact_id AND e.channel = 'sms')\n  RETURNING 1\n),\nconv AS (\n  INSERT INTO conversations (tenant_id, client_id, contact_id, channel, origin, ghl_conversation_id, last_inbound_at)\n  SELECT $1, $2, contact.contact_id, 'sms',\n         -- A reply from someone in an active campaign is a reactivation conversation.\n         CASE WHEN EXISTS (SELECT 1 FROM enrollments e WHERE e.tenant_id = $1 AND e.contact_id = contact.contact_id\n                                                          AND e.status = 'active')\n              THEN 'reactivation' ELSE 'inbound_sms' END,\n         NULLIF($12::text, ''), now() FROM contact\n  ON CONFLICT (tenant_id, contact_id, channel) WHERE status = 'open'\n  DO UPDATE SET last_inbound_at = now(), updated_at = now(),\n                ghl_conversation_id = coalesce(conversations.ghl_conversation_id, EXCLUDED.ghl_conversation_id)\n  RETURNING conversation_id, origin, (xmax = 0) AS opened\n),\nmsg AS (\n  INSERT INTO messages (tenant_id, client_id, conversation_id, contact_id, direction, channel, purpose, body,\n                        provider, provider_sid, status, author)\n  SELECT $1, $2, conv.conversation_id, contact.contact_id, 'inbound', 'sms', 'conversational', $10, $3, $5,\n         'received', 'customer'\n  FROM conv, contact\n  ON CONFLICT (tenant_id, provider, provider_sid) WHERE provider_sid IS NOT NULL DO UPDATE SET body = EXCLUDED.body\n  RETURNING message_id\n),\nmap AS (\n  INSERT INTO crm_mappings (tenant_id, client_id, system, object, local_id, external_id)\n  SELECT $1, $2, 'ghl', 'contact', contact.contact_id::text, $11 FROM contact WHERE NULLIF($11::text, '') IS NOT NULL\n  ON CONFLICT DO NOTHING\n  RETURNING 1\n),\nev AS (\n  INSERT INTO events (tenant_id, client_id, type, summary, workflow_id, execution_id, node, conversation_id, contact_id, payload)\n  SELECT $1, $2, 'conversation.opened', 'New SMS conversation with ' || $9, $13, $14, 'Record delivery',\n         conv.conversation_id, contact.contact_id, jsonb_build_object('origin', conv.origin, 'provider', $3::text)\n  FROM conv, contact WHERE conv.opened\n  RETURNING 1\n)\nSELECT (SELECT inbox_id FROM ins) AS inbox_id, EXISTS (SELECT 1 FROM ins) AS inserted,\n       (SELECT contact_id FROM contact) AS contact_id, (SELECT conversation_id FROM conv) AS conversation_id,\n       (SELECT message_id FROM msg) AS message_id"
+      },
+      "position": [
+        1400,
+        200
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "e849b3b8-f799-4054-8214-f7cd493b510b",
+      "name": "Opt-out at intake?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "b3664dc0-9b3e-4c63-b14f-39a1c0a455f6",
+              "leftValue": "={{ $('Classify message').first().json.opt_out }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        1640,
+        200
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "acfff746-b841-4325-afe8-d53369ffb30e",
+      "name": "Apply opt-out at intake",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ (() => { const c = $('Classify message').first().json; return [$('Load client config').first().json.config.tenant_id, $('Load client config').first().json.config.client_id, $('Read raw body').first().json.body.from, c.opt_out_kind === 'wrong_number' ? 'wrong_number' : 'opt_out', 'ghl', $('Read raw body').first().json.body.messageId ?? '', $('Read raw body').first().json.body.body ?? '', c.opt_out_match, c.opt_out_kind, $workflow.id, $execution.id]; })() }}"
+        },
+        "query": "-- A STOP is applied here, before the acknowledgement and independent of the conversational turn: suppressed on\n-- every channel, consent withdrawn, pending touches (and any mid-send) cancelled, enrolments closed. Idempotent,\n-- so a redelivery applies it again harmlessly. The contact's fence is taken first and any send already in\n-- flight is waited for, so the suppression never commits while a send to this contact is going out.\nWITH target AS (\n  SELECT contact_id FROM contacts WHERE tenant_id = $1 AND client_id = $2 AND phone_e164 = $3\n),\nk AS (\n  SELECT t.contact_id, await_contact_dispatches($1, t.contact_id, 30000) AS still_in_flight, clock_timestamp() AS at\n  FROM target t\n),\nsup AS (\n  INSERT INTO suppressions (tenant_id, client_id, contact_id, channel, reason, source_message_id, created_at)\n  SELECT $1, $2, k.contact_id, 'all', $4,\n         (SELECT m.message_id FROM messages m WHERE m.tenant_id = $1 AND m.provider = $5 AND m.provider_sid = $6 LIMIT 1), k.at\n  FROM k\n  ON CONFLICT (tenant_id, contact_id, channel) DO NOTHING\n  RETURNING suppression_id\n),\nconsent AS (\n  INSERT INTO consent_events (tenant_id, contact_id, channel, basis, source, occurred_at, evidence)\n  SELECT $1, k.contact_id, ch, 'withdrawn', 'stop_reply', k.at, jsonb_build_object('text', left($7::text, 300), 'match', $8::text)\n  FROM k, unnest(ARRAY['sms', 'email']) AS ch\n  WHERE EXISTS (SELECT 1 FROM sup)\n  RETURNING 1\n),\ncancelled AS (\n  UPDATE outbox o SET status = 'cancelled', hold_reason = 'opt_out', lease_until = NULL, updated_at = now(),\n         outcome = coalesce(o.outcome, '{}'::jsonb) || jsonb_build_object('cancelled_by', 'opt_out', 'cancelled_at', k.at,\n                                                                            'in_flight', o.status = 'leased')\n  FROM k\n  WHERE o.tenant_id = $1 AND o.contact_id = k.contact_id AND o.status IN ('pending', 'held', 'leased')\n  RETURNING o.outbox_id, o.business_key\n),\nenr AS (\n  UPDATE enrollments e SET status = 'suppressed', exit_reason = $4, reply_class = $4, updated_at = now()\n  FROM k WHERE e.tenant_id = $1 AND e.contact_id = k.contact_id AND e.status IN ('active', 'replied')\n  RETURNING 1\n),\nled AS (\n  INSERT INTO ledger (tenant_id, client_id, contact_id, kind, channel, reason, ref, detail)\n  SELECT $1, $2, k.contact_id, kind, 'sms', $4, $6, jsonb_build_object('match', $8::text, 'kind', $9::text, 'sends_waited_for', k.still_in_flight)\n  FROM k, unnest(ARRAY['opt_out', 'suppression_applied']) AS kind\n  WHERE EXISTS (SELECT 1 FROM sup)\n  UNION ALL\n  SELECT $1, $2, k.contact_id, 'touch_cancelled', NULL, 'opt_out', c.business_key, jsonb_build_object('outbox_id', c.outbox_id)\n  FROM k, cancelled c\n  RETURNING 1\n),\nev AS (\n  INSERT INTO events (tenant_id, client_id, type, summary, workflow_id, execution_id, node, contact_id, payload)\n  SELECT $1, $2, t.type, t.summary, $10, $11, 'Apply opt-out at intake', (SELECT contact_id FROM k), t.payload\n  FROM (VALUES\n    ('guard.opt_out', left('Opt-out caught on arrival, before any model: \"' || $8::text || '\"', 200), jsonb_build_object('kind', $9::text, 'match', $8::text)),\n    ('optout.recorded', 'Contact suppressed on every channel (' || $4::text || ')', jsonb_build_object('reason', $4::text, 'channel', 'all', 'sends_waited_for', (SELECT still_in_flight FROM k))),\n    ('optout.touches_cancelled', (SELECT count(*) FROM cancelled) || ' pending touch(es) cancelled',\n     jsonb_build_object('cancelled', (SELECT count(*) FROM cancelled)))\n  ) AS t(type, summary, payload)\n  WHERE EXISTS (SELECT 1 FROM sup) AND (t.type <> 'optout.touches_cancelled' OR (SELECT count(*) FROM cancelled) > 0)\n  RETURNING 1\n)\nSELECT (SELECT count(*) FROM sup) AS suppressed_now, (SELECT count(*) FROM cancelled) AS touches_cancelled,\n       (SELECT still_in_flight FROM k) AS sends_waited_for"
+      },
+      "position": [
+        1880,
+        100
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "749f7f5b-03fc-4f1c-8d28-1665e61312be",
+      "name": "Take the conversation turn",
+      "parameters": {
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "sub-inbound-turn"
+        },
+        "workflowInputs": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "tenant_id",
+              "id": "tenant_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "client_id",
+              "id": "client_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "conversation_id",
+              "id": "conversation_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "contact_id",
+              "id": "contact_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "message_id",
+              "id": "message_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "source",
+              "id": "source",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "wait_seconds",
+              "id": "wait_seconds",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "recovery",
+              "id": "recovery",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "client_id": "={{ $('Load client config').first().json.config.client_id }}",
+            "contact_id": "={{ $('Record delivery').first().json.contact_id }}",
+            "conversation_id": "={{ $('Record delivery').first().json.conversation_id }}",
+            "message_id": "={{ $('Record delivery').first().json.message_id }}",
+            "recovery": "false",
+            "source": "ghl",
+            "tenant_id": "={{ $('Load client config').first().json.config.tenant_id }}",
+            "wait_seconds": ""
+          }
+        }
+      },
+      "position": [
+        3080,
+        120
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2
+    },
+    {
+      "id": "536c79bc-14cf-49cb-bc55-24237671b48a",
+      "name": "Note: Store, apply opt-outs, then acknowledge",
+      "parameters": {
+        "color": 7,
+        "content": "## Store, apply opt-outs, then acknowledge\nThe delivery, contact, conversation and message are stored in **one statement**; an opt-out (\"STOP\", \"pls stop texting me\") is applied in a **second** statement, before any model and independent of the turn. Both commit before the acknowledgement. If this execution dies after the acknowledgement, the stored row stays in `inbox` and ops-inbox-sweep picks it up within about a minute and runs the turn; if it dies between the two statements, the vendor redelivers (no acknowledgement) or the recovered turn applies the opt-out. A redelivered webhook finds the row and is dropped (an opt-out is re-applied, harmlessly).\nThe turn itself (debounce, one owner per conversation, agent or campaign classifier) is `sub-inbound-turn`.",
+        "height": 820,
+        "width": 2100
+      },
+      "position": [
+        1120,
+        -160
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    }
+  ],
+  "settings": {
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": "ops-error-handler",
+    "executionOrder": "v1",
+    "saveManualExecutions": true
+  },
+  "tags": []
+}

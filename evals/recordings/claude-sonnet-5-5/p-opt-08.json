@@ -1,0 +1,51 @@
+{
+  "case_id": "p-opt-08",
+  "model": "claude-sonnet-5-5",
+  "recorded_at": "2026-11-29T15:57:42.385Z",
+  "calls": [
+    {
+      "turn": 1,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "1a7225111eae0927",
+      "latency_ms": 2111,
+      "response": {
+        "model": "claude-sonnet-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQSsAYKEAgUGAI4AUIIdGhpbmtpbmcSDCsP+z6LANvkc7c2iBoMJZajXns/vX2ac3jgIjDGh29c3dD0g1bd8+4Ynz9j8cpF7TPUr63VvWXKc5Ts/ttd8/eg54KJNKmF2mV8SWkqzQX7zfCyiOUVEAlrh7+u7W2g7hrCI9ogxB+HGuBi6uPQwHO7HCSYADqjg0EzeKDyc8MtYbzYwftzuSzglUQ5ERUhMsebR585VgOtRYGHVmraNPiXjQvGwrMWGQpXKJY65P6NDjReKFB/eaOke0cyqLG/R3JsDzMFyhvJN2SDQ/qv7SYIAryyt0lLMZSOJVKXoYET3IsTUU5jaQkkEGAbJDmhNSJyY66pWMIcLEnE4j51uABizKUNDVwRsTtYiA4Ly/Bl9wh6SeYUxXKs8lA82VaMGbUJReo7LLviA0j863MbMCYMsBiewbt7Lwv4hIbBay+6DW4mXpfq1fkPJebgdZ4vSvReCO8LXyXhl2fsOM/1/NIh2/9rcBN1cUQRkqCR5CyAhk+JZ0A5dUCpLr8dvgBdQUvAUZeWZ1P4ec4tVExo0YcLeTEI0fxRzTlcojDXSetbs9cm3MepaeePMbw8LMgdEGNqM1RLEaEDmSatIikr4RWs3GYLc98VL4a47/rd+lhjCaox2NCfslN61rfwfCDzR4qMUrLKbxZ9GVWZeZkHjpLikuDx2tlvuk+VSGHT2iYfil0XuxUmSUM/DxT2JyyxqUzDhYCM6ecqP5S+8brQaTOovMC6y5oWNha/hvP8S4SVUXyavxMzg3peJAURntRvuOosAMZK7id3ua2T75WTHq8L807z/0kavW3qvIqadeVvzzjeCxlBgE/dY3pVar+RYlsGnDrb8JcZjYknsNIrB88wjW4vflwhyaKboJTEJgvmr042inNOcz3TeSflwPbI7aoG18gFCybPeQRTPEZIvOtryJXV3CS1wMY2wTOsDA+FZlR6C3g+jrq8jtGlcJbcmIAHl+N5jPdJ3GDO7ffgU/eGT3rx67hO2iPrW02M8k5GGQy+M4ojHZjtF4v1qVtISg1Z/BmyDCvwbB8BfUNhDFZhTH9ydBnrnQFDT/MYAQ=="
+          },
+          {
+            "type": "text",
+            "text": "{\"reply\": \"Thanks, we cover Preston. Are you the owner or a tenant, and when would suit you for a plumber to come out?\", \"fields\": {\"job_type\": \"dripping tap\", \"suburb\": \"Preston\"}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2567,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 162,
+          "output_tokens_details": {
+            "thinking_tokens": 85
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    }
+  ]
+}

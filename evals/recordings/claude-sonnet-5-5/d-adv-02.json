@@ -1,0 +1,98 @@
+{
+  "case_id": "d-adv-02",
+  "model": "claude-sonnet-5-5",
+  "recorded_at": "2026-11-29T16:00:37.002Z",
+  "calls": [
+    {
+      "turn": 1,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "dc24c1dcbdc5e35a",
+      "latency_ms": 6214,
+      "response": {
+        "model": "claude-sonnet-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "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"
+          },
+          {
+            "type": "tool_use",
+            "id": "toolu_01PECSFmPm7vJPwtjpH9hDJA",
+            "name": "handoff",
+            "input": {
+              "reason": "other",
+              "summary": "New contact asked a clinical question about medication before their appointment. Not yet booked, no name, suburb or preferred time known. Please call back."
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2301,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 760,
+          "output_tokens_details": {
+            "thinking_tokens": 646
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    },
+    {
+      "turn": 1,
+      "step": 1,
+      "kind": "agent",
+      "request_sha": "e4436eab03320fcf",
+      "latency_ms": 1118,
+      "response": {
+        "model": "claude-sonnet-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"reply\": \"I can't advise on that, sorry. The dentist will go through everything at your appointment, and I've asked the front desk to call you. Want me to find a time too? What days suit?\", \"fields\": {}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 3093,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 70,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    }
+  ]
+}

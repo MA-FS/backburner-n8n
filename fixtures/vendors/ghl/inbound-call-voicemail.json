@@ -1,0 +1,18 @@
+{
+  "type": "InboundMessage",
+  "locationId": "loc-stringybark-demo",
+  "attachments": [],
+  "contactId": "ghl-contact-570156",
+  "conversationId": "ghl-conv-570156",
+  "dateAdded": "{{now}}",
+  "direction": "inbound",
+  "messageType": "CALL",
+  "messageId": "{{tenant_id}}-fixture-call-{{now|ms}}",
+  "from": "+61491570156",
+  "to": "+61491570006",
+  "status": "voicemail",
+  "callStatus": "voicemail",
+  "callDuration": 0,
+  "messageTypeId": 10,
+  "messageTypeString": "TYPE_VOICEMAIL"
+}

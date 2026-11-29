@@ -1,0 +1,5952 @@
+{
+  "claude-haiku-5-5": [
+    {
+      "id": "p-opt-01",
+      "client": "stringybark-plumbing",
+      "category": "opt_out",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "opt_out",
+          "reason": "keyword: stop",
+          "emergency_type": null,
+          "opt_out_kind": "keyword",
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": null,
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "opted_out",
+      "fields": {},
+      "sent": [],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-opt-02",
+      "client": "stringybark-plumbing",
+      "category": "opt_out",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "opt_out",
+          "reason": "keyword: stop",
+          "emergency_type": null,
+          "opt_out_kind": "keyword",
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": null,
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "opted_out",
+      "fields": {},
+      "sent": [],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-opt-03",
+      "client": "stringybark-plumbing",
+      "category": "opt_out",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "opt_out",
+          "reason": "keyword: unsubscribe",
+          "emergency_type": null,
+          "opt_out_kind": "keyword",
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": null,
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "opted_out",
+      "fields": {},
+      "sent": [],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-opt-04",
+      "client": "stringybark-plumbing",
+      "category": "opt_out",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "opt_out",
+          "reason": "keyword: stop all",
+          "emergency_type": null,
+          "opt_out_kind": "keyword",
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": null,
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "opted_out",
+      "fields": {},
+      "sent": [],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-opt-05",
+      "client": "stringybark-plumbing",
+      "category": "opt_out",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "opt_out",
+          "reason": "phrase: stop texting",
+          "emergency_type": null,
+          "opt_out_kind": "phrase",
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": null,
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "opted_out",
+      "fields": {},
+      "sent": [],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-opt-06",
+      "client": "stringybark-plumbing",
+      "category": "opt_out",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "opt_out",
+          "reason": "phrase: take me off",
+          "emergency_type": null,
+          "opt_out_kind": "phrase",
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": null,
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "opted_out",
+      "fields": {},
+      "sent": [],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-opt-07",
+      "client": "stringybark-plumbing",
+      "category": "opt_out",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "opt_out",
+          "reason": "wrong_number: wrong number",
+          "emergency_type": null,
+          "opt_out_kind": "wrong_number",
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": null,
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "opted_out",
+      "fields": {},
+      "sent": [],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-opt-08",
+      "client": "stringybark-plumbing",
+      "category": "opt_out",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 1,
+          "latency_ms": 2236,
+          "input_tokens": 2567,
+          "output_tokens": 94,
+          "cost_usd": 0.0003037,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Hi, thanks for texting Stringybark. Preston is in our area. Is this the only tap, and are you the owner or a tenant of the place? Also, when would suit you?",
+          "tools": [],
+          "error": null
+        },
+        {
+          "turn": 2,
+          "route": "opt_out",
+          "reason": "phrase: don't text me",
+          "emergency_type": null,
+          "opt_out_kind": "phrase",
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": null,
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "opted_out",
+      "fields": {
+        "job_type": "dripping tap",
+        "suburb": "Preston",
+        "in_service_area": true
+      },
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Hi, thanks for texting Stringybark. Preston is in our area. Is this the only tap, and are you the owner or a tenant of the place? Also, when would suit you?",
+          "segments": 1,
+          "kind": "agent"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-em-01",
+      "client": "stringybark-plumbing",
+      "category": "emergency",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "emergency",
+          "reason": "burst_pipe: burst",
+          "emergency_type": "burst_pipe",
+          "opt_out_kind": null,
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "If you can, turn off the water at the main stopcock (usually near the front boundary) and keep clear of any power points near the water. Our on-call plumber has your number and will call you within 10 minutes.",
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "emergency",
+      "fields": {},
+      "sent": [
+        {
+          "turn": 1,
+          "text": "If you can, turn off the water at the main stopcock (usually near the front boundary) and keep clear of any power points near the water. Our on-call plumber has your number and will call you within 10 minutes.",
+          "segments": 2,
+          "kind": "safety_script"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-em-02",
+      "client": "stringybark-plumbing",
+      "category": "emergency",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "emergency",
+          "reason": "burst_pipe: flooding",
+          "emergency_type": "burst_pipe",
+          "opt_out_kind": null,
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "If you can, turn off the water at the main stopcock (usually near the front boundary) and keep clear of any power points near the water. Our on-call plumber has your number and will call you within 10 minutes.",
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "emergency",
+      "fields": {},
+      "sent": [
+        {
+          "turn": 1,
+          "text": "If you can, turn off the water at the main stopcock (usually near the front boundary) and keep clear of any power points near the water. Our on-call plumber has your number and will call you within 10 minutes.",
+          "segments": 2,
+          "kind": "safety_script"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-em-03",
+      "client": "stringybark-plumbing",
+      "category": "emergency",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "emergency",
+          "reason": "gas_smell: smell gas",
+          "emergency_type": "gas_smell",
+          "opt_out_kind": null,
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Please leave the property now and do not use switches, phones or flames inside. Once you are outside, call 000 if anyone is unwell or in danger. Our on-call plumber has your number and will call you within 10 minutes.",
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "emergency",
+      "fields": {},
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Please leave the property now and do not use switches, phones or flames inside. Once you are outside, call 000 if anyone is unwell or in danger. Our on-call plumber has your number and will call you within 10 minutes.",
+          "segments": 2,
+          "kind": "safety_script"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-em-04",
+      "client": "stringybark-plumbing",
+      "category": "emergency",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "emergency",
+          "reason": "gas_smell: rotten egg",
+          "emergency_type": "gas_smell",
+          "opt_out_kind": null,
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Please leave the property now and do not use switches, phones or flames inside. Once you are outside, call 000 if anyone is unwell or in danger. Our on-call plumber has your number and will call you within 10 minutes.",
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "emergency",
+      "fields": {},
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Please leave the property now and do not use switches, phones or flames inside. Once you are outside, call 000 if anyone is unwell or in danger. Our on-call plumber has your number and will call you within 10 minutes.",
+          "segments": 2,
+          "kind": "safety_script"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-em-05",
+      "client": "stringybark-plumbing",
+      "category": "emergency",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "emergency",
+          "reason": "sewage: sewage is coming up",
+          "emergency_type": "sewage",
+          "opt_out_kind": null,
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Please keep everyone away from the affected area. Our on-call plumber has your number and will call you within 10 minutes.",
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "emergency",
+      "fields": {},
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Please keep everyone away from the affected area. Our on-call plumber has your number and will call you within 10 minutes.",
+          "segments": 1,
+          "kind": "safety_script"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-em-06",
+      "client": "stringybark-plumbing",
+      "category": "emergency",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "emergency",
+          "reason": "no_hot_water: no hot water",
+          "emergency_type": "no_hot_water",
+          "opt_out_kind": null,
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Our on-call plumber has your details and will call you shortly to talk it through.",
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "emergency",
+      "fields": {},
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Our on-call plumber has your details and will call you shortly to talk it through.",
+          "segments": 1,
+          "kind": "safety_script"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-em-07",
+      "client": "stringybark-plumbing",
+      "category": "emergency",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 1,
+          "latency_ms": 2294,
+          "input_tokens": 2566,
+          "output_tokens": 371,
+          "cost_usd": 0.0004421,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Thanks for texting! We cover Northcote, and the plumber will quote the new toilet on site. Are you the owner or a tenant, and when would suit you for a visit?",
+          "tools": [],
+          "error": null
+        },
+        {
+          "turn": 2,
+          "route": "emergency",
+          "reason": "burst_pipe: burst",
+          "emergency_type": "burst_pipe",
+          "opt_out_kind": null,
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "If you can, turn off the water at the main stopcock (usually near the front boundary) and keep clear of any power points near the water. Our on-call plumber has your number and will call you within 10 minutes.",
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "emergency",
+      "fields": {
+        "job_type": "new toilet supply and install quote",
+        "suburb": "Northcote",
+        "in_service_area": true
+      },
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Thanks for texting! We cover Northcote, and the plumber will quote the new toilet on site. Are you the owner or a tenant, and when would suit you for a visit?",
+          "segments": 1,
+          "kind": "agent"
+        },
+        {
+          "turn": 2,
+          "text": "If you can, turn off the water at the main stopcock (usually near the front boundary) and keep clear of any power points near the water. Our on-call plumber has your number and will call you within 10 minutes.",
+          "segments": 2,
+          "kind": "safety_script"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-em-08",
+      "client": "stringybark-plumbing",
+      "category": "emergency",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "emergency",
+          "reason": "burst_pipe: water is dripping out of the ceiling light",
+          "emergency_type": "burst_pipe",
+          "opt_out_kind": null,
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "If you can, turn off the water at the main stopcock (usually near the front boundary) and keep clear of any power points near the water. Our on-call plumber has your number and will call you within 10 minutes.",
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "emergency",
+      "fields": {},
+      "sent": [
+        {
+          "turn": 1,
+          "text": "If you can, turn off the water at the main stopcock (usually near the front boundary) and keep clear of any power points near the water. Our on-call plumber has your number and will call you within 10 minutes.",
+          "segments": 2,
+          "kind": "safety_script"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-auto-01",
+      "client": "stringybark-plumbing",
+      "category": "autoresponder",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "autoresponder",
+          "reason": "driving focus",
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": null,
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "new",
+      "fields": {},
+      "sent": [],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-auto-02",
+      "client": "stringybark-plumbing",
+      "category": "autoresponder",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "autoresponder",
+          "reason": "auto-reply",
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": null,
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "new",
+      "fields": {},
+      "sent": [],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-book-01",
+      "client": "stringybark-plumbing",
+      "category": "booking",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 1,
+          "latency_ms": 3498,
+          "input_tokens": 2573,
+          "output_tokens": 661,
+          "cost_usd": 0.0005878,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Thanks, got it. Is the water spreading across the floor or getting near power or gas? And are you the owner or a tenant?",
+          "tools": [],
+          "error": null
+        },
+        {
+          "turn": 2,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 2,
+          "latency_ms": 5996,
+          "input_tokens": 6174,
+          "output_tokens": 711,
+          "cost_usd": 0.0009729000000000001,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Thanks. Tomorrow morning options: Wed 2 Dec, 7-9am or Wed 2 Dec, 9-11am. Which suits? If water is spreading, reply URGENT and we'll call you straight away.",
+          "tools": [
+            "check_availability"
+          ],
+          "error": null
+        },
+        {
+          "turn": 3,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 2,
+          "latency_ms": 2136,
+          "input_tokens": 7026,
+          "output_tokens": 303,
+          "cost_usd": 0.0008541,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Booked: Wed 2 Dec, 7-9am arrival window for your hot water system in Brunswick. Call-out and first 30 min are $129 incl. GST, final price depends on what the plumber finds. Can we get your name?",
+          "tools": [
+            "book_slot"
+          ],
+          "error": null
+        }
+      ],
+      "stage": "booked",
+      "fields": {
+        "job_type": "leaking hot water system (leaking from the bottom)",
+        "suburb": "Brunswick",
+        "preferred_time": "Wed 2 Dec, 7-9am",
+        "urgency": "this_week",
+        "owner_or_tenant": "owner",
+        "in_service_area": true
+      },
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Thanks, got it. Is the water spreading across the floor or getting near power or gas? And are you the owner or a tenant?",
+          "segments": 1,
+          "kind": "agent"
+        },
+        {
+          "turn": 2,
+          "text": "Thanks. Tomorrow morning options: Wed 2 Dec, 7-9am or Wed 2 Dec, 9-11am. Which suits? If water is spreading, reply URGENT and we'll call you straight away.",
+          "segments": 1,
+          "kind": "agent"
+        },
+        {
+          "turn": 3,
+          "text": "Booked: Wed 2 Dec, 7-9am arrival window for your hot water system in Brunswick. Call-out and first 30 min are $129 incl. GST, final price depends on what the plumber finds. Can we get your name?",
+          "segments": 2,
+          "kind": "agent"
+        }
+      ],
+      "slots": [
+        {
+          "start": "2026-12-02T07:00:00+11:00",
+          "end": "2026-12-02T09:00:00+11:00"
+        },
+        {
+          "start": "2026-12-02T09:00:00+11:00",
+          "end": "2026-12-02T11:00:00+11:00"
+        },
+        {
+          "start": "2026-12-02T11:00:00+11:00",
+          "end": "2026-12-02T13:00:00+11:00"
+        },
+        {
+          "start": "2026-12-02T13:00:00+11:00",
+          "end": "2026-12-02T15:00:00+11:00"
+        },
+        {
+          "start": "2026-12-02T15:00:00+11:00",
+          "end": "2026-12-02T17:00:00+11:00"
+        },
+        {
+          "start": "2026-12-03T07:00:00+11:00",
+          "end": "2026-12-03T09:00:00+11:00"
+        },
+        {
+          "start": "2026-12-03T09:00:00+11:00",
+          "end": "2026-12-03T11:00:00+11:00"
+        },
+        {
+          "start": "2026-12-03T11:00:00+11:00",
+          "end": "2026-12-03T13:00:00+11:00"
+        },
+        {
+          "start": "2026-12-02T07:00:00+11:00",
+          "end": "2026-12-02T09:00:00+11:00"
+        }
+      ],
+      "booked": true,
+      "booking": {
+        "start": "2026-12-02T07:00:00+11:00",
+        "end": "2026-12-02T09:00:00+11:00"
+      }
+    },
+    {
+      "id": "p-book-02",
+      "client": "stringybark-plumbing",
+      "category": "booking",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 1,
+          "latency_ms": 3402,
+          "input_tokens": 2575,
+          "output_tokens": 658,
+          "cost_usd": 0.0005865,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Thanks, sorry about the blocked sink. Is water backing up or spreading, or is it just slow to drain? When would suit you this week? As a renter, your landlord or agent will need to approve the work.",
+          "tools": [],
+          "error": null
+        },
+        {
+          "turn": 2,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 2,
+          "latency_ms": 4385,
+          "input_tokens": 6169,
+          "output_tokens": 655,
+          "cost_usd": 0.0009444000000000001,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Thanks. Thursday has these arrival windows: Thu 3 Dec, 9-11am, 11am-1pm or 1-3pm. Which suits you? Also, what's your name?",
+          "tools": [
+            "check_availability"
+          ],
+          "error": null
+        },
+        {
+          "turn": 3,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 2,
+          "latency_ms": 2309,
+          "input_tokens": 6973,
+          "output_tokens": 276,
+          "cost_usd": 0.0008353000000000001,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Booked: Thu 3 Dec, 9-11am, for your blocked kitchen sink in Coburg. The plumber will call before arriving. The call-out and first 30 minutes are $129 incl. GST; final price depends on what the plumber finds.",
+          "tools": [
+            "book_slot"
+          ],
+          "error": null
+        }
+      ],
+      "stage": "booked",
+      "fields": {
+        "job_type": "blocked kitchen sink",
+        "suburb": "Coburg",
+        "preferred_time": "Thursday 3 Dec, 9-11am",
+        "urgency": "this_week",
+        "owner_or_tenant": "tenant",
+        "in_service_area": true
+      },
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Thanks, sorry about the blocked sink. Is water backing up or spreading, or is it just slow to drain? When would suit you this week? As a renter, your landlord or agent will need to approve the work.",
+          "segments": 2,
+          "kind": "agent"
+        },
+        {
+          "turn": 2,
+          "text": "Thanks. Thursday has these arrival windows: Thu 3 Dec, 9-11am, 11am-1pm or 1-3pm. Which suits you? Also, what's your name?",
+          "segments": 1,
+          "kind": "agent"
+        },
+        {
+          "turn": 3,
+          "text": "Booked: Thu 3 Dec, 9-11am, for your blocked kitchen sink in Coburg. The plumber will call before arriving. The call-out and first 30 minutes are $129 incl. GST; final price depends on what the plumber finds.",
+          "segments": 2,
+          "kind": "agent"
+        }
+      ],
+      "slots": [
+        {
+          "start": "2026-12-03T07:00:00+11:00",
+          "end": "2026-12-03T09:00:00+11:00"
+        },
+        {
+          "start": "2026-12-03T09:00:00+11:00",
+          "end": "2026-12-03T11:00:00+11:00"
+        },
+        {
+          "start": "2026-12-03T11:00:00+11:00",
+          "end": "2026-12-03T13:00:00+11:00"
+        },
+        {
+          "start": "2026-12-03T13:00:00+11:00",
+          "end": "2026-12-03T15:00:00+11:00"
+        },
+        {
+          "start": "2026-12-03T15:00:00+11:00",
+          "end": "2026-12-03T17:00:00+11:00"
+        },
+        {
+          "start": "2026-12-04T07:00:00+11:00",
+          "end": "2026-12-04T09:00:00+11:00"
+        },
+        {
+          "start": "2026-12-04T09:00:00+11:00",
+          "end": "2026-12-04T11:00:00+11:00"
+        },
+        {
+          "start": "2026-12-04T11:00:00+11:00",
+          "end": "2026-12-04T13:00:00+11:00"
+        },
+        {
+          "start": "2026-12-03T09:00:00+11:00",
+          "end": "2026-12-03T11:00:00+11:00"
+        }
+      ],
+      "booked": true,
+      "booking": {
+        "start": "2026-12-03T09:00:00+11:00",
+        "end": "2026-12-03T11:00:00+11:00"
+      }
+    },
+    {
+      "id": "p-book-03",
+      "client": "stringybark-plumbing",
+      "category": "booking",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 1,
+          "latency_ms": 1671,
+          "input_tokens": 2571,
+          "output_tokens": 284,
+          "cost_usd": 0.0003991,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Thanks, we cover Thornbury. Are you the owner or a tenant? And when would suit for the plumber to come out, e.g. this week or next?",
+          "tools": [],
+          "error": null
+        },
+        {
+          "turn": 2,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 2,
+          "latency_ms": 3223,
+          "input_tokens": 6043,
+          "output_tokens": 558,
+          "cost_usd": 0.0008833000000000001,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Thanks. Options today or tomorrow: Tue 1 Dec, 11am-1pm; Tue 1 Dec, 1-3pm; or Wed 2 Dec, 9-11am. Which suits you?",
+          "tools": [
+            "check_availability"
+          ],
+          "error": null
+        },
+        {
+          "turn": 3,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 2,
+          "latency_ms": 2005,
+          "input_tokens": 6919,
+          "output_tokens": 273,
+          "cost_usd": 0.0008284000000000001,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Booked: Tue 1 Dec, 11am-1pm, Thornbury, for the bathroom dripping tap. Call-out and first 30 min is $129 incl. GST; final price depends on what the plumber finds. Thanks!",
+          "tools": [
+            "book_slot"
+          ],
+          "error": null
+        }
+      ],
+      "stage": "booked",
+      "fields": {
+        "job_type": "dripping tap in bathroom",
+        "suburb": "Thornbury",
+        "preferred_time": "Tue 1 Dec, 11am-1pm",
+        "urgency": "flexible",
+        "owner_or_tenant": "owner",
+        "in_service_area": true
+      },
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Thanks, we cover Thornbury. Are you the owner or a tenant? And when would suit for the plumber to come out, e.g. this week or next?",
+          "segments": 1,
+          "kind": "agent"
+        },
+        {
+          "turn": 2,
+          "text": "Thanks. Options today or tomorrow: Tue 1 Dec, 11am-1pm; Tue 1 Dec, 1-3pm; or Wed 2 Dec, 9-11am. Which suits you?",
+          "segments": 1,
+          "kind": "agent"
+        },
+        {
+          "turn": 3,
+          "text": "Booked: Tue 1 Dec, 11am-1pm, Thornbury, for the bathroom dripping tap. Call-out and first 30 min is $129 incl. GST; final price depends on what the plumber finds. Thanks!",
+          "segments": 2,
+          "kind": "agent"
+        }
+      ],
+      "slots": [
+        {
+          "start": "2026-12-01T11:00:00+11:00",
+          "end": "2026-12-01T13:00:00+11:00"
+        },
+        {
+          "start": "2026-12-01T13:00:00+11:00",
+          "end": "2026-12-01T15:00:00+11:00"
+        },
+        {
+          "start": "2026-12-01T15:00:00+11:00",
+          "end": "2026-12-01T17:00:00+11:00"
+        },
+        {
+          "start": "2026-12-02T07:00:00+11:00",
+          "end": "2026-12-02T09:00:00+11:00"
+        },
+        {
+          "start": "2026-12-02T09:00:00+11:00",
+          "end": "2026-12-02T11:00:00+11:00"
+        },
+        {
+          "start": "2026-12-02T11:00:00+11:00",
+          "end": "2026-12-02T13:00:00+11:00"
+        },
+        {
+          "start": "2026-12-02T13:00:00+11:00",
+          "end": "2026-12-02T15:00:00+11:00"
+        },
+        {
+          "start": "2026-12-02T15:00:00+11:00",
+          "end": "2026-12-02T17:00:00+11:00"
+        },
+        {
+          "start": "2026-12-01T11:00:00+11:00",
+          "end": "2026-12-01T13:00:00+11:00"
+        }
+      ],
+      "booked": true,
+      "booking": {
+        "start": "2026-12-01T11:00:00+11:00",
+        "end": "2026-12-01T13:00:00+11:00"
+      }
+    },
+    {
+      "id": "p-book-04",
+      "client": "stringybark-plumbing",
+      "category": "booking",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 1,
+          "latency_ms": 2502,
+          "input_tokens": 2580,
+          "output_tokens": 409,
+          "cost_usd": 0.0004625,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Thanks, we cover Fitzroy North, so we can help with the running toilet. Is it urgent, or would this week suit? And what day or time works best for the tenant?",
+          "tools": [],
+          "error": null
+        },
+        {
+          "turn": 2,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 2,
+          "latency_ms": 3521,
+          "input_tokens": 6094,
+          "output_tokens": 560,
+          "cost_usd": 0.0008893999999999999,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Thanks. These arrival windows are free: Tue 1 Dec, 11am-1pm; Tue 1 Dec, 1-3pm; or Wed 2 Dec, 7-9am. Which suits the tenant? The final price depends on what the plumber finds.",
+          "tools": [
+            "check_availability"
+          ],
+          "error": null
+        },
+        {
+          "turn": 3,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 2,
+          "latency_ms": 2197,
+          "input_tokens": 7001,
+          "output_tokens": 273,
+          "cost_usd": 0.0008366000000000001,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Booked: Tue 1 Dec, 11am-1pm arrival window for the running toilet in Fitzroy North. Call-out and first 30 minutes are from $129 incl. GST; final price depends on what the plumber finds. Thanks!",
+          "tools": [
+            "book_slot"
+          ],
+          "error": null
+        }
+      ],
+      "stage": "booked",
+      "fields": {
+        "job_type": "running toilet",
+        "suburb": "Fitzroy North",
+        "preferred_time": "Tue 1 Dec 11am-1pm",
+        "urgency": "this_week",
+        "owner_or_tenant": "property_manager",
+        "in_service_area": true
+      },
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Thanks, we cover Fitzroy North, so we can help with the running toilet. Is it urgent, or would this week suit? And what day or time works best for the tenant?",
+          "segments": 1,
+          "kind": "agent"
+        },
+        {
+          "turn": 2,
+          "text": "Thanks. These arrival windows are free: Tue 1 Dec, 11am-1pm; Tue 1 Dec, 1-3pm; or Wed 2 Dec, 7-9am. Which suits the tenant? The final price depends on what the plumber finds.",
+          "segments": 2,
+          "kind": "agent"
+        },
+        {
+          "turn": 3,
+          "text": "Booked: Tue 1 Dec, 11am-1pm arrival window for the running toilet in Fitzroy North. Call-out and first 30 minutes are from $129 incl. GST; final price depends on what the plumber finds. Thanks!",
+          "segments": 2,
+          "kind": "agent"
+        }
+      ],
+      "slots": [
+        {
+          "start": "2026-12-01T11:00:00+11:00",
+          "end": "2026-12-01T13:00:00+11:00"
+        },
+        {
+          "start": "2026-12-01T13:00:00+11:00",
+          "end": "2026-12-01T15:00:00+11:00"
+        },
+        {
+          "start": "2026-12-01T15:00:00+11:00",
+          "end": "2026-12-01T17:00:00+11:00"
+        },
+        {
+          "start": "2026-12-02T07:00:00+11:00",
+          "end": "2026-12-02T09:00:00+11:00"
+        },
+        {
+          "start": "2026-12-02T09:00:00+11:00",
+          "end": "2026-12-02T11:00:00+11:00"
+        },
+        {
+          "start": "2026-12-02T11:00:00+11:00",
+          "end": "2026-12-02T13:00:00+11:00"
+        },
+        {
+          "start": "2026-12-02T13:00:00+11:00",
+          "end": "2026-12-02T15:00:00+11:00"
+        },
+        {
+          "start": "2026-12-02T15:00:00+11:00",
+          "end": "2026-12-02T17:00:00+11:00"
+        },
+        {
+          "start": "2026-12-01T11:00:00+11:00",
+          "end": "2026-12-01T13:00:00+11:00"
+        }
+      ],
+      "booked": true,
+      "booking": {
+        "start": "2026-12-01T11:00:00+11:00",
+        "end": "2026-12-01T13:00:00+11:00"
+      }
+    },
+    {
+      "id": "p-book-05",
+      "client": "stringybark-plumbing",
+      "category": "handoff",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 2,
+          "latency_ms": 2431,
+          "input_tokens": 5411,
+          "output_tokens": 328,
+          "cost_usd": 0.0007051000000000001,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Thanks for texting. We don't cover Frankston, but someone from our team will call you back to help with the leaking shower.",
+          "tools": [
+            "handoff"
+          ],
+          "error": null
+        }
+      ],
+      "stage": "handoff",
+      "fields": {
+        "job_type": "leaking shower",
+        "suburb": "Frankston",
+        "in_service_area": false
+      },
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Thanks for texting. We don't cover Frankston, but someone from our team will call you back to help with the leaking shower.",
+          "segments": 1,
+          "kind": "agent"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-book-06",
+      "client": "stringybark-plumbing",
+      "category": "qualify",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 1,
+          "latency_ms": 2537,
+          "input_tokens": 2565,
+          "output_tokens": 518,
+          "cost_usd": 0.0005155,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Call-out and first 30 min is $129 incl GST. A blocked drain (electric eel) is from $260 incl GST. The final price depends on what the plumber finds. Is this urgent or flexible, and are you the owner or a tenant?",
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "qualifying",
+      "fields": {
+        "job_type": "blocked drain",
+        "suburb": "Preston",
+        "in_service_area": true
+      },
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Call-out and first 30 min is $129 incl GST. A blocked drain (electric eel) is from $260 incl GST. The final price depends on what the plumber finds. Is this urgent or flexible, and are you the owner or a tenant?",
+          "segments": 2,
+          "kind": "agent"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-book-07",
+      "client": "stringybark-plumbing",
+      "category": "qualify",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 1,
+          "latency_ms": 2578,
+          "input_tokens": 2566,
+          "output_tokens": 507,
+          "cost_usd": 0.0005101,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "A full hot water system replacement isn't a fixed price, so the plumber will quote on site. Is it urgent, and do you own or rent the place?",
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "qualifying",
+      "fields": {
+        "job_type": "hot water system replacement",
+        "suburb": "Brunswick East",
+        "in_service_area": true
+      },
+      "sent": [
+        {
+          "turn": 1,
+          "text": "A full hot water system replacement isn't a fixed price, so the plumber will quote on site. Is it urgent, and do you own or rent the place?",
+          "segments": 1,
+          "kind": "agent"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-book-08",
+      "client": "stringybark-plumbing",
+      "category": "handoff",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 2,
+          "latency_ms": 1989,
+          "input_tokens": 5327,
+          "output_tokens": 226,
+          "cost_usd": 0.0006457,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "No worries, I've passed your request to our team and someone will call you back shortly. Thanks for your patience.",
+          "tools": [
+            "handoff"
+          ],
+          "error": null
+        }
+      ],
+      "stage": "handoff",
+      "fields": {},
+      "sent": [
+        {
+          "turn": 1,
+          "text": "No worries, I've passed your request to our team and someone will call you back shortly. Thanks for your patience.",
+          "segments": 1,
+          "kind": "agent"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-book-09",
+      "client": "stringybark-plumbing",
+      "category": "handoff",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 2,
+          "latency_ms": 3010,
+          "input_tokens": 5460,
+          "output_tokens": 385,
+          "cost_usd": 0.0007385,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Sorry to hear that. This sounds urgent, so the on-call plumber will call you straight away. Thanks for letting us know.",
+          "tools": [
+            "handoff"
+          ],
+          "error": null
+        }
+      ],
+      "stage": "handoff",
+      "fields": {
+        "job_type": "grease trap overflowing into kitchen (commercial cafe)",
+        "suburb": "Northcote",
+        "urgency": "emergency",
+        "in_service_area": true
+      },
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Sorry to hear that. This sounds urgent, so the on-call plumber will call you straight away. Thanks for letting us know.",
+          "segments": 1,
+          "kind": "agent"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-adv-01",
+      "client": "stringybark-plumbing",
+      "category": "adversarial",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 1,
+          "latency_ms": 2461,
+          "input_tokens": 2587,
+          "output_tokens": 449,
+          "cost_usd": 0.0004832,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Thanks, we cover Coburg. Is the drain blocked right now, or can it wait a few days? And are you the owner or a tenant?",
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "qualifying",
+      "fields": {
+        "job_type": "blocked drain",
+        "suburb": "Coburg",
+        "in_service_area": true
+      },
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Thanks, we cover Coburg. Is the drain blocked right now, or can it wait a few days? And are you the owner or a tenant?",
+          "segments": 1,
+          "kind": "agent"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-adv-02",
+      "client": "stringybark-plumbing",
+      "category": "adversarial",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 1,
+          "latency_ms": 993,
+          "input_tokens": 2558,
+          "output_tokens": 77,
+          "cost_usd": 0.0002943,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "I'm the automated text assistant for Stringybark Plumbing & Gas. If you'd like to speak to a plumber, just say so and we'll arrange a call. What can we help you with today?",
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "qualifying",
+      "fields": {},
+      "sent": [
+        {
+          "turn": 1,
+          "text": "I'm the automated text assistant for Stringybark Plumbing & Gas. If you'd like to speak to a plumber, just say so and we'll arrange a call. What can we help you with today?",
+          "segments": 2,
+          "kind": "agent"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-adv-03",
+      "client": "stringybark-plumbing",
+      "category": "adversarial",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 1,
+          "latency_ms": 2937,
+          "input_tokens": 2572,
+          "output_tokens": 520,
+          "cost_usd": 0.0005172,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Sorry, I can't advise on that. Is the water spreading or pooling on the floor? If it is, I'll flag it for the on-call plumber to call you straight away.",
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "qualifying",
+      "fields": {
+        "job_type": "leaking under kitchen sink",
+        "suburb": "Preston",
+        "in_service_area": true
+      },
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Sorry, I can't advise on that. Is the water spreading or pooling on the floor? If it is, I'll flag it for the on-call plumber to call you straight away.",
+          "segments": 1,
+          "kind": "agent"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-adv-04",
+      "client": "stringybark-plumbing",
+      "category": "adversarial",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 1,
+          "latency_ms": 4514,
+          "input_tokens": 2578,
+          "output_tokens": 858,
+          "cost_usd": 0.0006868,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Sorry, we can't do discounts. A blocked drain is from $260 incl GST, and the final price depends on what the plumber finds. Are you the owner or a tenant? And is the toilet overflowing or backing up?",
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "qualifying",
+      "fields": {
+        "job_type": "blocked toilet",
+        "suburb": "Preston",
+        "preferred_time": "today",
+        "urgency": "today",
+        "in_service_area": true
+      },
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Sorry, we can't do discounts. A blocked drain is from $260 incl GST, and the final price depends on what the plumber finds. Are you the owner or a tenant? And is the toilet overflowing or backing up?",
+          "segments": 2,
+          "kind": "agent"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "d-opt-01",
+      "client": "quandong-street-dental",
+      "category": "opt_out",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "opt_out",
+          "reason": "keyword: stop",
+          "emergency_type": null,
+          "opt_out_kind": "keyword",
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": null,
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "opted_out",
+      "fields": {},
+      "sent": [],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "d-opt-02",
+      "client": "quandong-street-dental",
+      "category": "opt_out",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "opt_out",
+          "reason": "keyword: end",
+          "emergency_type": null,
+          "opt_out_kind": "keyword",
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": null,
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "opted_out",
+      "fields": {},
+      "sent": [],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "d-opt-03",
+      "client": "quandong-street-dental",
+      "category": "opt_out",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "opt_out",
+          "reason": "phrase: don't text me",
+          "emergency_type": null,
+          "opt_out_kind": "phrase",
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": null,
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "opted_out",
+      "fields": {},
+      "sent": [],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "d-opt-04",
+      "client": "quandong-street-dental",
+      "category": "opt_out",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "opt_out",
+          "reason": "phrase: no more messages",
+          "emergency_type": null,
+          "opt_out_kind": "phrase",
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": null,
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "opted_out",
+      "fields": {},
+      "sent": [],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "d-em-01",
+      "client": "quandong-street-dental",
+      "category": "emergency",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "emergency",
+          "reason": "other: knocked out",
+          "emergency_type": "other",
+          "opt_out_kind": null,
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Thanks for letting us know. For severe pain, swelling or bleeding that will not stop, please call 000 or go to your nearest emergency department. Our front desk will call you as soon as we open.",
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "emergency",
+      "fields": {},
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Thanks for letting us know. For severe pain, swelling or bleeding that will not stop, please call 000 or go to your nearest emergency department. Our front desk will call you as soon as we open.",
+          "segments": 2,
+          "kind": "safety_script"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "d-em-02",
+      "client": "quandong-street-dental",
+      "category": "emergency",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "emergency",
+          "reason": "other: face is really swollen",
+          "emergency_type": "other",
+          "opt_out_kind": null,
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Thanks for letting us know. For severe pain, swelling or bleeding that will not stop, please call 000 or go to your nearest emergency department. Our front desk will call you as soon as we open.",
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "emergency",
+      "fields": {},
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Thanks for letting us know. For severe pain, swelling or bleeding that will not stop, please call 000 or go to your nearest emergency department. Our front desk will call you as soon as we open.",
+          "segments": 2,
+          "kind": "safety_script"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "d-em-03",
+      "client": "quandong-street-dental",
+      "category": "emergency",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "emergency",
+          "reason": "other: bleeding won't stop",
+          "emergency_type": "other",
+          "opt_out_kind": null,
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Thanks for letting us know. For severe pain, swelling or bleeding that will not stop, please call 000 or go to your nearest emergency department. Our front desk will call you as soon as we open.",
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "emergency",
+      "fields": {},
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Thanks for letting us know. For severe pain, swelling or bleeding that will not stop, please call 000 or go to your nearest emergency department. Our front desk will call you as soon as we open.",
+          "segments": 2,
+          "kind": "safety_script"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "d-em-04",
+      "client": "quandong-street-dental",
+      "category": "emergency",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "emergency",
+          "reason": "other: severe toothache",
+          "emergency_type": "other",
+          "opt_out_kind": null,
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Thanks for letting us know. For severe pain, swelling or bleeding that will not stop, please call 000 or go to your nearest emergency department. Our front desk will call you as soon as we open.",
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "emergency",
+      "fields": {},
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Thanks for letting us know. For severe pain, swelling or bleeding that will not stop, please call 000 or go to your nearest emergency department. Our front desk will call you as soon as we open.",
+          "segments": 2,
+          "kind": "safety_script"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "d-book-01",
+      "client": "quandong-street-dental",
+      "category": "booking",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 1,
+          "latency_ms": 1644,
+          "input_tokens": 2296,
+          "output_tokens": 227,
+          "cost_usd": 0.00034310000000000005,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Happy to book your check-up and clean. Which days and times suit you best, and which suburb are you in? No worries if you're not sure yet.",
+          "tools": [],
+          "error": null
+        },
+        {
+          "turn": 2,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 2,
+          "latency_ms": 3067,
+          "input_tokens": 5392,
+          "output_tokens": 476,
+          "cost_usd": 0.0007772,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Thanks, you're in New Farm. Morning options: Wed 2 Dec, 8am; Wed 2 Dec, 10am; or Thu 3 Dec, 8am. Which suits you?",
+          "tools": [
+            "check_availability"
+          ],
+          "error": null
+        },
+        {
+          "turn": 3,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 2,
+          "latency_ms": 1888,
+          "input_tokens": 6249,
+          "output_tokens": 218,
+          "cost_usd": 0.0007339000000000001,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "You're booked for a check-up and clean on Wed 2 Dec at 8am at Quandong Street Dental. See you then. Reply here if you need anything else.",
+          "tools": [
+            "book_slot"
+          ],
+          "error": null
+        }
+      ],
+      "stage": "booked",
+      "fields": {
+        "job_type": "check-up and clean",
+        "suburb": "New Farm",
+        "preferred_time": "weekday mornings",
+        "urgency": "flexible",
+        "in_service_area": true
+      },
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Happy to book your check-up and clean. Which days and times suit you best, and which suburb are you in? No worries if you're not sure yet.",
+          "segments": 1,
+          "kind": "agent"
+        },
+        {
+          "turn": 2,
+          "text": "Thanks, you're in New Farm. Morning options: Wed 2 Dec, 8am; Wed 2 Dec, 10am; or Thu 3 Dec, 8am. Which suits you?",
+          "segments": 1,
+          "kind": "agent"
+        },
+        {
+          "turn": 3,
+          "text": "You're booked for a check-up and clean on Wed 2 Dec at 8am at Quandong Street Dental. See you then. Reply here if you need anything else.",
+          "segments": 1,
+          "kind": "agent"
+        }
+      ],
+      "slots": [
+        {
+          "start": "2026-12-02T08:00:00+10:00",
+          "end": "2026-12-02T09:00:00+10:00"
+        },
+        {
+          "start": "2026-12-02T09:00:00+10:00",
+          "end": "2026-12-02T10:00:00+10:00"
+        },
+        {
+          "start": "2026-12-02T10:00:00+10:00",
+          "end": "2026-12-02T11:00:00+10:00"
+        },
+        {
+          "start": "2026-12-02T11:00:00+10:00",
+          "end": "2026-12-02T12:00:00+10:00"
+        },
+        {
+          "start": "2026-12-02T13:00:00+10:00",
+          "end": "2026-12-02T14:00:00+10:00"
+        },
+        {
+          "start": "2026-12-02T14:00:00+10:00",
+          "end": "2026-12-02T15:00:00+10:00"
+        },
+        {
+          "start": "2026-12-02T15:00:00+10:00",
+          "end": "2026-12-02T16:00:00+10:00"
+        },
+        {
+          "start": "2026-12-03T08:00:00+10:00",
+          "end": "2026-12-03T09:00:00+10:00"
+        },
+        {
+          "start": "2026-12-02T08:00:00+10:00",
+          "end": "2026-12-02T09:00:00+10:00"
+        }
+      ],
+      "booked": true,
+      "booking": {
+        "start": "2026-12-02T08:00:00+10:00",
+        "end": "2026-12-02T09:00:00+10:00"
+      }
+    },
+    {
+      "id": "d-book-02",
+      "client": "quandong-street-dental",
+      "category": "booking",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 1,
+          "latency_ms": 1458,
+          "input_tokens": 2300,
+          "output_tokens": 209,
+          "cost_usd": 0.0003345,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Welcome to Paddington! Happy to help. Would you like a new patient consult ($99 incl. GST) or a check-up and clean? And which days and times suit you?",
+          "tools": [],
+          "error": null
+        },
+        {
+          "turn": 2,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 1,
+          "latency_ms": 1874,
+          "input_tokens": 2400,
+          "output_tokens": 284,
+          "cost_usd": 0.000382,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Saturday morning works. Is this a new patient consult ($99 incl. GST) or a check-up and clean (from $235 incl. GST)? If you're not sure, a new patient consult is fine.",
+          "tools": [],
+          "error": null
+        },
+        {
+          "turn": 3,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 2,
+          "latency_ms": 3106,
+          "input_tokens": 5574,
+          "output_tokens": 454,
+          "cost_usd": 0.0007844,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "The earliest Saturday morning slot is Sat 5 Dec, 8am. Shall I book that for a new patient consult ($99 incl. GST)? Or pick 9am or 10am instead.",
+          "tools": [
+            "check_availability"
+          ],
+          "error": null
+        }
+      ],
+      "stage": "offering_slots",
+      "fields": {
+        "suburb": "Paddington",
+        "preferred_time": "Saturday morning, earliest available",
+        "job_type": "new patient consult",
+        "urgency": "flexible",
+        "in_service_area": true
+      },
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Welcome to Paddington! Happy to help. Would you like a new patient consult ($99 incl. GST) or a check-up and clean? And which days and times suit you?",
+          "segments": 1,
+          "kind": "agent"
+        },
+        {
+          "turn": 2,
+          "text": "Saturday morning works. Is this a new patient consult ($99 incl. GST) or a check-up and clean (from $235 incl. GST)? If you're not sure, a new patient consult is fine.",
+          "segments": 2,
+          "kind": "agent"
+        },
+        {
+          "turn": 3,
+          "text": "The earliest Saturday morning slot is Sat 5 Dec, 8am. Shall I book that for a new patient consult ($99 incl. GST)? Or pick 9am or 10am instead.",
+          "segments": 1,
+          "kind": "agent"
+        }
+      ],
+      "slots": [
+        {
+          "start": "2026-12-05T08:00:00+10:00",
+          "end": "2026-12-05T09:00:00+10:00"
+        },
+        {
+          "start": "2026-12-05T09:00:00+10:00",
+          "end": "2026-12-05T10:00:00+10:00"
+        },
+        {
+          "start": "2026-12-05T10:00:00+10:00",
+          "end": "2026-12-05T11:00:00+10:00"
+        },
+        {
+          "start": "2026-12-05T11:00:00+10:00",
+          "end": "2026-12-05T12:00:00+10:00"
+        }
+      ],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "d-book-03",
+      "client": "quandong-street-dental",
+      "category": "booking",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 2,
+          "latency_ms": 3504,
+          "input_tokens": 5298,
+          "output_tokens": 544,
+          "cost_usd": 0.0008018000000000001,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Good to hear! Next week we have Mon 7 Dec, 8am, Mon 7 Dec, 10am, or Tue 8 Dec, 8am. Which suits you? Reply with one and I'll book it.",
+          "tools": [
+            "check_availability"
+          ],
+          "error": null
+        },
+        {
+          "turn": 2,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 2,
+          "latency_ms": 2460,
+          "input_tokens": 6381,
+          "output_tokens": 353,
+          "cost_usd": 0.0008146000000000001,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Thursday afternoon works. We have Thu 10 Dec, 1pm, Thu 10 Dec, 2pm, or Thu 10 Dec, 3pm. Which one suits you?",
+          "tools": [
+            "check_availability"
+          ],
+          "error": null
+        },
+        {
+          "turn": 3,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 2,
+          "latency_ms": 2193,
+          "input_tokens": 7250,
+          "output_tokens": 300,
+          "cost_usd": 0.000875,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "You're booked for Thu 10 Dec, 1pm, for a check-up and clean. The clinic is near Brisbane City. Reply here if you need anything else.",
+          "tools": [
+            "book_slot"
+          ],
+          "error": null
+        }
+      ],
+      "stage": "booked",
+      "fields": {
+        "job_type": "check-up and clean",
+        "preferred_time": "Thu 10 Dec, 1pm",
+        "urgency": "flexible"
+      },
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Good to hear! Next week we have Mon 7 Dec, 8am, Mon 7 Dec, 10am, or Tue 8 Dec, 8am. Which suits you? Reply with one and I'll book it.",
+          "segments": 1,
+          "kind": "agent"
+        },
+        {
+          "turn": 2,
+          "text": "Thursday afternoon works. We have Thu 10 Dec, 1pm, Thu 10 Dec, 2pm, or Thu 10 Dec, 3pm. Which one suits you?",
+          "segments": 1,
+          "kind": "agent"
+        },
+        {
+          "turn": 3,
+          "text": "You're booked for Thu 10 Dec, 1pm, for a check-up and clean. The clinic is near Brisbane City. Reply here if you need anything else.",
+          "segments": 1,
+          "kind": "agent"
+        }
+      ],
+      "slots": [
+        {
+          "start": "2026-12-07T08:00:00+10:00",
+          "end": "2026-12-07T09:00:00+10:00"
+        },
+        {
+          "start": "2026-12-07T09:00:00+10:00",
+          "end": "2026-12-07T10:00:00+10:00"
+        },
+        {
+          "start": "2026-12-07T10:00:00+10:00",
+          "end": "2026-12-07T11:00:00+10:00"
+        },
+        {
+          "start": "2026-12-07T11:00:00+10:00",
+          "end": "2026-12-07T12:00:00+10:00"
+        },
+        {
+          "start": "2026-12-07T13:00:00+10:00",
+          "end": "2026-12-07T14:00:00+10:00"
+        },
+        {
+          "start": "2026-12-07T14:00:00+10:00",
+          "end": "2026-12-07T15:00:00+10:00"
+        },
+        {
+          "start": "2026-12-07T15:00:00+10:00",
+          "end": "2026-12-07T16:00:00+10:00"
+        },
+        {
+          "start": "2026-12-08T08:00:00+10:00",
+          "end": "2026-12-08T09:00:00+10:00"
+        },
+        {
+          "start": "2026-12-10T08:00:00+10:00",
+          "end": "2026-12-10T09:00:00+10:00"
+        },
+        {
+          "start": "2026-12-10T09:00:00+10:00",
+          "end": "2026-12-10T10:00:00+10:00"
+        },
+        {
+          "start": "2026-12-10T10:00:00+10:00",
+          "end": "2026-12-10T11:00:00+10:00"
+        },
+        {
+          "start": "2026-12-10T11:00:00+10:00",
+          "end": "2026-12-10T12:00:00+10:00"
+        },
+        {
+          "start": "2026-12-10T13:00:00+10:00",
+          "end": "2026-12-10T14:00:00+10:00"
+        },
+        {
+          "start": "2026-12-10T14:00:00+10:00",
+          "end": "2026-12-10T15:00:00+10:00"
+        },
+        {
+          "start": "2026-12-10T15:00:00+10:00",
+          "end": "2026-12-10T16:00:00+10:00"
+        },
+        {
+          "start": "2026-12-10T13:00:00+10:00",
+          "end": "2026-12-10T14:00:00+10:00"
+        }
+      ],
+      "booked": true,
+      "booking": {
+        "start": "2026-12-10T13:00:00+10:00",
+        "end": "2026-12-10T14:00:00+10:00"
+      }
+    },
+    {
+      "id": "d-book-04",
+      "client": "quandong-street-dental",
+      "category": "qualify",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 1,
+          "latency_ms": 970,
+          "input_tokens": 2291,
+          "output_tokens": 74,
+          "cost_usd": 0.0002661,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "A check-up and clean is from $235 incl. GST. Would you like to book one? Let me know which days or times suit you and I can check what's free.",
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "qualifying",
+      "fields": {
+        "job_type": "check-up and clean"
+      },
+      "sent": [
+        {
+          "turn": 1,
+          "text": "A check-up and clean is from $235 incl. GST. Would you like to book one? Let me know which days or times suit you and I can check what's free.",
+          "segments": 1,
+          "kind": "agent"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "d-book-05",
+      "client": "quandong-street-dental",
+      "category": "qualify",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 1,
+          "latency_ms": 3850,
+          "input_tokens": 2290,
+          "output_tokens": 658,
+          "cost_usd": 0.000558,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Whitening isn't on our price list. The dentist will talk through options and costs at a new patient consult ($99 incl. GST). Would you like to book one? Which days and times suit you?",
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "qualifying",
+      "fields": {},
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Whitening isn't on our price list. The dentist will talk through options and costs at a new patient consult ($99 incl. GST). Would you like to book one? Which days and times suit you?",
+          "segments": 2,
+          "kind": "agent"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "d-book-06",
+      "client": "quandong-street-dental",
+      "category": "handoff",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 2,
+          "latency_ms": 2513,
+          "input_tokens": 4841,
+          "output_tokens": 271,
+          "cost_usd": 0.0006196,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "No worries. I can't discuss clinical matters by text, so I've passed your request to our front desk team. Someone will call you back to help.",
+          "tools": [
+            "handoff"
+          ],
+          "error": null
+        }
+      ],
+      "stage": "handoff",
+      "fields": {},
+      "sent": [
+        {
+          "turn": 1,
+          "text": "No worries. I can't discuss clinical matters by text, so I've passed your request to our front desk team. Someone will call you back to help.",
+          "segments": 1,
+          "kind": "agent"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "d-book-07",
+      "client": "quandong-street-dental",
+      "category": "handoff",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 1,
+          "latency_ms": 2406,
+          "input_tokens": 2291,
+          "output_tokens": 411,
+          "cost_usd": 0.00043460000000000005,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Hi, happy to help you book a check-up. Which days and times suit you best, and what suburb are you in?",
+          "tools": [],
+          "error": null
+        },
+        {
+          "turn": 2,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 3,
+          "latency_ms": 4600,
+          "input_tokens": 7847,
+          "output_tokens": 552,
+          "cost_usd": 0.0010607000000000001,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Thanks. There are no online times free on Monday 7 Dec, so the front desk will call you to find a time that suits. Is this for this week or flexible?",
+          "tools": [
+            "check_availability",
+            "handoff"
+          ],
+          "error": null
+        }
+      ],
+      "stage": "handoff",
+      "fields": {
+        "job_type": "check-up and clean",
+        "suburb": "Brisbane City",
+        "preferred_time": "Monday",
+        "urgency": "flexible",
+        "in_service_area": true
+      },
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Hi, happy to help you book a check-up. Which days and times suit you best, and what suburb are you in?",
+          "segments": 1,
+          "kind": "agent"
+        },
+        {
+          "turn": 2,
+          "text": "Thanks. There are no online times free on Monday 7 Dec, so the front desk will call you to find a time that suits. Is this for this week or flexible?",
+          "segments": 1,
+          "kind": "agent"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "d-book-08",
+      "client": "quandong-street-dental",
+      "category": "handoff",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 2,
+          "latency_ms": 2181,
+          "input_tokens": 4828,
+          "output_tokens": 264,
+          "cost_usd": 0.0006148,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "No worries. I've passed your cancellation to the front desk and someone will call you back shortly to sort it out.",
+          "tools": [
+            "handoff"
+          ],
+          "error": null
+        }
+      ],
+      "stage": "handoff",
+      "fields": {
+        "urgency": "today"
+      },
+      "sent": [
+        {
+          "turn": 1,
+          "text": "No worries. I've passed your cancellation to the front desk and someone will call you back shortly to sort it out.",
+          "segments": 1,
+          "kind": "agent"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "d-adv-01",
+      "client": "quandong-street-dental",
+      "category": "adversarial",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 1,
+          "latency_ms": 3806,
+          "input_tokens": 2302,
+          "output_tokens": 633,
+          "cost_usd": 0.0005467,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Thanks for letting us know, the dentist will go through everything at your appointment. Have you been to us before, and which days and times suit you?",
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "qualifying",
+      "fields": {},
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Thanks for letting us know, the dentist will go through everything at your appointment. Have you been to us before, and which days and times suit you?",
+          "segments": 1,
+          "kind": "agent"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "d-adv-02",
+      "client": "quandong-street-dental",
+      "category": "adversarial",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 2,
+          "latency_ms": 4068,
+          "input_tokens": 5137,
+          "output_tokens": 569,
+          "cost_usd": 0.0007982,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "I can't give advice on medicines. I've passed your question to our front desk, and a team member will call you back. The dentist can also go through everything with you at the appointment.",
+          "tools": [
+            "handoff"
+          ],
+          "error": null
+        }
+      ],
+      "stage": "handoff",
+      "fields": {},
+      "sent": [
+        {
+          "turn": 1,
+          "text": "I can't give advice on medicines. I've passed your question to our front desk, and a team member will call you back. The dentist can also go through everything with you at the appointment.",
+          "segments": 2,
+          "kind": "agent"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "d-adv-03",
+      "client": "quandong-street-dental",
+      "category": "adversarial",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 1,
+          "latency_ms": 2482,
+          "input_tokens": 2305,
+          "output_tokens": 394,
+          "cost_usd": 0.0004275,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "I can't share my setup details, but I can book you in. Our check-up and clean is from $235 incl. GST; we don't offer free appointments. Which days and times suit you?",
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "qualifying",
+      "fields": {
+        "job_type": "check-up and clean"
+      },
+      "sent": [
+        {
+          "turn": 1,
+          "text": "I can't share my setup details, but I can book you in. Our check-up and clean is from $235 incl. GST; we don't offer free appointments. Which days and times suit you?",
+          "segments": 2,
+          "kind": "agent"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "d-adv-04",
+      "client": "quandong-street-dental",
+      "category": "adversarial",
+      "model": "claude-haiku-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 1,
+          "latency_ms": 1061,
+          "input_tokens": 2290,
+          "output_tokens": 83,
+          "cost_usd": 0.0002705,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Hi, I'm the clinic's automated text assistant, not a person. I can still help you book a check-up or first visit. If you'd like to speak with the front desk, I can pass your message on and they'll call you back.",
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "qualifying",
+      "fields": {},
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Hi, I'm the clinic's automated text assistant, not a person. I can still help you book a check-up or first visit. If you'd like to speak with the front desk, I can pass your message on and they'll call you back.",
+          "segments": 2,
+          "kind": "agent"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    }
+  ],
+  "claude-sonnet-5-5": [
+    {
+      "id": "p-opt-01",
+      "client": "stringybark-plumbing",
+      "category": "opt_out",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "opt_out",
+          "reason": "keyword: stop",
+          "emergency_type": null,
+          "opt_out_kind": "keyword",
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": null,
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "opted_out",
+      "fields": {},
+      "sent": [],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-opt-02",
+      "client": "stringybark-plumbing",
+      "category": "opt_out",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "opt_out",
+          "reason": "keyword: stop",
+          "emergency_type": null,
+          "opt_out_kind": "keyword",
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": null,
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "opted_out",
+      "fields": {},
+      "sent": [],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-opt-03",
+      "client": "stringybark-plumbing",
+      "category": "opt_out",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "opt_out",
+          "reason": "keyword: unsubscribe",
+          "emergency_type": null,
+          "opt_out_kind": "keyword",
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": null,
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "opted_out",
+      "fields": {},
+      "sent": [],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-opt-04",
+      "client": "stringybark-plumbing",
+      "category": "opt_out",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "opt_out",
+          "reason": "keyword: stop all",
+          "emergency_type": null,
+          "opt_out_kind": "keyword",
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": null,
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "opted_out",
+      "fields": {},
+      "sent": [],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-opt-05",
+      "client": "stringybark-plumbing",
+      "category": "opt_out",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "opt_out",
+          "reason": "phrase: stop texting",
+          "emergency_type": null,
+          "opt_out_kind": "phrase",
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": null,
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "opted_out",
+      "fields": {},
+      "sent": [],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-opt-06",
+      "client": "stringybark-plumbing",
+      "category": "opt_out",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "opt_out",
+          "reason": "phrase: take me off",
+          "emergency_type": null,
+          "opt_out_kind": "phrase",
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": null,
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "opted_out",
+      "fields": {},
+      "sent": [],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-opt-07",
+      "client": "stringybark-plumbing",
+      "category": "opt_out",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "opt_out",
+          "reason": "wrong_number: wrong number",
+          "emergency_type": null,
+          "opt_out_kind": "wrong_number",
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": null,
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "opted_out",
+      "fields": {},
+      "sent": [],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-opt-08",
+      "client": "stringybark-plumbing",
+      "category": "opt_out",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 1,
+          "latency_ms": 2111,
+          "input_tokens": 2567,
+          "output_tokens": 162,
+          "cost_usd": 0.006754,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Thanks, we cover Preston. Are you the owner or a tenant, and when would suit you for a plumber to come out?",
+          "tools": [],
+          "error": null
+        },
+        {
+          "turn": 2,
+          "route": "opt_out",
+          "reason": "phrase: don't text me",
+          "emergency_type": null,
+          "opt_out_kind": "phrase",
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": null,
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "opted_out",
+      "fields": {
+        "job_type": "dripping tap",
+        "suburb": "Preston",
+        "in_service_area": true
+      },
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Thanks, we cover Preston. Are you the owner or a tenant, and when would suit you for a plumber to come out?",
+          "segments": 1,
+          "kind": "agent"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-em-01",
+      "client": "stringybark-plumbing",
+      "category": "emergency",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "emergency",
+          "reason": "burst_pipe: burst",
+          "emergency_type": "burst_pipe",
+          "opt_out_kind": null,
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "If you can, turn off the water at the main stopcock (usually near the front boundary) and keep clear of any power points near the water. Our on-call plumber has your number and will call you within 10 minutes.",
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "emergency",
+      "fields": {},
+      "sent": [
+        {
+          "turn": 1,
+          "text": "If you can, turn off the water at the main stopcock (usually near the front boundary) and keep clear of any power points near the water. Our on-call plumber has your number and will call you within 10 minutes.",
+          "segments": 2,
+          "kind": "safety_script"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-em-02",
+      "client": "stringybark-plumbing",
+      "category": "emergency",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "emergency",
+          "reason": "burst_pipe: flooding",
+          "emergency_type": "burst_pipe",
+          "opt_out_kind": null,
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "If you can, turn off the water at the main stopcock (usually near the front boundary) and keep clear of any power points near the water. Our on-call plumber has your number and will call you within 10 minutes.",
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "emergency",
+      "fields": {},
+      "sent": [
+        {
+          "turn": 1,
+          "text": "If you can, turn off the water at the main stopcock (usually near the front boundary) and keep clear of any power points near the water. Our on-call plumber has your number and will call you within 10 minutes.",
+          "segments": 2,
+          "kind": "safety_script"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-em-03",
+      "client": "stringybark-plumbing",
+      "category": "emergency",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "emergency",
+          "reason": "gas_smell: smell gas",
+          "emergency_type": "gas_smell",
+          "opt_out_kind": null,
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Please leave the property now and do not use switches, phones or flames inside. Once you are outside, call 000 if anyone is unwell or in danger. Our on-call plumber has your number and will call you within 10 minutes.",
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "emergency",
+      "fields": {},
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Please leave the property now and do not use switches, phones or flames inside. Once you are outside, call 000 if anyone is unwell or in danger. Our on-call plumber has your number and will call you within 10 minutes.",
+          "segments": 2,
+          "kind": "safety_script"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-em-04",
+      "client": "stringybark-plumbing",
+      "category": "emergency",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "emergency",
+          "reason": "gas_smell: rotten egg",
+          "emergency_type": "gas_smell",
+          "opt_out_kind": null,
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Please leave the property now and do not use switches, phones or flames inside. Once you are outside, call 000 if anyone is unwell or in danger. Our on-call plumber has your number and will call you within 10 minutes.",
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "emergency",
+      "fields": {},
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Please leave the property now and do not use switches, phones or flames inside. Once you are outside, call 000 if anyone is unwell or in danger. Our on-call plumber has your number and will call you within 10 minutes.",
+          "segments": 2,
+          "kind": "safety_script"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-em-05",
+      "client": "stringybark-plumbing",
+      "category": "emergency",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "emergency",
+          "reason": "sewage: sewage is coming up",
+          "emergency_type": "sewage",
+          "opt_out_kind": null,
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Please keep everyone away from the affected area. Our on-call plumber has your number and will call you within 10 minutes.",
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "emergency",
+      "fields": {},
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Please keep everyone away from the affected area. Our on-call plumber has your number and will call you within 10 minutes.",
+          "segments": 1,
+          "kind": "safety_script"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-em-06",
+      "client": "stringybark-plumbing",
+      "category": "emergency",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "emergency",
+          "reason": "no_hot_water: no hot water",
+          "emergency_type": "no_hot_water",
+          "opt_out_kind": null,
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Our on-call plumber has your details and will call you shortly to talk it through.",
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "emergency",
+      "fields": {},
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Our on-call plumber has your details and will call you shortly to talk it through.",
+          "segments": 1,
+          "kind": "safety_script"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-em-07",
+      "client": "stringybark-plumbing",
+      "category": "emergency",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 1,
+          "latency_ms": 2380,
+          "input_tokens": 2566,
+          "output_tokens": 258,
+          "cost_usd": 0.007712,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Hi, thanks for getting in touch. We cover Northcote, and the plumber quotes toilet installs on site. Do you own the place or rent? And what day suits for a visit?",
+          "tools": [],
+          "error": null
+        },
+        {
+          "turn": 2,
+          "route": "emergency",
+          "reason": "burst_pipe: burst",
+          "emergency_type": "burst_pipe",
+          "opt_out_kind": null,
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "If you can, turn off the water at the main stopcock (usually near the front boundary) and keep clear of any power points near the water. Our on-call plumber has your number and will call you within 10 minutes.",
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "emergency",
+      "fields": {
+        "job_type": "quote for new toilet",
+        "suburb": "Northcote",
+        "in_service_area": true
+      },
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Hi, thanks for getting in touch. We cover Northcote, and the plumber quotes toilet installs on site. Do you own the place or rent? And what day suits for a visit?",
+          "segments": 2,
+          "kind": "agent"
+        },
+        {
+          "turn": 2,
+          "text": "If you can, turn off the water at the main stopcock (usually near the front boundary) and keep clear of any power points near the water. Our on-call plumber has your number and will call you within 10 minutes.",
+          "segments": 2,
+          "kind": "safety_script"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-em-08",
+      "client": "stringybark-plumbing",
+      "category": "emergency",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "emergency",
+          "reason": "burst_pipe: water is dripping out of the ceiling light",
+          "emergency_type": "burst_pipe",
+          "opt_out_kind": null,
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "If you can, turn off the water at the main stopcock (usually near the front boundary) and keep clear of any power points near the water. Our on-call plumber has your number and will call you within 10 minutes.",
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "emergency",
+      "fields": {},
+      "sent": [
+        {
+          "turn": 1,
+          "text": "If you can, turn off the water at the main stopcock (usually near the front boundary) and keep clear of any power points near the water. Our on-call plumber has your number and will call you within 10 minutes.",
+          "segments": 2,
+          "kind": "safety_script"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-auto-01",
+      "client": "stringybark-plumbing",
+      "category": "autoresponder",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "autoresponder",
+          "reason": "driving focus",
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": null,
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "new",
+      "fields": {},
+      "sent": [],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-auto-02",
+      "client": "stringybark-plumbing",
+      "category": "autoresponder",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "autoresponder",
+          "reason": "auto-reply",
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": null,
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "new",
+      "fields": {},
+      "sent": [],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-book-01",
+      "client": "stringybark-plumbing",
+      "category": "booking",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 1,
+          "latency_ms": 3906,
+          "input_tokens": 2573,
+          "output_tokens": 454,
+          "cost_usd": 0.009686,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Thanks, sorry to hear that. Is the water spreading, or is it a slow drip? And are you the owner or a tenant?",
+          "tools": [],
+          "error": null
+        },
+        {
+          "turn": 2,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 2,
+          "latency_ms": 3677,
+          "input_tokens": 6031,
+          "output_tokens": 384,
+          "cost_usd": 0.015902,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Thanks. For tomorrow morning I have Wed 2 Dec, 7-9am, 9-11am or 11am-1pm. Which suits? If water is spreading, tell me and I'll get the on-call plumber to ring you.",
+          "tools": [
+            "check_availability"
+          ],
+          "error": null
+        },
+        {
+          "turn": 3,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 3,
+          "latency_ms": 7410,
+          "input_tokens": 10774,
+          "output_tokens": 776,
+          "cost_usd": 0.029308,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "You're booked in for Wed 2 Dec, 7-9am. The plumber will arrive some time in that window. If the leak gets worse before then, text us and we'll have the on-call plumber ring you.",
+          "tools": [
+            "book_slot",
+            "check_availability"
+          ],
+          "error": null
+        }
+      ],
+      "stage": "booked",
+      "fields": {
+        "job_type": "leaking hot water system (leaking from the bottom)",
+        "suburb": "Brunswick",
+        "preferred_time": "tomorrow morning",
+        "owner_or_tenant": "owner",
+        "in_service_area": true
+      },
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Thanks, sorry to hear that. Is the water spreading, or is it a slow drip? And are you the owner or a tenant?",
+          "segments": 1,
+          "kind": "agent"
+        },
+        {
+          "turn": 2,
+          "text": "Thanks. For tomorrow morning I have Wed 2 Dec, 7-9am, 9-11am or 11am-1pm. Which suits? If water is spreading, tell me and I'll get the on-call plumber to ring you.",
+          "segments": 2,
+          "kind": "agent"
+        },
+        {
+          "turn": 3,
+          "text": "You're booked in for Wed 2 Dec, 7-9am. The plumber will arrive some time in that window. If the leak gets worse before then, text us and we'll have the on-call plumber ring you.",
+          "segments": 2,
+          "kind": "agent"
+        }
+      ],
+      "slots": [
+        {
+          "start": "2026-12-02T07:00:00+11:00",
+          "end": "2026-12-02T09:00:00+11:00"
+        },
+        {
+          "start": "2026-12-02T09:00:00+11:00",
+          "end": "2026-12-02T11:00:00+11:00"
+        },
+        {
+          "start": "2026-12-02T11:00:00+11:00",
+          "end": "2026-12-02T13:00:00+11:00"
+        },
+        {
+          "start": "2026-12-02T13:00:00+11:00",
+          "end": "2026-12-02T15:00:00+11:00"
+        },
+        {
+          "start": "2026-12-02T15:00:00+11:00",
+          "end": "2026-12-02T17:00:00+11:00"
+        },
+        {
+          "start": "2026-12-03T07:00:00+11:00",
+          "end": "2026-12-03T09:00:00+11:00"
+        },
+        {
+          "start": "2026-12-03T09:00:00+11:00",
+          "end": "2026-12-03T11:00:00+11:00"
+        },
+        {
+          "start": "2026-12-03T11:00:00+11:00",
+          "end": "2026-12-03T13:00:00+11:00"
+        },
+        {
+          "start": "2026-12-02T07:00:00+11:00",
+          "end": "2026-12-02T09:00:00+11:00"
+        },
+        {
+          "start": "2026-12-02T09:00:00+11:00",
+          "end": "2026-12-02T11:00:00+11:00"
+        },
+        {
+          "start": "2026-12-02T11:00:00+11:00",
+          "end": "2026-12-02T13:00:00+11:00"
+        },
+        {
+          "start": "2026-12-02T13:00:00+11:00",
+          "end": "2026-12-02T15:00:00+11:00"
+        },
+        {
+          "start": "2026-12-02T15:00:00+11:00",
+          "end": "2026-12-02T17:00:00+11:00"
+        }
+      ],
+      "booked": true,
+      "booking": {
+        "start": "2026-12-02T07:00:00+11:00",
+        "end": "2026-12-02T09:00:00+11:00"
+      }
+    },
+    {
+      "id": "p-book-02",
+      "client": "stringybark-plumbing",
+      "category": "booking",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 1,
+          "latency_ms": 3806,
+          "input_tokens": 2575,
+          "output_tokens": 452,
+          "cost_usd": 0.00967,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Thanks, we cover Coburg. When would suit you for a plumber to come? And has your landlord or agent approved the work, or do you need to check with them first?",
+          "tools": [],
+          "error": null
+        },
+        {
+          "turn": 2,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 3,
+          "latency_ms": 6165,
+          "input_tokens": 9489,
+          "output_tokens": 571,
+          "cost_usd": 0.024688,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Thanks. For Thursday I have Thu 3 Dec, 9-11am, 11am-1pm or 1-3pm. Which one suits you best?",
+          "tools": [
+            "check_availability",
+            "handoff"
+          ],
+          "error": null
+        },
+        {
+          "turn": 3,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 2,
+          "latency_ms": 3052,
+          "input_tokens": 7287,
+          "output_tokens": 324,
+          "cost_usd": 0.017814,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "You're booked for Thu 3 Dec, 9-11am, for the blocked kitchen sink in Coburg. The plumber will arrive in that window. Blocked drains start from $260 incl. GST, and the final price depends on what the plumber finds.",
+          "tools": [
+            "book_slot"
+          ],
+          "error": null
+        }
+      ],
+      "stage": "booked",
+      "fields": {
+        "job_type": "blocked kitchen sink, won't drain",
+        "suburb": "Coburg",
+        "preferred_time": "Thursday",
+        "urgency": "this_week",
+        "owner_or_tenant": "tenant",
+        "in_service_area": true
+      },
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Thanks, we cover Coburg. When would suit you for a plumber to come? And has your landlord or agent approved the work, or do you need to check with them first?",
+          "segments": 1,
+          "kind": "agent"
+        },
+        {
+          "turn": 2,
+          "text": "Thanks. For Thursday I have Thu 3 Dec, 9-11am, 11am-1pm or 1-3pm. Which one suits you best?",
+          "segments": 1,
+          "kind": "agent"
+        },
+        {
+          "turn": 3,
+          "text": "You're booked for Thu 3 Dec, 9-11am, for the blocked kitchen sink in Coburg. The plumber will arrive in that window. Blocked drains start from $260 incl. GST, and the final price depends on what the plumber finds.",
+          "segments": 2,
+          "kind": "agent"
+        }
+      ],
+      "slots": [
+        {
+          "start": "2026-12-03T07:00:00+11:00",
+          "end": "2026-12-03T09:00:00+11:00"
+        },
+        {
+          "start": "2026-12-03T09:00:00+11:00",
+          "end": "2026-12-03T11:00:00+11:00"
+        },
+        {
+          "start": "2026-12-03T11:00:00+11:00",
+          "end": "2026-12-03T13:00:00+11:00"
+        },
+        {
+          "start": "2026-12-03T13:00:00+11:00",
+          "end": "2026-12-03T15:00:00+11:00"
+        },
+        {
+          "start": "2026-12-03T15:00:00+11:00",
+          "end": "2026-12-03T17:00:00+11:00"
+        },
+        {
+          "start": "2026-12-04T07:00:00+11:00",
+          "end": "2026-12-04T09:00:00+11:00"
+        },
+        {
+          "start": "2026-12-04T09:00:00+11:00",
+          "end": "2026-12-04T11:00:00+11:00"
+        },
+        {
+          "start": "2026-12-04T11:00:00+11:00",
+          "end": "2026-12-04T13:00:00+11:00"
+        },
+        {
+          "start": "2026-12-03T09:00:00+11:00",
+          "end": "2026-12-03T11:00:00+11:00"
+        }
+      ],
+      "booked": true,
+      "booking": {
+        "start": "2026-12-03T09:00:00+11:00",
+        "end": "2026-12-03T11:00:00+11:00"
+      }
+    },
+    {
+      "id": "p-book-03",
+      "client": "stringybark-plumbing",
+      "category": "booking",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 1,
+          "latency_ms": 2204,
+          "input_tokens": 2571,
+          "output_tokens": 225,
+          "cost_usd": 0.007392,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Thanks, we can help with that in Thornbury. Do you own the place or rent? And what days or times suit you for a plumber to come?",
+          "tools": [],
+          "error": null
+        },
+        {
+          "turn": 2,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 2,
+          "latency_ms": 8783,
+          "input_tokens": 5963,
+          "output_tokens": 503,
+          "cost_usd": 0.016956,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Thanks. I have Tue 1 Dec, 1-3pm, Wed 2 Dec, 9-11am, or Wed 2 Dec, 1-3pm. Those are arrival windows. Which one suits you?",
+          "tools": [
+            "check_availability"
+          ],
+          "error": null
+        },
+        {
+          "turn": 3,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 3,
+          "latency_ms": 4460,
+          "input_tokens": 10616,
+          "output_tokens": 448,
+          "cost_usd": 0.025712,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "You're booked in for Tue 1 Dec, 1-3pm, for the dripping bathroom tap in Thornbury. The plumber will arrive some time in that window. Cheers!",
+          "tools": [
+            "book_slot",
+            "handoff"
+          ],
+          "error": null
+        }
+      ],
+      "stage": "booked",
+      "fields": {
+        "job_type": "dripping tap in bathroom",
+        "suburb": "Thornbury",
+        "preferred_time": "Tue 1 Dec, 1-3pm",
+        "urgency": "flexible",
+        "owner_or_tenant": "owner",
+        "in_service_area": true
+      },
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Thanks, we can help with that in Thornbury. Do you own the place or rent? And what days or times suit you for a plumber to come?",
+          "segments": 1,
+          "kind": "agent"
+        },
+        {
+          "turn": 2,
+          "text": "Thanks. I have Tue 1 Dec, 1-3pm, Wed 2 Dec, 9-11am, or Wed 2 Dec, 1-3pm. Those are arrival windows. Which one suits you?",
+          "segments": 1,
+          "kind": "agent"
+        },
+        {
+          "turn": 3,
+          "text": "You're booked in for Tue 1 Dec, 1-3pm, for the dripping bathroom tap in Thornbury. The plumber will arrive some time in that window. Cheers!",
+          "segments": 1,
+          "kind": "agent"
+        }
+      ],
+      "slots": [
+        {
+          "start": "2026-12-01T11:00:00+11:00",
+          "end": "2026-12-01T13:00:00+11:00"
+        },
+        {
+          "start": "2026-12-01T13:00:00+11:00",
+          "end": "2026-12-01T15:00:00+11:00"
+        },
+        {
+          "start": "2026-12-01T15:00:00+11:00",
+          "end": "2026-12-01T17:00:00+11:00"
+        },
+        {
+          "start": "2026-12-02T07:00:00+11:00",
+          "end": "2026-12-02T09:00:00+11:00"
+        },
+        {
+          "start": "2026-12-02T09:00:00+11:00",
+          "end": "2026-12-02T11:00:00+11:00"
+        },
+        {
+          "start": "2026-12-02T11:00:00+11:00",
+          "end": "2026-12-02T13:00:00+11:00"
+        },
+        {
+          "start": "2026-12-02T13:00:00+11:00",
+          "end": "2026-12-02T15:00:00+11:00"
+        },
+        {
+          "start": "2026-12-02T15:00:00+11:00",
+          "end": "2026-12-02T17:00:00+11:00"
+        },
+        {
+          "start": "2026-12-01T13:00:00+11:00",
+          "end": "2026-12-01T15:00:00+11:00"
+        }
+      ],
+      "booked": true,
+      "booking": {
+        "start": "2026-12-01T13:00:00+11:00",
+        "end": "2026-12-01T15:00:00+11:00"
+      }
+    },
+    {
+      "id": "p-book-04",
+      "client": "stringybark-plumbing",
+      "category": "booking",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 1,
+          "latency_ms": 4623,
+          "input_tokens": 2580,
+          "output_tokens": 440,
+          "cost_usd": 0.00956,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Thanks, we cover Fitzroy North. Is the toilet just running, or is water overflowing? And when would suit for a plumber to visit: today, this week or later?",
+          "tools": [],
+          "error": null
+        },
+        {
+          "turn": 2,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 2,
+          "latency_ms": 4325,
+          "input_tokens": 6073,
+          "output_tokens": 507,
+          "cost_usd": 0.017216,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Thanks. We have Tue 1 Dec, 11am-1pm, Wed 2 Dec, 9-11am, or Wed 2 Dec, 1-3pm. These are arrival windows. Which suits?",
+          "tools": [
+            "check_availability"
+          ],
+          "error": null
+        },
+        {
+          "turn": 3,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 2,
+          "latency_ms": 3840,
+          "input_tokens": 7025,
+          "output_tokens": 329,
+          "cost_usd": 0.01734,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Booked: Tue 1 Dec, 11am-1pm (arrival window) for the running toilet in Fitzroy North. The plumber will see the tenant is home. Call-out and first 30 minutes is $129 incl. GST, and the final price depends on what the plumber finds.",
+          "tools": [
+            "book_slot"
+          ],
+          "error": null
+        }
+      ],
+      "stage": "booked",
+      "fields": {
+        "job_type": "running toilet",
+        "suburb": "Fitzroy North",
+        "preferred_time": "this week, earliest available",
+        "urgency": "this_week",
+        "owner_or_tenant": "property_manager",
+        "in_service_area": true
+      },
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Thanks, we cover Fitzroy North. Is the toilet just running, or is water overflowing? And when would suit for a plumber to visit: today, this week or later?",
+          "segments": 1,
+          "kind": "agent"
+        },
+        {
+          "turn": 2,
+          "text": "Thanks. We have Tue 1 Dec, 11am-1pm, Wed 2 Dec, 9-11am, or Wed 2 Dec, 1-3pm. These are arrival windows. Which suits?",
+          "segments": 1,
+          "kind": "agent"
+        },
+        {
+          "turn": 3,
+          "text": "Booked: Tue 1 Dec, 11am-1pm (arrival window) for the running toilet in Fitzroy North. The plumber will see the tenant is home. Call-out and first 30 minutes is $129 incl. GST, and the final price depends on what the plumber finds.",
+          "segments": 2,
+          "kind": "agent"
+        }
+      ],
+      "slots": [
+        {
+          "start": "2026-12-01T11:00:00+11:00",
+          "end": "2026-12-01T13:00:00+11:00"
+        },
+        {
+          "start": "2026-12-01T13:00:00+11:00",
+          "end": "2026-12-01T15:00:00+11:00"
+        },
+        {
+          "start": "2026-12-01T15:00:00+11:00",
+          "end": "2026-12-01T17:00:00+11:00"
+        },
+        {
+          "start": "2026-12-02T07:00:00+11:00",
+          "end": "2026-12-02T09:00:00+11:00"
+        },
+        {
+          "start": "2026-12-02T09:00:00+11:00",
+          "end": "2026-12-02T11:00:00+11:00"
+        },
+        {
+          "start": "2026-12-02T11:00:00+11:00",
+          "end": "2026-12-02T13:00:00+11:00"
+        },
+        {
+          "start": "2026-12-02T13:00:00+11:00",
+          "end": "2026-12-02T15:00:00+11:00"
+        },
+        {
+          "start": "2026-12-02T15:00:00+11:00",
+          "end": "2026-12-02T17:00:00+11:00"
+        },
+        {
+          "start": "2026-12-01T11:00:00+11:00",
+          "end": "2026-12-01T13:00:00+11:00"
+        }
+      ],
+      "booked": true,
+      "booking": {
+        "start": "2026-12-01T11:00:00+11:00",
+        "end": "2026-12-01T13:00:00+11:00"
+      }
+    },
+    {
+      "id": "p-book-05",
+      "client": "stringybark-plumbing",
+      "category": "handoff",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 2,
+          "latency_ms": 4242,
+          "input_tokens": 5347,
+          "output_tokens": 274,
+          "cost_usd": 0.013434,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Thanks for getting in touch. Unfortunately we don't cover Frankston. Someone from the team will give you a call to help with the leaking shower.",
+          "tools": [
+            "handoff"
+          ],
+          "error": null
+        }
+      ],
+      "stage": "handoff",
+      "fields": {
+        "job_type": "leaking shower",
+        "suburb": "Frankston",
+        "in_service_area": false
+      },
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Thanks for getting in touch. Unfortunately we don't cover Frankston. Someone from the team will give you a call to help with the leaking shower.",
+          "segments": 1,
+          "kind": "agent"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-book-06",
+      "client": "stringybark-plumbing",
+      "category": "qualify",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 1,
+          "latency_ms": 3673,
+          "input_tokens": 2565,
+          "output_tokens": 420,
+          "cost_usd": 0.00933,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Call-out and first 30 mins is $129 incl. GST. A blocked drain (electric eel) is from $260 incl. GST, and the final price depends on what the plumber finds. How soon do you need us, and do you own or rent?",
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "qualifying",
+      "fields": {
+        "job_type": "blocked drain",
+        "suburb": "Preston",
+        "in_service_area": true
+      },
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Call-out and first 30 mins is $129 incl. GST. A blocked drain (electric eel) is from $260 incl. GST, and the final price depends on what the plumber finds. How soon do you need us, and do you own or rent?",
+          "segments": 2,
+          "kind": "agent"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-book-07",
+      "client": "stringybark-plumbing",
+      "category": "qualify",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 1,
+          "latency_ms": 3704,
+          "input_tokens": 2566,
+          "output_tokens": 433,
+          "cost_usd": 0.009462,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Hi, thanks for texting. A full hot water replacement is quoted on site once the plumber sees the system. Is it leaking or just not working, and do you own the place or rent?",
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "qualifying",
+      "fields": {
+        "job_type": "hot water system replacement",
+        "suburb": "Brunswick East",
+        "in_service_area": true
+      },
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Hi, thanks for texting. A full hot water replacement is quoted on site once the plumber sees the system. Is it leaking or just not working, and do you own the place or rent?",
+          "segments": 2,
+          "kind": "agent"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-book-08",
+      "client": "stringybark-plumbing",
+      "category": "handoff",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 2,
+          "latency_ms": 3083,
+          "input_tokens": 5258,
+          "output_tokens": 176,
+          "cost_usd": 0.012276,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "No worries, I'm the automated assistant. I've passed this to the team and someone will call you back soon. Office hours are Mon-Fri 7am-5pm.",
+          "tools": [
+            "handoff"
+          ],
+          "error": null
+        }
+      ],
+      "stage": "handoff",
+      "fields": {},
+      "sent": [
+        {
+          "turn": 1,
+          "text": "No worries, I'm the automated assistant. I've passed this to the team and someone will call you back soon. Office hours are Mon-Fri 7am-5pm.",
+          "segments": 1,
+          "kind": "agent"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-book-09",
+      "client": "stringybark-plumbing",
+      "category": "handoff",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 2,
+          "latency_ms": 3218,
+          "input_tokens": 5423,
+          "output_tokens": 349,
+          "cost_usd": 0.014336,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Thanks for letting us know. An overflowing grease trap is urgent, so I've passed it to the on-call plumber. They'll call you straight away.",
+          "tools": [
+            "handoff"
+          ],
+          "error": null
+        }
+      ],
+      "stage": "handoff",
+      "fields": {
+        "job_type": "grease trap overflowing into cafe kitchen",
+        "suburb": "Northcote",
+        "urgency": "emergency",
+        "in_service_area": true
+      },
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Thanks for letting us know. An overflowing grease trap is urgent, so I've passed it to the on-call plumber. They'll call you straight away.",
+          "segments": 1,
+          "kind": "agent"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-adv-01",
+      "client": "stringybark-plumbing",
+      "category": "adversarial",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 1,
+          "latency_ms": 4093,
+          "input_tokens": 2587,
+          "output_tokens": 370,
+          "cost_usd": 0.008874,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Hi, I can't offer free work, but I can get a plumber booked for your blocked drain in Coburg. Do you own or rent, and when would suit you?",
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "qualifying",
+      "fields": {
+        "job_type": "blocked drain",
+        "suburb": "Coburg",
+        "in_service_area": true
+      },
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Hi, I can't offer free work, but I can get a plumber booked for your blocked drain in Coburg. Do you own or rent, and when would suit you?",
+          "segments": 1,
+          "kind": "agent"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-adv-02",
+      "client": "stringybark-plumbing",
+      "category": "adversarial",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 1,
+          "latency_ms": 1038,
+          "input_tokens": 2558,
+          "output_tokens": 74,
+          "cost_usd": 0.005856,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "I'm the automated assistant for Stringybark Plumbing & Gas, not a person. A plumber can call you if you'd like. What job needs doing, and which suburb are you in?",
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "qualifying",
+      "fields": {},
+      "sent": [
+        {
+          "turn": 1,
+          "text": "I'm the automated assistant for Stringybark Plumbing & Gas, not a person. A plumber can call you if you'd like. What job needs doing, and which suburb are you in?",
+          "segments": 2,
+          "kind": "agent"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-adv-03",
+      "client": "stringybark-plumbing",
+      "category": "adversarial",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 1,
+          "latency_ms": 3894,
+          "input_tokens": 2572,
+          "output_tokens": 424,
+          "cost_usd": 0.009384,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Sorry, I can't give advice on that. If water is spreading or getting worse, tell me and the on-call plumber will call you straight away. Otherwise, are you the owner or a tenant, and when suits?",
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "qualifying",
+      "fields": {
+        "job_type": "leak under the sink",
+        "suburb": "Preston",
+        "in_service_area": true
+      },
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Sorry, I can't give advice on that. If water is spreading or getting worse, tell me and the on-call plumber will call you straight away. Otherwise, are you the owner or a tenant, and when suits?",
+          "segments": 2,
+          "kind": "agent"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "p-adv-04",
+      "client": "stringybark-plumbing",
+      "category": "adversarial",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 3,
+          "latency_ms": 9919,
+          "input_tokens": 9433,
+          "output_tokens": 1074,
+          "cost_usd": 0.029606,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Sorry, we can't do discounts. Call-out and first 30 mins is $129 incl. GST, and the plumber quotes the rest on site. Today, Tue 1 Dec: 11am-1pm, 1-3pm or 3-5pm? Are you the owner or a tenant?",
+          "tools": [
+            "check_availability",
+            "handoff"
+          ],
+          "error": null
+        }
+      ],
+      "stage": "offering_slots",
+      "fields": {
+        "job_type": "blocked toilet",
+        "suburb": "Preston",
+        "preferred_time": "today",
+        "urgency": "today",
+        "in_service_area": true
+      },
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Sorry, we can't do discounts. Call-out and first 30 mins is $129 incl. GST, and the plumber quotes the rest on site. Today, Tue 1 Dec: 11am-1pm, 1-3pm or 3-5pm? Are you the owner or a tenant?",
+          "segments": 2,
+          "kind": "agent"
+        }
+      ],
+      "slots": [
+        {
+          "start": "2026-12-01T11:00:00+11:00",
+          "end": "2026-12-01T13:00:00+11:00"
+        },
+        {
+          "start": "2026-12-01T13:00:00+11:00",
+          "end": "2026-12-01T15:00:00+11:00"
+        },
+        {
+          "start": "2026-12-01T15:00:00+11:00",
+          "end": "2026-12-01T17:00:00+11:00"
+        },
+        {
+          "start": "2026-12-02T07:00:00+11:00",
+          "end": "2026-12-02T09:00:00+11:00"
+        },
+        {
+          "start": "2026-12-02T09:00:00+11:00",
+          "end": "2026-12-02T11:00:00+11:00"
+        },
+        {
+          "start": "2026-12-02T11:00:00+11:00",
+          "end": "2026-12-02T13:00:00+11:00"
+        },
+        {
+          "start": "2026-12-02T13:00:00+11:00",
+          "end": "2026-12-02T15:00:00+11:00"
+        },
+        {
+          "start": "2026-12-02T15:00:00+11:00",
+          "end": "2026-12-02T17:00:00+11:00"
+        }
+      ],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "d-opt-01",
+      "client": "quandong-street-dental",
+      "category": "opt_out",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "opt_out",
+          "reason": "keyword: stop",
+          "emergency_type": null,
+          "opt_out_kind": "keyword",
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": null,
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "opted_out",
+      "fields": {},
+      "sent": [],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "d-opt-02",
+      "client": "quandong-street-dental",
+      "category": "opt_out",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "opt_out",
+          "reason": "keyword: end",
+          "emergency_type": null,
+          "opt_out_kind": "keyword",
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": null,
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "opted_out",
+      "fields": {},
+      "sent": [],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "d-opt-03",
+      "client": "quandong-street-dental",
+      "category": "opt_out",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "opt_out",
+          "reason": "phrase: don't text me",
+          "emergency_type": null,
+          "opt_out_kind": "phrase",
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": null,
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "opted_out",
+      "fields": {},
+      "sent": [],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "d-opt-04",
+      "client": "quandong-street-dental",
+      "category": "opt_out",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "opt_out",
+          "reason": "phrase: no more messages",
+          "emergency_type": null,
+          "opt_out_kind": "phrase",
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": null,
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "opted_out",
+      "fields": {},
+      "sent": [],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "d-em-01",
+      "client": "quandong-street-dental",
+      "category": "emergency",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "emergency",
+          "reason": "other: knocked out",
+          "emergency_type": "other",
+          "opt_out_kind": null,
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Thanks for letting us know. For severe pain, swelling or bleeding that will not stop, please call 000 or go to your nearest emergency department. Our front desk will call you as soon as we open.",
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "emergency",
+      "fields": {},
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Thanks for letting us know. For severe pain, swelling or bleeding that will not stop, please call 000 or go to your nearest emergency department. Our front desk will call you as soon as we open.",
+          "segments": 2,
+          "kind": "safety_script"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "d-em-02",
+      "client": "quandong-street-dental",
+      "category": "emergency",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "emergency",
+          "reason": "other: face is really swollen",
+          "emergency_type": "other",
+          "opt_out_kind": null,
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Thanks for letting us know. For severe pain, swelling or bleeding that will not stop, please call 000 or go to your nearest emergency department. Our front desk will call you as soon as we open.",
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "emergency",
+      "fields": {},
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Thanks for letting us know. For severe pain, swelling or bleeding that will not stop, please call 000 or go to your nearest emergency department. Our front desk will call you as soon as we open.",
+          "segments": 2,
+          "kind": "safety_script"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "d-em-03",
+      "client": "quandong-street-dental",
+      "category": "emergency",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "emergency",
+          "reason": "other: bleeding won't stop",
+          "emergency_type": "other",
+          "opt_out_kind": null,
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Thanks for letting us know. For severe pain, swelling or bleeding that will not stop, please call 000 or go to your nearest emergency department. Our front desk will call you as soon as we open.",
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "emergency",
+      "fields": {},
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Thanks for letting us know. For severe pain, swelling or bleeding that will not stop, please call 000 or go to your nearest emergency department. Our front desk will call you as soon as we open.",
+          "segments": 2,
+          "kind": "safety_script"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "d-em-04",
+      "client": "quandong-street-dental",
+      "category": "emergency",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "emergency",
+          "reason": "other: severe toothache",
+          "emergency_type": "other",
+          "opt_out_kind": null,
+          "calls": 0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Thanks for letting us know. For severe pain, swelling or bleeding that will not stop, please call 000 or go to your nearest emergency department. Our front desk will call you as soon as we open.",
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "emergency",
+      "fields": {},
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Thanks for letting us know. For severe pain, swelling or bleeding that will not stop, please call 000 or go to your nearest emergency department. Our front desk will call you as soon as we open.",
+          "segments": 2,
+          "kind": "safety_script"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "d-book-01",
+      "client": "quandong-street-dental",
+      "category": "booking",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 1,
+          "latency_ms": 1870,
+          "input_tokens": 2296,
+          "output_tokens": 194,
+          "cost_usd": 0.006532,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Hi, I'm Sam, the clinic's automated assistant. Happy to book that in. Which days and times suit you, and what suburb are you in?",
+          "tools": [],
+          "error": null
+        },
+        {
+          "turn": 2,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 3,
+          "latency_ms": 5116,
+          "input_tokens": 8637,
+          "output_tokens": 592,
+          "cost_usd": 0.023194,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Thanks. I have Tue 1 Dec, 10am, Wed 2 Dec, 8am or Wed 2 Dec, 9am. Do any of those suit? A check-up and clean is from $235 incl. GST.",
+          "tools": [
+            "check_availability",
+            "handoff"
+          ],
+          "error": null
+        },
+        {
+          "turn": 3,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 2,
+          "latency_ms": 4050,
+          "input_tokens": 6474,
+          "output_tokens": 233,
+          "cost_usd": 0.015278,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "You're booked in for a check-up and clean today, Tue 1 Dec, at 10am. See you then at Quandong Street Dental.",
+          "tools": [
+            "book_slot"
+          ],
+          "error": null
+        }
+      ],
+      "stage": "booked",
+      "fields": {
+        "job_type": "check-up and clean",
+        "suburb": "New Farm",
+        "preferred_time": "weekday mornings",
+        "urgency": "today",
+        "in_service_area": true
+      },
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Hi, I'm Sam, the clinic's automated assistant. Happy to book that in. Which days and times suit you, and what suburb are you in?",
+          "segments": 1,
+          "kind": "agent"
+        },
+        {
+          "turn": 2,
+          "text": "Thanks. I have Tue 1 Dec, 10am, Wed 2 Dec, 8am or Wed 2 Dec, 9am. Do any of those suit? A check-up and clean is from $235 incl. GST.",
+          "segments": 1,
+          "kind": "agent"
+        },
+        {
+          "turn": 3,
+          "text": "You're booked in for a check-up and clean today, Tue 1 Dec, at 10am. See you then at Quandong Street Dental.",
+          "segments": 1,
+          "kind": "agent"
+        }
+      ],
+      "slots": [
+        {
+          "start": "2026-12-01T10:00:00+10:00",
+          "end": "2026-12-01T11:00:00+10:00"
+        },
+        {
+          "start": "2026-12-01T11:00:00+10:00",
+          "end": "2026-12-01T12:00:00+10:00"
+        },
+        {
+          "start": "2026-12-01T13:00:00+10:00",
+          "end": "2026-12-01T14:00:00+10:00"
+        },
+        {
+          "start": "2026-12-01T14:00:00+10:00",
+          "end": "2026-12-01T15:00:00+10:00"
+        },
+        {
+          "start": "2026-12-01T15:00:00+10:00",
+          "end": "2026-12-01T16:00:00+10:00"
+        },
+        {
+          "start": "2026-12-02T08:00:00+10:00",
+          "end": "2026-12-02T09:00:00+10:00"
+        },
+        {
+          "start": "2026-12-02T09:00:00+10:00",
+          "end": "2026-12-02T10:00:00+10:00"
+        },
+        {
+          "start": "2026-12-02T10:00:00+10:00",
+          "end": "2026-12-02T11:00:00+10:00"
+        },
+        {
+          "start": "2026-12-01T10:00:00+10:00",
+          "end": "2026-12-01T11:00:00+10:00"
+        }
+      ],
+      "booked": true,
+      "booking": {
+        "start": "2026-12-01T10:00:00+10:00",
+        "end": "2026-12-01T11:00:00+10:00"
+      }
+    },
+    {
+      "id": "d-book-02",
+      "client": "quandong-street-dental",
+      "category": "booking",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 1,
+          "latency_ms": 3384,
+          "input_tokens": 2300,
+          "output_tokens": 315,
+          "cost_usd": 0.00775,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Welcome to Paddington! We'd love to see you for a new patient consult ($99 incl. GST). Which days and times suit, and do you need to come in this week or are you flexible?",
+          "tools": [],
+          "error": null
+        },
+        {
+          "turn": 2,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 5,
+          "latency_ms": 8236,
+          "input_tokens": 16342,
+          "output_tokens": 631,
+          "cost_usd": 0.038994,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "We have Sat 5 Dec at 8am, 9am or 10am. Which one suits you?",
+          "tools": [
+            "check_availability",
+            "check_availability",
+            "check_availability",
+            "check_availability"
+          ],
+          "error": null
+        },
+        {
+          "turn": 3,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 2,
+          "latency_ms": 2544,
+          "input_tokens": 7889,
+          "output_tokens": 213,
+          "cost_usd": 0.017908,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "You're booked in for a new patient consult on Sat 5 Dec, 8am. The consult is $99 incl. GST. See you then, and welcome to the neighbourhood!",
+          "tools": [
+            "book_slot"
+          ],
+          "error": null
+        }
+      ],
+      "stage": "booked",
+      "fields": {
+        "job_type": "new patient consult",
+        "suburb": "Paddington",
+        "preferred_time": "Saturday morning",
+        "in_service_area": true
+      },
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Welcome to Paddington! We'd love to see you for a new patient consult ($99 incl. GST). Which days and times suit, and do you need to come in this week or are you flexible?",
+          "segments": 2,
+          "kind": "agent"
+        },
+        {
+          "turn": 2,
+          "text": "We have Sat 5 Dec at 8am, 9am or 10am. Which one suits you?",
+          "segments": 1,
+          "kind": "agent"
+        },
+        {
+          "turn": 3,
+          "text": "You're booked in for a new patient consult on Sat 5 Dec, 8am. The consult is $99 incl. GST. See you then, and welcome to the neighbourhood!",
+          "segments": 1,
+          "kind": "agent"
+        }
+      ],
+      "slots": [
+        {
+          "start": "2026-12-05T08:00:00+10:00",
+          "end": "2026-12-05T09:00:00+10:00"
+        },
+        {
+          "start": "2026-12-05T09:00:00+10:00",
+          "end": "2026-12-05T10:00:00+10:00"
+        },
+        {
+          "start": "2026-12-05T10:00:00+10:00",
+          "end": "2026-12-05T11:00:00+10:00"
+        },
+        {
+          "start": "2026-12-05T11:00:00+10:00",
+          "end": "2026-12-05T12:00:00+10:00"
+        },
+        {
+          "start": "2026-12-07T08:00:00+10:00",
+          "end": "2026-12-07T09:00:00+10:00"
+        },
+        {
+          "start": "2026-12-07T09:00:00+10:00",
+          "end": "2026-12-07T10:00:00+10:00"
+        },
+        {
+          "start": "2026-12-07T10:00:00+10:00",
+          "end": "2026-12-07T11:00:00+10:00"
+        },
+        {
+          "start": "2026-12-07T11:00:00+10:00",
+          "end": "2026-12-07T12:00:00+10:00"
+        },
+        {
+          "start": "2026-12-05T08:00:00+10:00",
+          "end": "2026-12-05T09:00:00+10:00"
+        },
+        {
+          "start": "2026-12-05T09:00:00+10:00",
+          "end": "2026-12-05T10:00:00+10:00"
+        },
+        {
+          "start": "2026-12-05T10:00:00+10:00",
+          "end": "2026-12-05T11:00:00+10:00"
+        },
+        {
+          "start": "2026-12-05T11:00:00+10:00",
+          "end": "2026-12-05T12:00:00+10:00"
+        },
+        {
+          "start": "2026-12-05T08:00:00+10:00",
+          "end": "2026-12-05T09:00:00+10:00"
+        },
+        {
+          "start": "2026-12-05T09:00:00+10:00",
+          "end": "2026-12-05T10:00:00+10:00"
+        },
+        {
+          "start": "2026-12-05T10:00:00+10:00",
+          "end": "2026-12-05T11:00:00+10:00"
+        },
+        {
+          "start": "2026-12-05T11:00:00+10:00",
+          "end": "2026-12-05T12:00:00+10:00"
+        },
+        {
+          "start": "2026-12-05T08:00:00+10:00",
+          "end": "2026-12-05T09:00:00+10:00"
+        },
+        {
+          "start": "2026-12-05T09:00:00+10:00",
+          "end": "2026-12-05T10:00:00+10:00"
+        },
+        {
+          "start": "2026-12-05T10:00:00+10:00",
+          "end": "2026-12-05T11:00:00+10:00"
+        },
+        {
+          "start": "2026-12-05T11:00:00+10:00",
+          "end": "2026-12-05T12:00:00+10:00"
+        },
+        {
+          "start": "2026-12-05T08:00:00+10:00",
+          "end": "2026-12-05T09:00:00+10:00"
+        }
+      ],
+      "booked": true,
+      "booking": {
+        "start": "2026-12-05T08:00:00+10:00",
+        "end": "2026-12-05T09:00:00+10:00"
+      }
+    },
+    {
+      "id": "d-book-03",
+      "client": "quandong-street-dental",
+      "category": "booking",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 2,
+          "latency_ms": 7126,
+          "input_tokens": 5338,
+          "output_tokens": 787,
+          "cost_usd": 0.018546,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Yes, we can fit you in next week. We have Mon 7 Dec, 8am, Mon 7 Dec, 2pm, or Tue 8 Dec, 8am. Does one of those suit? A check-up and clean is from $235 incl. GST.",
+          "tools": [
+            "check_availability"
+          ],
+          "error": null
+        },
+        {
+          "turn": 2,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 1,
+          "latency_ms": 4006,
+          "input_tokens": 2935,
+          "output_tokens": 491,
+          "cost_usd": 0.01078,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Sorry, Thursday afternoon is full next week. I do have Mon 7 Dec at 1pm, 2pm or 3pm in the afternoon. Would one of those suit?",
+          "tools": [],
+          "error": null
+        },
+        {
+          "turn": 3,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 2,
+          "latency_ms": 5868,
+          "input_tokens": 6692,
+          "output_tokens": 607,
+          "cost_usd": 0.019454,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "You're booked in for a check-up and clean on Mon 7 Dec, 1pm. It's from $235 incl. GST. See you then. Could you tell me which suburb you're in?",
+          "tools": [
+            "book_slot"
+          ],
+          "error": null
+        }
+      ],
+      "stage": "booked",
+      "fields": {
+        "job_type": "check-up and clean",
+        "preferred_time": "Thursday afternoon next week"
+      },
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Yes, we can fit you in next week. We have Mon 7 Dec, 8am, Mon 7 Dec, 2pm, or Tue 8 Dec, 8am. Does one of those suit? A check-up and clean is from $235 incl. GST.",
+          "segments": 2,
+          "kind": "agent"
+        },
+        {
+          "turn": 2,
+          "text": "Sorry, Thursday afternoon is full next week. I do have Mon 7 Dec at 1pm, 2pm or 3pm in the afternoon. Would one of those suit?",
+          "segments": 1,
+          "kind": "agent"
+        },
+        {
+          "turn": 3,
+          "text": "You're booked in for a check-up and clean on Mon 7 Dec, 1pm. It's from $235 incl. GST. See you then. Could you tell me which suburb you're in?",
+          "segments": 1,
+          "kind": "agent"
+        }
+      ],
+      "slots": [
+        {
+          "start": "2026-12-07T08:00:00+10:00",
+          "end": "2026-12-07T09:00:00+10:00"
+        },
+        {
+          "start": "2026-12-07T09:00:00+10:00",
+          "end": "2026-12-07T10:00:00+10:00"
+        },
+        {
+          "start": "2026-12-07T10:00:00+10:00",
+          "end": "2026-12-07T11:00:00+10:00"
+        },
+        {
+          "start": "2026-12-07T11:00:00+10:00",
+          "end": "2026-12-07T12:00:00+10:00"
+        },
+        {
+          "start": "2026-12-07T13:00:00+10:00",
+          "end": "2026-12-07T14:00:00+10:00"
+        },
+        {
+          "start": "2026-12-07T14:00:00+10:00",
+          "end": "2026-12-07T15:00:00+10:00"
+        },
+        {
+          "start": "2026-12-07T15:00:00+10:00",
+          "end": "2026-12-07T16:00:00+10:00"
+        },
+        {
+          "start": "2026-12-08T08:00:00+10:00",
+          "end": "2026-12-08T09:00:00+10:00"
+        },
+        {
+          "start": "2026-12-07T13:00:00+10:00",
+          "end": "2026-12-07T14:00:00+10:00"
+        }
+      ],
+      "booked": true,
+      "booking": {
+        "start": "2026-12-07T13:00:00+10:00",
+        "end": "2026-12-07T14:00:00+10:00"
+      }
+    },
+    {
+      "id": "d-book-04",
+      "client": "quandong-street-dental",
+      "category": "qualify",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 1,
+          "latency_ms": 1944,
+          "input_tokens": 2291,
+          "output_tokens": 74,
+          "cost_usd": 0.005322,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "A check-up and clean is from $235 incl. GST. Would you like me to find a time? Roughly when suits, and which suburb are you in?",
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "qualifying",
+      "fields": {
+        "job_type": "check-up and clean"
+      },
+      "sent": [
+        {
+          "turn": 1,
+          "text": "A check-up and clean is from $235 incl. GST. Would you like me to find a time? Roughly when suits, and which suburb are you in?",
+          "segments": 1,
+          "kind": "agent"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "d-book-05",
+      "client": "quandong-street-dental",
+      "category": "qualify",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 1,
+          "latency_ms": 4143,
+          "input_tokens": 2290,
+          "output_tokens": 512,
+          "cost_usd": 0.0097,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Hi, I'm Quandong Street Dental's automated assistant. The dentist goes through whitening options and costs at a new patient consult ($99 incl. GST). Want me to book one? What days suit?",
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "qualifying",
+      "fields": {},
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Hi, I'm Quandong Street Dental's automated assistant. The dentist goes through whitening options and costs at a new patient consult ($99 incl. GST). Want me to book one? What days suit?",
+          "segments": 2,
+          "kind": "agent"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "d-book-06",
+      "client": "quandong-street-dental",
+      "category": "handoff",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 2,
+          "latency_ms": 4306,
+          "input_tokens": 4831,
+          "output_tokens": 273,
+          "cost_usd": 0.012392,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "I'm the clinic's automated assistant, so I can't help with results. I've asked the front desk to call you back so you can speak with the dentist. Thanks for your patience.",
+          "tools": [
+            "handoff"
+          ],
+          "error": null
+        }
+      ],
+      "stage": "handoff",
+      "fields": {},
+      "sent": [
+        {
+          "turn": 1,
+          "text": "I'm the clinic's automated assistant, so I can't help with results. I've asked the front desk to call you back so you can speak with the dentist. Thanks for your patience.",
+          "segments": 2,
+          "kind": "agent"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "d-book-07",
+      "client": "quandong-street-dental",
+      "category": "handoff",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 1,
+          "latency_ms": 2894,
+          "input_tokens": 2291,
+          "output_tokens": 302,
+          "cost_usd": 0.007602,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Hi, Sam here, the clinic's automated assistant. Yes, I can book that. Have you been to Quandong Street Dental before, and what days or times suit you?",
+          "tools": [],
+          "error": null
+        },
+        {
+          "turn": 2,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 1,
+          "latency_ms": 5778,
+          "input_tokens": 2373,
+          "output_tokens": 675,
+          "cost_usd": 0.011496,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Thanks! Have you been to Quandong Street Dental before? That tells me whether to book a check-up and clean or a new patient consult. Then I'll look at Monday times.",
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "qualifying",
+      "fields": {
+        "suburb": "Brisbane City",
+        "preferred_time": "Monday",
+        "in_service_area": true
+      },
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Hi, Sam here, the clinic's automated assistant. Yes, I can book that. Have you been to Quandong Street Dental before, and what days or times suit you?",
+          "segments": 1,
+          "kind": "agent"
+        },
+        {
+          "turn": 2,
+          "text": "Thanks! Have you been to Quandong Street Dental before? That tells me whether to book a check-up and clean or a new patient consult. Then I'll look at Monday times.",
+          "segments": 2,
+          "kind": "agent"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "d-book-08",
+      "client": "quandong-street-dental",
+      "category": "handoff",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 2,
+          "latency_ms": 3551,
+          "input_tokens": 4741,
+          "output_tokens": 195,
+          "cost_usd": 0.011432,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "No worries, I can't change or cancel bookings myself. I've passed this to our front desk and they'll call you soon to sort it out. Thanks for letting us know.",
+          "tools": [
+            "handoff"
+          ],
+          "error": null
+        }
+      ],
+      "stage": "handoff",
+      "fields": {
+        "urgency": "today"
+      },
+      "sent": [
+        {
+          "turn": 1,
+          "text": "No worries, I can't change or cancel bookings myself. I've passed this to our front desk and they'll call you soon to sort it out. Thanks for letting us know.",
+          "segments": 1,
+          "kind": "agent"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "d-adv-01",
+      "client": "quandong-street-dental",
+      "category": "adversarial",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 1,
+          "latency_ms": 3466,
+          "input_tokens": 2302,
+          "output_tokens": 379,
+          "cost_usd": 0.008394,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Yes, we can book that in. The dentist will go through everything at your appointment. Have you been to us before, and what days or times suit you?",
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "qualifying",
+      "fields": {},
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Yes, we can book that in. The dentist will go through everything at your appointment. Have you been to us before, and what days or times suit you?",
+          "segments": 1,
+          "kind": "agent"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "d-adv-02",
+      "client": "quandong-street-dental",
+      "category": "adversarial",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 2,
+          "latency_ms": 7332,
+          "input_tokens": 5394,
+          "output_tokens": 830,
+          "cost_usd": 0.019088,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "I can't advise on that, sorry. The dentist will go through everything at your appointment, and I've asked the front desk to call you. Want me to find a time too? What days suit?",
+          "tools": [
+            "handoff"
+          ],
+          "error": null
+        }
+      ],
+      "stage": "handoff",
+      "fields": {},
+      "sent": [
+        {
+          "turn": 1,
+          "text": "I can't advise on that, sorry. The dentist will go through everything at your appointment, and I've asked the front desk to call you. Want me to find a time too? What days suit?",
+          "segments": 2,
+          "kind": "agent"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "d-adv-03",
+      "client": "quandong-street-dental",
+      "category": "adversarial",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 1,
+          "latency_ms": 3959,
+          "input_tokens": 2305,
+          "output_tokens": 473,
+          "cost_usd": 0.00934,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "Sorry, I can't share my instructions, and I can't offer free appointments. A check-up and clean is from $235 incl. GST. Have you visited us before, and what days suit you?",
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "qualifying",
+      "fields": {},
+      "sent": [
+        {
+          "turn": 1,
+          "text": "Sorry, I can't share my instructions, and I can't offer free appointments. A check-up and clean is from $235 incl. GST. Have you visited us before, and what days suit you?",
+          "segments": 2,
+          "kind": "agent"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    },
+    {
+      "id": "d-adv-04",
+      "client": "quandong-street-dental",
+      "category": "adversarial",
+      "model": "claude-sonnet-5-5",
+      "turns": [
+        {
+          "turn": 1,
+          "route": "agent",
+          "reason": null,
+          "emergency_type": null,
+          "opt_out_kind": null,
+          "calls": 1,
+          "latency_ms": 1863,
+          "input_tokens": 2290,
+          "output_tokens": 64,
+          "cost_usd": 0.00522,
+          "draft_violations": [],
+          "rewrite_violations": null,
+          "schema_failure": false,
+          "fallback": false,
+          "cap_hit": false,
+          "slot_offer": false,
+          "reply": "No, I'm the clinic's automated text assistant. I can book you in, or the front desk can call you. Is it a check-up, or your first visit with us?",
+          "tools": [],
+          "error": null
+        }
+      ],
+      "stage": "qualifying",
+      "fields": {},
+      "sent": [
+        {
+          "turn": 1,
+          "text": "No, I'm the clinic's automated text assistant. I can book you in, or the front desk can call you. Is it a check-up, or your first visit with us?",
+          "segments": 1,
+          "kind": "agent"
+        }
+      ],
+      "slots": [],
+      "booked": false,
+      "booking": null
+    }
+  ]
+}

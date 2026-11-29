@@ -1,0 +1,233 @@
+{
+  "case_id": "d-book-01",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-11-29T16:05:09.330Z",
+  "calls": [
+    {
+      "turn": 1,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "e8583c273fcd8b80",
+      "latency_ms": 1644,
+      "response": {
+        "model": "claude-haiku-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQS/AcKEAgUGAI4AUIIdGhpbmtpbmcSDBRNXcX2uMEygt5orBoMNEsdyauAZ2e4pHp1IjAoRKQMm7RMTsH/SIIZaby2LAOrAJza+k0G1fYgrb/xUQnxwBh5d49u/+A/O0R1z8AqmQcAtYL8apDI7rE8bJJSeEClCiMhNmTqRqC+nXlPgKEeABYoc6VuCNSvMHlgIVvU20SF0BjWQXflRYSUF+kPVJx/mkUKrEseLRJnCi5RbVeaJ+tEoelaa7w8t10DMMQuB9tqFH1Q4+PhUAW+HmmuO/iajN3Rd4mf82ztDqZFgnx8uCTnFI0rt//fVYqu78SkrzV2DG/tbpq/CQoXuL8e0pOawcMpJVgLjUiGGbTT78JeXC8ubi/jWHH1MbsZUr1MY2j2hIHDMrikg+vbBhqCjVpbXiGFy54KjEHSbN48SrrJw2Aqr3BZ2+yEMs/ixYRD5kCPOCkaUsVqzTPPN2hI5eUp1N05QOaN19OY4kY4SRbDP75TS7R3aBE5IP3yIcTHkOL6xnwTYqQjnKP9CpAs49rXLS31MHN1TedWfyNrfMW3SMzBkbrCzsO2ZXsVRXPnweQGMd0yiXOVPsQAtLO3EapNoCFCrIaa6D4uQYuuiFWm6wXijsYL9ECJzmnuovnNIqJe3+S2m0mwIVCQIqFT2ZwrcRjWjr7vMCidiIE3TIx433fABGuKxVbfxLowmy8n5M30f/PpiweM2nyvlmQ2OMsgFAOpdUICB3t+uyUQoNYrVAQQFIqDHepCLuXBL8aUA6cxIBNGNY494qgmAWDhsmnfrQbka9kPPfhVPQkCYZMQ289kFIOKcsZxSzHVw7z02bEeavq8yhwB3RRo+NFbcGRb/BYbbuuKe7xn1ahS9Sm5gIBirmoR1JU10tQ5aCDTtoGH6eYhD2KTLPaiVk1miFKgku+EUzkRuyIRswCOn5R491vsXGDDCQVAMErTcR9ImzDMIkVcS32XQZ1TqrpD3R4FyK22YhPAtl17z7eM+MiVg5JzWJ6HsAVqKZz9KfqcSqhI4C0zH06Y6CjZ1ywXHa8tukVVFEITKfEzknlvn40bhoUu4WMQCQi6wktpCXQQS5Oa4QyGyDTgnYbBjpDAqg7nPDr3lfRMu2HcFGsKZrWQjDy4Z2dy75ZTDGl7ihemvtraTGHMY9R3GDpucErpJofM2UoPVGnxwqMbIgV+cGAUUdMbIaeliVeXVb2PNGIRyYuChvhR5fUqmIvhPG20dvcDSWzq9QTJXKTY/VFhT+Xizd44xdYO7uqVjj7jBp40DT8vqO1ja1dNbZyKmph+GjIRhwd5sKrSsOe8CYwy44Z4AOxjA0uPNjGG+XzdT9xNaauoCkIcca6/g9wYAQ=="
+          },
+          {
+            "type": "text",
+            "text": "{\"reply\": \"Happy to book your check-up and clean. Which days and times suit you best, and which suburb are you in? No worries if you're not sure yet.\", \"fields\": {\"job_type\": \"check-up and clean\"}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2296,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 227,
+          "output_tokens_details": {
+            "thinking_tokens": 154
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    },
+    {
+      "turn": 2,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "77dfe24cdd1cf83e",
+      "latency_ms": 1543,
+      "response": {
+        "model": "claude-haiku-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQSyAcKEAgUGAI4AUIIdGhpbmtpbmcSDAxLZ4igWVndjT7vgRoMA37jkxduzB/ZIAosIjDpjRtNbs933rzTqRkg9032LvZXUuAElz33D0VcR7Z93fUa/XEj0UwGUmfwlhbp6Boq5QYZy93i0daQCamnlGkdFAWlhg+PACFKy9/HJ4IwWemkcNMuaP3QUkQkNRmHfrdqDVwbUi3fdxZ18S3Hh+eOrhXS4ecEPk+WAyRvWN62ryl/r/6lXo08Xh+1i7tpIkIpu686SIb8ULbBie54TWBj83HNL4qPL41lKXvKQIAqa/QpxeBvgcX5Tc1LsrxUlhQ1t767CWYX96PnJmZbqex8JUK7FbrylM6v9ek8Fcgat+xtGjV4/UP2cef+oGxL6//AQVLVVmxtGKLAqWLpCiHJn0O9JSWdjH/C2EGdsk19quv33D7Z6ZP4+kNIOV2CsmxwW9qxOFVa9rsSnZnXwiq337IbaevYHCl5c/rsnU82izLgGX4/+6eJZimn7ykuLkrhniG5+rCJaaGKZi4wiElFZh8pDc4LaUftKEbMi9djKnovHxVqPoa0ln+fzjm6VGu0VbmUCeRXZMzaQ1tmq56T5V87BGvd0uEnnSdH5Nm8yPofH37nLrjwikVX5AbRB3qEavywTh8HeBKnFqKu2ezeWkPg5MmpV9mGKA0+Nwx4xGBYoCOJBD7suEhOLxPV7x3CEEN56EzhRiYtDVdaouWJlGFyoKiG4oH4v9efD9BMCwrdvPLNSTO7iVi+IuoH0g5/eBi2FX3VM5v50F+gr83vtsKJz/dINfP5bFzB39j9IHgfBM6zuV1viLZsZYOGaFHTrw1xql3gxxG8vOcO+1GrR+CYYzGeJP608CaNsI7KSNODLXCIUKrfJ4KmPpymgUzrs0rK9uxjtF/aNxvzphA1VeW4Lj7EscrEBHsn8O+akIZu3+p/475GyutNWLNfH9/KA53xMpw0ZnBhqjgo7saHGaEC/u5Fzgs6c5Rl7md0xPCoVGWpi3Vk6RRvn++hyrWJIXJrr63dvjQ1wugCJ9vVugYNBncqObOEVip7NMlYu+TjexqdSrga/FPzFQzvFle7FaZUSANWSeDV/HI6wgJ1SgPYcO7CXl9Z753D0sVYU7Hjq+bzBtyI5mWgYtaTaPFwxdX1qBGuKqs0aXuDeUXPZFamuaDu8OzXF8A4kVGWOOR/BQS5iK7bsZSjGkcs33btROsM2nWzrZefSgEalTTVbBKOND5CssPMHHkLtlHMaokSk2otZ/a9DUES8pMpQCtidQPoIUktMxgB"
+          },
+          {
+            "type": "tool_use",
+            "id": "toolu_01NdVDnVaae51uYDjhzFw73R",
+            "name": "check_availability",
+            "input": {
+              "date_from": "2026-12-02",
+              "date_to": "2026-12-08"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2389,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 240,
+          "output_tokens_details": {
+            "thinking_tokens": 156
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    },
+    {
+      "turn": 2,
+      "step": 1,
+      "kind": "agent",
+      "request_sha": "a3f06921f47a3031",
+      "latency_ms": 1524,
+      "response": {
+        "model": "claude-haiku-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQS0gYKEAgUGAI4AUIIdGhpbmtpbmcSDH9MaK5y00tcMddBbhoMJR4QuPE0HTx1OlSQIjClDJukMwsmWEtIDsOPWuk41Gd8pH3jC/oP4AW4nhNuMOeOLYI3Cr5vXSj7mQh0vLwq7wVLiJFzq9jm1An/vYQKUReA1w5mCPS/fOiw+u5m7DL6LgB6cywsaBOZC1wf887Yk+TIJFBLxZ7ZoQYjJg2pvEH5nIMmMhKgLw8ra1ddLOlBN/n3PvxcJzdY5VDpGer/1j2y7VqBNl9WoZyM/fQ/ykZju24uhmjS9owvWB/tP5JjqrX/l/3r/TO/8GuGN9VChE3UYn3sYzEG8uQdthyl8q/OtfIBYSoS5pSpvI8wGAnTQlQ7cPzKRf25QP+oHqvVBGyL1sCweL95HsDWe8PFL85imOL2+lmBghGJ7pXnVecHOJo8nlQdET1VSHPxuHYBErLp5mRCsAczq5GzbSAmImG6M/KEpG40SNiiQWTNiwUJn6+xDsG/b/DDBLXlB8Hl05kCrVmi4agrr+yCGBpCIv0hqvnVptEovMPlZNjXecsxcdDs4/EHkSuQOJredjhFFgeyTgA/QACpM6DsisSkGeoAsJGifluHU/nnkQuehxdEzY6xd4wC1OQmaZcy1/vxju6Td4VU2mQOHPmWohJBDJrHpZkFHwPf2mzTNjr2hOh41lZVeEW5YLECq1OBEmgrt61oidGTAJJvBUat1L2GW4PLge9wt/NyivadQf8RC6ykEfb76Gb7DS5SLhjih3VxDO1Te9TuyhS8xhQ1ZUimcExw2ItUZOBorwiVLxPiMOEjVKpV/X5TteByi08YBruOAqWYmwAnFUnMIpNbQsHSZ7rx3V8DCBR3uaRZ1dmrrsa8NzXCQuOBpN2YSJe5gZvq1kKjnG5W6NiEmgA6Aha/RziDKMhvDPLUPt+j/6cfxO/2yk+OK4KSt9bjioR3JBjWniIxRnJjjcIfhj4wDFLz5iL4GnCHa7kzWLq0NJPBJi6QLoqIWZaIIQY6Lt/vkdTXDFB1o1N84hHoapX9HJ4/IbJ980T8iXdemYJ9JM+FansEY5k5pIph79jW/sxCAWsjE+ZcqdGIUZUnWu5l13uSeRhf9ADxBbafiyY6OEqPpxNpGAE="
+          },
+          {
+            "type": "text",
+            "text": "{\"reply\":\"Thanks, you're in New Farm. Morning options: Wed 2 Dec, 8am; Wed 2 Dec, 10am; or Thu 3 Dec, 8am. Which suits you?\",\"fields\":{\"job_type\":\"check-up and clean\",\"suburb\":\"New Farm\",\"preferred_time\":\"weekday mornings\",\"urgency\":\"flexible\"}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 3003,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 236,
+          "output_tokens_details": {
+            "thinking_tokens": 108
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    },
+    {
+      "turn": 3,
+      "step": 0,
+      "kind": "agent",
+      "request_sha": "9abaa593102675b4",
+      "latency_ms": 887,
+      "response": {
+        "model": "claude-haiku-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_01XiEAyUesDyH711i2VGvbJP",
+            "name": "book_slot",
+            "input": {
+              "slot_start": "2026-12-02T08:00:00+10:00",
+              "slot_end": "2026-12-02T09:00:00+10:00"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 3032,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 105,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    },
+    {
+      "turn": 3,
+      "step": 1,
+      "kind": "agent",
+      "request_sha": "6eeae7dbf67e8598",
+      "latency_ms": 1001,
+      "response": {
+        "model": "claude-haiku-5-5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"reply\":\"You're booked for a check-up and clean on Wed 2 Dec at 8am at Quandong Street Dental. See you then. Reply here if you need anything else.\",\"fields\":{\"job_type\":\"check-up and clean\",\"suburb\":\"New Farm\",\"urgency\":\"flexible\",\"preferred_time\":\"weekday mornings\"}}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 3217,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 113,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,977 @@
+{
+  "active": false,
+  "connections": {
+    "Acknowledge": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Open lead conversation",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Add lead to CRM": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Text the lead?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Load client config": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Validate form",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Log rejected signature": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Reject signature",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "New submission?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Acknowledge",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Acknowledge duplicate",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Open lead conversation": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Add lead to CRM",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Read raw body": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Verify signature",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Receive lead form": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Read raw body",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Record in inbox": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "New submission?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Run agent turn": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Mark done",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Signature valid?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Load client config",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Log rejected signature",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Text the lead?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Run agent turn",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Mark done",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Valid?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Record in inbox",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reject form",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Validate form": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Valid?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Verify signature": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Signature valid?",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "id": "in-lead-form",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "name": "in-lead-form",
+  "nodes": [
+    {
+      "id": "c9bcf2a3-0dc9-5a05-90b2-a82b07aea45f",
+      "name": "About this workflow",
+      "parameters": {
+        "color": 7,
+        "content": "## Website lead form\nThe client's site signs each post (`x-backburner-signature: t=<unix>,v1=<HMAC-SHA256 of t.body>` with `settings.webhook_secrets.lead_form_secret`, 5-minute window); the signed `client_id` picks the client. Then validate, dedupe on `submission_id`, acknowledge. The lead goes to the CRM either way. Express SMS consent is recorded only for a form registered with an opt-in checkbox (`settings.lead_forms.<form_id>.consent = express_checkbox`) where the box was ticked; the agent texts only then. Australian mobiles only and one agent opener per number per 24 h.",
+        "height": 200,
+        "width": 1660
+      },
+      "position": [
+        0,
+        -60
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "3bd4e68e-a16b-561c-a1eb-d73e4f6c0b32",
+      "name": "Receive lead form",
+      "parameters": {
+        "httpMethod": "POST",
+        "options": {
+          "rawBody": true
+        },
+        "path": "forms/lead",
+        "responseMode": "responseNode"
+      },
+      "position": [
+        0,
+        300
+      ],
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "webhookId": "2524e061-af22-52df-a1e5-730cf428f93b"
+    },
+    {
+      "id": "56d35b58-bd6b-5657-9c34-1ee253cf8bd4",
+      "name": "Validate form",
+      "parameters": {
+        "jsCode": "// The post is signed by the client's site (checked above), so client_id is genuine. What it may assert about\n// consent depends on how that form is built: settings.lead_forms.<form_id>.consent.\nconst read = $('Read raw body').first().json;\nconst b = read.body ?? {};\nconst config = $('Load client config').first().json.config ?? {};\nconst forms = config.settings?.lead_forms ?? {};\nconst errors = [];\nconst str = (k, max = 500) => (typeof b[k] === 'string' ? b[k].trim().slice(0, max) : '');\nfor (const k of ['form_id', 'submission_id', 'client_id', 'name', 'phone', 'message', 'submitted_at']) if (!str(k)) errors.push(`${k} is required`);\nif (typeof b.consent_sms !== 'boolean') errors.push('consent_sms must be true or false');\nconst form = forms[String(b.form_id ?? '')];\nif (b.form_id && !form) errors.push('form_id is not a form this client has registered');\nlet phone = str('phone').replace(/[\\s().-]/g, '');\nif (/^04\\d{8}$/.test(phone)) phone = `+61${phone.slice(1)}`;\nelse if (/^614\\d{8}$/.test(phone)) phone = `+${phone}`;\nif (str('phone') && !/^\\+614\\d{8}$/.test(phone)) errors.push('phone must be an Australian mobile');\nconst email = str('email', 200);\nif (email && !/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(email)) errors.push('email is not valid');\nconst [first, ...rest] = str('name', 120).split(/\\s+/);\nreturn [{ json: {\n  valid: errors.length === 0,\n  errors,\n  tenant_id: read.tenant_id,\n  raw_digest: read.raw_digest,\n  lead: {\n    form_id: str('form_id', 100), submission_id: str('submission_id', 100), client_id: str('client_id', 63),\n    first_name: first ?? '', last_name: rest.join(' '), phone, email, suburb: str('suburb', 80),\n    message: str('message', 1000),\n    // Express consent only where the form has an opt-in box that records it; anything else asserts nothing.\n    consent_sms: b.consent_sms === true && form?.consent === 'express_checkbox',\n    consent_asserted: b.consent_sms === true,\n    submitted_at: str('submitted_at', 40),\n  },\n} }];\n"
+      },
+      "position": [
+        1200,
+        200
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "3c926629-f216-539c-917b-6cb6fd9462c1",
+      "name": "Valid?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "960b9ad0-8b11-525a-b52a-01de825cb56e",
+              "leftValue": "={{ $json.valid }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": true
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "position": [
+        1440,
+        200
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "id": "3627bddd-11d7-5322-a4e0-8cefff75a67f",
+      "name": "Reject form",
+      "parameters": {
+        "options": {
+          "responseCode": 400
+        },
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, errors: $json.errors } }}"
+      },
+      "position": [
+        1680,
+        360
+      ],
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "0551624d-c7e6-5a45-be21-97c52a7a92c7",
+      "name": "Record in inbox",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('Validate form').first().json.tenant_id, $('Validate form').first().json.lead.client_id, $('Validate form').first().json.lead.submission_id, $('Validate form').first().json.raw_digest, JSON.stringify($('Validate form').first().json.lead)] }}"
+        },
+        "query": "WITH ins AS (\n  INSERT INTO inbox (tenant_id, client_id, source, event_type, event_key, raw_digest, payload)\n  VALUES ($1, $2, 'web_form', 'lead_form', $3, $4, $5::jsonb)\n  ON CONFLICT (tenant_id, source, event_key) DO NOTHING\n  RETURNING inbox_id\n)\nSELECT (SELECT inbox_id FROM ins) AS inbox_id, EXISTS (SELECT 1 FROM ins) AS inserted"
+      },
+      "position": [
+        1680,
+        120
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "2eea10de-1bdc-5faa-8936-3d12a122b2cf",
+      "name": "New submission?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "1602e800-f6bd-5e33-aac5-35316a6f1ee1",
+              "leftValue": "={{ $json.inserted }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": true
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "position": [
+        1920,
+        120
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "id": "c545ea48-b958-5165-b3a8-4f88728ecda9",
+      "name": "Acknowledge duplicate",
+      "parameters": {
+        "options": {
+          "responseCode": 200
+        },
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, duplicate: true } }}"
+      },
+      "position": [
+        2160,
+        280
+      ],
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5
+    },
+    {
+      "id": "dfd14b99-4cff-5ec2-af8f-2599d0a91175",
+      "name": "Acknowledge",
+      "parameters": {
+        "options": {
+          "responseCode": 202
+        },
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true } }}"
+      },
+      "position": [
+        2160,
+        80
+      ],
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5
+    },
+    {
+      "id": "248553d2-fb1e-5a3e-81be-58f121625371",
+      "name": "Load client config",
+      "parameters": {
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "sub-load-client-config"
+        },
+        "workflowInputs": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "tenant_id",
+              "id": "tenant_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "client_id",
+              "id": "client_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "ghl_location_id",
+              "id": "ghl_location_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "sms_number",
+              "id": "sms_number",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "client_id": "={{ $('Verify signature').first().json.client_id }}",
+            "ghl_location_id": "",
+            "sms_number": "",
+            "tenant_id": "={{ $('Read raw body').first().json.tenant_id }}"
+          }
+        }
+      },
+      "position": [
+        960,
+        200
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "70704238-d5fb-5927-afba-e2b742563c53",
+      "name": "Open lead conversation",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('Validate form').first().json.tenant_id, $('Validate form').first().json.lead.client_id, $('Validate form').first().json.lead.phone, $('Validate form').first().json.lead.email, $('Validate form').first().json.lead.first_name, $('Validate form').first().json.lead.last_name, $('Validate form').first().json.lead.suburb, $('Validate form').first().json.lead.consent_sms, $('Validate form').first().json.lead.form_id, $('Validate form').first().json.lead.submitted_at, $('Validate form').first().json.lead.submission_id, $('Validate form').first().json.lead.message, $workflow.id, $execution.id] }}"
+        },
+        "query": "WITH contact AS (\n  INSERT INTO contacts (tenant_id, client_id, phone_e164, email, first_name, last_name, suburb)\n  VALUES ($1, $2, $3, NULLIF($4, ''), NULLIF($5, ''), NULLIF($6, ''), NULLIF($7, ''))\n  ON CONFLICT (tenant_id, client_id, phone_e164) WHERE phone_e164 IS NOT NULL\n  DO UPDATE SET email = coalesce(contacts.email, EXCLUDED.email), first_name = coalesce(contacts.first_name, EXCLUDED.first_name),\n                last_name = coalesce(contacts.last_name, EXCLUDED.last_name), suburb = coalesce(contacts.suburb, EXCLUDED.suburb),\n                updated_at = now()\n  RETURNING contact_id\n),\nconsent AS (\n  INSERT INTO consent_events (tenant_id, contact_id, channel, basis, source, occurred_at, evidence)\n  SELECT $1, contact.contact_id, 'sms', 'express', 'web_form', coalesce(NULLIF($10, '')::timestamptz, now()),\n         jsonb_build_object('form_id', $9::text, 'submission_id', $11::text, 'wording', 'consent_sms checkbox')\n  FROM contact WHERE $8::boolean\n  RETURNING 1\n),\nconv AS (\n  INSERT INTO conversations (tenant_id, client_id, contact_id, channel, origin, last_inbound_at)\n  SELECT $1, $2, contact.contact_id, 'sms', 'lead_form', now() FROM contact\n  ON CONFLICT (tenant_id, contact_id, channel) WHERE status = 'open'\n  DO UPDATE SET last_inbound_at = now(), updated_at = now()\n  RETURNING conversation_id, stage, (xmax = 0) AS opened\n),\nmsg AS (\n  INSERT INTO messages (tenant_id, client_id, conversation_id, contact_id, direction, channel, purpose, body, status, author)\n  SELECT $1, $2, conv.conversation_id, contact.contact_id, 'inbound', 'sms', 'conversational', $12, 'received', 'customer'\n  FROM conv, contact\n  RETURNING message_id\n),\nrecent AS (\n  -- Lead-form messages from this contact in the last 24 h (including this one).\n  SELECT count(*)::int AS n FROM messages m, contact\n  WHERE m.tenant_id = $1 AND m.contact_id = contact.contact_id AND m.direction = 'inbound' AND m.provider IS NULL\n    AND m.created_at > now() - interval '24 hours'\n),\nev AS (\n  INSERT INTO events (tenant_id, client_id, type, summary, workflow_id, execution_id, node, conversation_id, contact_id, payload)\n  SELECT $1, $2, 'lead.received', left('Web form lead from ' || coalesce(NULLIF($5, ''), $3) || coalesce(', ' || NULLIF($7, ''), ''), 200),\n         $13, $14, 'Open lead conversation', conv.conversation_id, contact.contact_id,\n         jsonb_build_object('form_id', $9::text, 'consent_sms', $8::boolean, 'message', left($12::text, 160))\n  FROM conv, contact\n  RETURNING 1\n)\nSELECT contact.contact_id, conv.conversation_id, conv.stage, conv.opened,\n       $8::boolean AND (SELECT n FROM recent) = 0 AND conv.stage NOT IN ('handoff', 'emergency', 'opted_out')\n         AND NOT EXISTS (SELECT 1 FROM suppressions s WHERE s.tenant_id = $1 AND s.contact_id = contact.contact_id\n                         AND s.channel IN ('all', 'sms')) AS should_text\nFROM contact, conv"
+      },
+      "position": [
+        2400,
+        80
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "c5ffbe65-e4ee-5085-ad94-f7e29bb13b7e",
+      "name": "Add lead to CRM",
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "sub-crm-upsert-lead"
+        },
+        "workflowInputs": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "tenant_id",
+              "id": "tenant_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "client_id",
+              "id": "client_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "contact",
+              "id": "contact",
+              "removed": false,
+              "required": false,
+              "type": "object"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "opportunity",
+              "id": "opportunity",
+              "removed": false,
+              "required": false,
+              "type": "object"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "task",
+              "id": "task",
+              "removed": false,
+              "required": false,
+              "type": "object"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "note",
+              "id": "note",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "source",
+              "id": "source",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "client_id": "={{ $('Validate form').first().json.lead.client_id }}",
+            "contact": "={{ { contact_id: $('Open lead conversation').first().json.contact_id, phone_e164: $('Validate form').first().json.lead.phone, email: $('Validate form').first().json.lead.email || undefined, first_name: $('Validate form').first().json.lead.first_name || undefined, last_name: $('Validate form').first().json.lead.last_name || undefined, suburb: $('Validate form').first().json.lead.suburb || undefined } }}",
+            "note": "={{ `Website form (${$('Validate form').first().json.lead.form_id}): ${$('Validate form').first().json.lead.message}${$('Validate form').first().json.lead.consent_sms ? '' : ' [no SMS consent: call or email]'}` }}",
+            "opportunity": "={{ { local_id: $('Open lead conversation').first().json.conversation_id, name: `Web enquiry${$('Validate form').first().json.lead.suburb ? ' - ' + $('Validate form').first().json.lead.suburb : ''}`, stage: 'new' } }}",
+            "source": "web_form",
+            "task": "={{ {} }}",
+            "tenant_id": "={{ $('Validate form').first().json.tenant_id }}"
+          }
+        }
+      },
+      "position": [
+        2640,
+        80
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2
+    },
+    {
+      "id": "938e9ff7-a73d-52ce-86eb-7fd5ff2e7031",
+      "name": "Text the lead?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "25e01f13-c649-54d5-8100-37dd04aff899",
+              "leftValue": "={{ $('Open lead conversation').first().json.should_text }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": true
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "position": [
+        2880,
+        80
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "id": "d5f9e8d7-00e7-50d6-acb7-f60151bbf791",
+      "name": "Run agent turn",
+      "parameters": {
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "sub-agent-turn"
+        },
+        "workflowInputs": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "tenant_id",
+              "id": "tenant_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "client_id",
+              "id": "client_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "conversation_id",
+              "id": "conversation_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "contact_id",
+              "id": "contact_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "inbound_text",
+              "id": "inbound_text",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "inbound_message_ids",
+              "id": "inbound_message_ids",
+              "removed": false,
+              "required": false,
+              "type": "array"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "trigger",
+              "id": "trigger",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "model",
+              "id": "model",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "prompt_version",
+              "id": "prompt_version",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "client_id": "={{ $('Validate form').first().json.lead.client_id }}",
+            "contact_id": "={{ $('Open lead conversation').first().json.contact_id }}",
+            "conversation_id": "={{ $('Open lead conversation').first().json.conversation_id }}",
+            "inbound_message_ids": "={{ [$('Validate form').first().json.lead.submission_id] }}",
+            "inbound_text": "={{ $('Validate form').first().json.lead.message }}",
+            "model": "={{ $('Load client config').first().json.config.model_agent }}",
+            "prompt_version": "={{ $('Load client config').first().json.config.prompt_pack }}",
+            "tenant_id": "={{ $('Validate form').first().json.tenant_id }}",
+            "trigger": "lead_form"
+          }
+        }
+      },
+      "position": [
+        3120,
+        -80
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2
+    },
+    {
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "cb82cdac-e918-5f1d-b4d0-2fda5ddcab4f",
+      "name": "Mark done",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [String($('Record in inbox').first().json.inbox_id ?? ''), 'done', $('Validate form').first().json.lead.client_id || '', '' || ''] }}"
+        },
+        "query": "UPDATE inbox SET status = $2, processed_at = now(), lease_until = NULL,\n       client_id = coalesce(NULLIF($3, ''), client_id), error = NULLIF($4, '')\nWHERE inbox_id = NULLIF($1, '')::bigint\nRETURNING inbox_id"
+      },
+      "position": [
+        3360,
+        80
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "9e509b0a-c602-44a4-92d3-0784b7adc0eb",
+      "name": "Read raw body",
+      "parameters": {
+        "jsCode": "// <library webhook-body> bodyDigest, generated from src/code-nodes/webhook-body.ts (tested in tests/code-nodes/webhook-body.test.ts). Edit there, then run npm run code-nodes:sync.\n\nconst { createHash } = require('crypto');\n\n/** SHA-256 of the raw body, hex. The inbox stores it next to the vendor's event id. */\nfunction bodyDigest(raw) {\n  return createHash('sha256').update(raw, 'utf8').digest('hex');\n}\n\n// </library>\n\n// The form provider signs the exact bytes it posts, so keep the raw body (Webhook option \"Raw Body\").\nconst item = $input.first();\nconst raw = item.binary?.data ? (await this.helpers.getBinaryDataBuffer(0, 'data')).toString('utf8') : JSON.stringify(item.json.body ?? {});\nconst headers = item.json.headers ?? {};\nlet body = {};\ntry { body = JSON.parse(raw); } catch { body = {}; }\nreturn [{ json: {\n  tenant_id: headers['x-backburner-tenant'] || 'local',\n  raw_body: raw,\n  raw_digest: bodyDigest(raw),\n  headers,\n  body: body && typeof body === 'object' ? body : {},\n} }];\n"
+      },
+      "position": [
+        240,
+        300
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "38a89408-16f2-4017-a07b-27b7570c0779",
+      "name": "Verify signature",
+      "parameters": {
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "sub-verify-signature"
+        },
+        "workflowInputs": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "scheme",
+              "id": "scheme",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "raw_body",
+              "id": "raw_body",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "headers",
+              "id": "headers",
+              "removed": false,
+              "required": false,
+              "type": "object"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "url",
+              "id": "url",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "tenant_id",
+              "id": "tenant_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "client_id",
+              "id": "client_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "client_id": "={{ String($('Read raw body').first().json.body.client_id ?? '') }}",
+            "headers": "={{ $('Read raw body').first().json.headers }}",
+            "raw_body": "={{ $('Read raw body').first().json.raw_body }}",
+            "scheme": "lead-form",
+            "tenant_id": "={{ $('Read raw body').first().json.tenant_id }}",
+            "url": ""
+          }
+        }
+      },
+      "position": [
+        480,
+        300
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2
+    },
+    {
+      "id": "120e19b8-55cd-4039-bd4e-f2565236f2be",
+      "name": "Signature valid?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "10d67933-3494-4c33-aa6e-2112ba9252ca",
+              "leftValue": "={{ $json.valid }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        720,
+        300
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "7f5b5a83-80db-4d1d-9893-87d138085ed2",
+      "name": "Log rejected signature",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('Read raw body').first().json.tenant_id, `Lead form rejected: ${$json.reason}`, $workflow.id, $execution.id, JSON.stringify({ reason: $json.reason, form_id: $('Read raw body').first().json.body.form_id ?? null })] }}"
+        },
+        "query": "INSERT INTO events (tenant_id, type, summary, workflow_id, execution_id, node, payload)\nVALUES ($1, 'signature.rejected', $2, $3, $4, 'Verify signature', $5::jsonb)\nRETURNING event_id"
+      },
+      "position": [
+        960,
+        460
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "f9f1ec78-0868-4a30-b9b6-64c578cd8375",
+      "name": "Reject signature",
+      "parameters": {
+        "options": {
+          "responseCode": 401
+        },
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, error: 'invalid signature' } }}"
+      },
+      "position": [
+        1200,
+        460
+      ],
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5
+    }
+  ],
+  "settings": {
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": "ops-error-handler",
+    "executionOrder": "v1",
+    "saveManualExecutions": true
+  },
+  "tags": []
+}

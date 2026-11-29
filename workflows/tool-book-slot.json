@@ -1,0 +1,1286 @@
+{
+  "active": false,
+  "connections": {
+    "Add booking to CRM": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Return booking",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Bookable?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Re-check the slot",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Return not booked",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Confirm booking": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Add booking to CRM",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Create GHL appointment": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Confirm booking",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Release the reservation",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Free?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Reserve the slot",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Return not booked",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "GHL contact known?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Pick GHL contact",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Upsert GHL contact",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Load booking context": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Validate request",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Load client config": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Load booking context",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Load template config": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Load client config",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Load tenant config": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Tenant has the client?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Log not booked": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Return result",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Pick GHL contact": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Create GHL appointment",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Re-check the slot": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Slot still free?",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Slot still free?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Release the reservation": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Return not booked",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Reserve the slot": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Reserved?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Reserved?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "GHL contact known?",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Return not booked",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Return not booked": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Log not booked",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Slot still free?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Free?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Tenant has the client?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Load client config",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Load template config",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Upsert GHL contact": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Pick GHL contact",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Validate request": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Bookable?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "When called by another workflow": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Load tenant config",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "id": "tool-book-slot",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "name": "tool-book-slot",
+  "nodes": [
+    {
+      "id": "17cbea83-2e17-52e7-a657-17e66866130d",
+      "name": "About this workflow",
+      "parameters": {
+        "color": 7,
+        "content": "## book_slot (agent tool)\nBooks only a slot from the **last offer set the customer received** (the SMS the carrier accepted), chosen by the customer's own words: affirmatively and unambiguously, in the order that SMS showed the times. The calling turn must still own the conversation. The slot is then re-checked against GHL free slots and reserved locally (`bookings` is unique per conversation + slot and per calendar slot, so a redelivered message or a race cannot book it twice), created in GHL with `POST /calendars/events/appointments`, confirmed, traced and pushed to the CRM as a Booked opportunity with an owner and a task.",
+        "height": 170,
+        "width": 5100
+      },
+      "position": [
+        -40,
+        -330
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "ae24cce2-1b3b-5385-979f-1262ab53dc52",
+      "name": "When called by another workflow",
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "tenant_id",
+              "type": "string"
+            },
+            {
+              "name": "client_id",
+              "type": "string"
+            },
+            {
+              "name": "conversation_id",
+              "type": "string"
+            },
+            {
+              "name": "slot_start",
+              "type": "string"
+            },
+            {
+              "name": "slot_end",
+              "type": "string"
+            },
+            {
+              "name": "customer_text",
+              "type": "string"
+            },
+            {
+              "name": "turn_token",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "position": [
+        0,
+        300
+      ],
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1
+    },
+    {
+      "id": "c5e52382-5bdd-555f-bc16-6c909ceb9400",
+      "name": "Load tenant config",
+      "parameters": {
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "sub-load-client-config"
+        },
+        "workflowInputs": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "tenant_id",
+              "id": "tenant_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "client_id",
+              "id": "client_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "ghl_location_id",
+              "id": "ghl_location_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "sms_number",
+              "id": "sms_number",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "client_id": "={{ $('When called by another workflow').first().json.client_id }}",
+            "ghl_location_id": "",
+            "sms_number": "",
+            "tenant_id": "={{ $('When called by another workflow').first().json.tenant_id }}"
+          }
+        }
+      },
+      "position": [
+        240,
+        300
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2
+    },
+    {
+      "id": "92794213-98f4-5a55-ba6f-7ac18c4c114b",
+      "name": "Tenant has the client?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "3c37b3b2-154d-553c-964e-e12cce7c2529",
+              "leftValue": "={{ $json.found }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": true
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "position": [
+        480,
+        300
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "id": "1fd4f10f-ef83-5bd4-8f9b-c1a98cbb6ec8",
+      "name": "Load template config",
+      "parameters": {
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "sub-load-client-config"
+        },
+        "workflowInputs": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "tenant_id",
+              "id": "tenant_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "client_id",
+              "id": "client_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "ghl_location_id",
+              "id": "ghl_location_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "sms_number",
+              "id": "sms_number",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "client_id": "={{ $('When called by another workflow').first().json.client_id }}",
+            "ghl_location_id": "",
+            "sms_number": "",
+            "tenant_id": "local"
+          }
+        }
+      },
+      "position": [
+        720,
+        480
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2
+    },
+    {
+      "id": "df5ef4fa-dfa8-5146-9909-898e049596e1",
+      "name": "Load client config",
+      "parameters": {
+        "jsCode": "// Tenants without their own client_config rows (a fresh demo session, the smoke test) read the `local`\n// template rows. Nothing is written for a client the tenant does not have.\nconst own = $('Load tenant config').first().json;\nconst template = $('Load template config').isExecuted ? $('Load template config').first().json : null;\nconst pick = own.found ? own : template ?? own;\nreturn [{ json: { found: Boolean(pick.found), config: pick.config ?? null, template: !own.found } }];\n"
+      },
+      "position": [
+        960,
+        300
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "f8bcdd36-681b-50da-a852-9a25e8fe570a",
+      "name": "Load booking context",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('When called by another workflow').first().json.tenant_id, $('When called by another workflow').first().json.client_id, $('When called by another workflow').first().json.conversation_id, $('When called by another workflow').first().json.turn_token ?? ''] }}"
+        },
+        "query": "SELECT c.conversation_id, c.contact_id, c.fields, k.phone_e164, k.first_name, k.last_name, k.email, k.suburb,\n       (SELECT m.external_id FROM crm_mappings m\n        WHERE m.tenant_id = $1 AND m.client_id = $2 AND m.system = 'ghl' AND m.object = 'contact'\n          AND m.local_id = c.contact_id::text) AS ghl_contact_id,\n       (SELECT to_jsonb(b) FROM bookings b\n        WHERE b.tenant_id = $1 AND b.conversation_id = c.conversation_id AND b.status <> 'cancelled'\n        ORDER BY b.created_at DESC LIMIT 1) AS existing,\n       -- The offers of the last SMS the customer actually received (the most recent accepted offer set), in the\n       -- order that SMS showed them. Older sets, and offers in a reply that was held, blocked or never\n       -- confirmed by the carrier, do not count.\n       coalesce((SELECT jsonb_agg(jsonb_build_object('start', o.slot_start, 'end', o.slot_end) ORDER BY o.position)\n                 FROM slot_offers o\n                 WHERE o.offer_set_id = (SELECT s.offer_set_id FROM offer_sets s\n                                         WHERE s.tenant_id = $1 AND s.conversation_id = c.conversation_id\n                                           AND s.status = 'accepted' AND s.expires_at > now()\n                                         ORDER BY s.accepted_at DESC, s.offer_set_id DESC LIMIT 1)), '[]'::jsonb) AS offers,\n       -- The calling turn must still own the conversation (renews its lease); callers without a turn pass.\n       renew_turn($1, c.conversation_id, NULLIF($4, '')::uuid) AS turn_owner\nFROM conversations c\nJOIN contacts k ON k.contact_id = c.contact_id\nWHERE c.tenant_id = $1 AND c.client_id = $2 AND c.conversation_id = $3::uuid"
+      },
+      "position": [
+        1200,
+        300
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "eb47a1c0-9b16-5cfc-9e72-3467fa9625a4",
+      "name": "Validate request",
+      "parameters": {
+        "jsCode": "// <library calendar> addDays, isoInZone, localDate, localMidnightMs, slotChoice, generated from src/code-nodes/calendar.ts (tested in tests/code-nodes/calendar.test.ts). Edit there, then run npm run code-nodes:sync.\n\n/** Offset of `timeZone` from UTC at the given instant, in ms (e.g. +11 h for Melbourne in summer). */\nfunction tzOffsetMs(utcMs, timeZone) {\n  const parts = new Intl.DateTimeFormat('en-US', {\n    timeZone,\n    hourCycle: 'h23',\n    year: 'numeric',\n    month: '2-digit',\n    day: '2-digit',\n    hour: '2-digit',\n    minute: '2-digit',\n    second: '2-digit',\n  }).formatToParts(new Date(utcMs));\n  const p = Object.fromEntries(parts.map((x) => [x.type, Number(x.value)]));\n  const asUtc = Date.UTC(\n    p.year ?? 0,\n    (p.month ?? 1) - 1,\n    p.day ?? 1,\n    p.hour ?? 0,\n    p.minute ?? 0,\n    p.second ?? 0,\n  );\n  return asUtc - Math.floor(utcMs / 1000) * 1000;\n}\n\n/** Epoch ms of 00:00 local time on `date` (YYYY-MM-DD) in `timeZone`. */\nfunction localMidnightMs(date, timeZone) {\n  const [y, m, d] = date.split('-').map(Number);\n  const guess = Date.UTC(y, (m) - 1, d);\n  const first = guess - tzOffsetMs(guess, timeZone);\n  return guess - tzOffsetMs(first, timeZone);\n}\n\n/** YYYY-MM-DD of an instant in `timeZone`. */\nfunction localDate(ms, timeZone) {\n  return new Intl.DateTimeFormat('en-CA', {\n    timeZone,\n    year: 'numeric',\n    month: '2-digit',\n    day: '2-digit',\n  }).format(new Date(ms));\n}\n\nfunction addDays(date, days) {\n  const [y, m, d] = date.split('-').map(Number);\n  return new Date(Date.UTC(y, (m) - 1, (d) + days)).toISOString().slice(0, 10);\n}\n\n/** ISO 8601 with the zone's offset, e.g. 2026-11-30T09:00:00+11:00 (the form GHL returns). */\nfunction isoInZone(ms, timeZone) {\n  const offset = tzOffsetMs(ms, timeZone);\n  const local = new Date(ms + offset).toISOString().slice(0, 19);\n  const sign = offset >= 0 ? '+' : '-';\n  const abs = Math.abs(offset) / 60000;\n  return `${local}${sign}${String(Math.floor(abs / 60)).padStart(2, '0')}:${String(abs % 60).padStart(2, '0')}`;\n}\n\nconst WEEKDAY_WORDS = [\n  [/\\b(sun|sunday)\\b/, 0],\n  [/\\b(mon|monday)\\b/, 1],\n  [/\\b(tue|tues|tuesday)\\b/, 2],\n  [/\\b(wed|weds|wednesday)\\b/, 3],\n  [/\\b(thu|thur|thurs|thursday)\\b/, 4],\n  [/\\b(fri|friday)\\b/, 5],\n  [/\\b(sat|saturday)\\b/, 6],\n];\n\nconst MONTH_WORDS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];\n\nconst ORDINALS = [\n  [/\\b(first|1st|earliest|option (one|1)|number (one|1)|#1)\\b/, 0],\n  [/\\b(second|2nd|option (two|2)|number (two|2)|#2)\\b/, 1],\n  [/\\b(third|3rd|option (three|3)|number (three|3)|#3)\\b/, 2],\n  [/\\b(fourth|4th|option (four|4)|#4)\\b/, 3],\n];\n\nconst AFFIRMATIVE =\n  /\\b(yes|yep|yeah|yup|sure|ok|okay|sounds good|that works|works for me|perfect|great|book (it|me in|that)|go ahead|please do)\\b/;\n\nfunction slotLocalParts(iso, timeZone) {\n  const ms = Date.parse(iso);\n  const p = Object.fromEntries(\n    new Intl.DateTimeFormat('en-US', {\n      timeZone,\n      hourCycle: 'h23',\n      year: 'numeric',\n      month: '2-digit',\n      day: '2-digit',\n      hour: '2-digit',\n      minute: '2-digit',\n      weekday: 'short',\n    })\n      .formatToParts(new Date(ms))\n      .map((x) => [x.type, x.value]),\n  );\n  const dow = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday ?? '');\n  return { dow, day: Number(p.day), month: Number(p.month), minutes: Number(p.hour) * 60 + Number(p.minute) };\n}\n\n/**\n * Clock times written in a message, as minutes since midnight, with where they appear and whether am/pm was\n * written. Range starts count (\"9-11\" -> 9:00). A bare hour (\"at 2\") has `explicit: false`.\n */\nfunction timeMentions(text) {\n  const t = text.replace(/(\\d)\\s*(a\\.m\\.|am)\\b/g, '$1am').replace(/(\\d)\\s*(p\\.m\\.|pm)\\b/g, '$1pm');\n  const out = [];\n  const consumed = [];\n  const inRange = (i) => consumed.some(([a, b]) => i >= a && i < b);\n  const to24 = (h, mer) =>\n    mer === 'pm' ? (h % 12) + 12 : mer === 'am' ? h % 12 : h;\n  for (const m of t.matchAll(\n    /\\b(\\d{1,2})(?:[:.](\\d{2}))?\\s*(am|pm)?\\s*(?:-|to|until|till)\\s*(\\d{1,2})(?:[:.](\\d{2}))?\\s*(am|pm)?\\b/g,\n  )) {\n    const h1 = Number(m[1]);\n    if (h1 > 23) continue;\n    const mer =\n      m[3] ?? (m[6] === 'pm' && h1 < Number(m[4]) ? 'pm' : m[6] === 'pm' && h1 > Number(m[4]) ? 'am' : m[6]);\n    out.push({\n      minutes: to24(h1, mer) * 60 + Number(m[2] ?? 0),\n      explicit: Boolean(mer),\n      index: m.index ?? 0,\n    });\n    consumed.push([m.index ?? 0, (m.index ?? 0) + m[0].length]);\n  }\n  for (const m of t.matchAll(/\\b(\\d{1,2})(?:[:.](\\d{2}))?(am|pm)\\b/g)) {\n    if (inRange(m.index ?? 0)) continue;\n    out.push({\n      minutes: to24(Number(m[1]), m[3]) * 60 + Number(m[2] ?? 0),\n      explicit: true,\n      index: m.index ?? 0,\n    });\n  }\n  for (const m of t.matchAll(\n    /\\b(?:at|for|around|about|make it|say)\\s+(\\d{1,2})(?:[:.](\\d{2}))?\\b(?!\\s*(?:st|nd|rd|th|\\/|am|pm|-))/g,\n  )) {\n    if (inRange(m.index ?? 0)) continue;\n    const at = (m.index ?? 0) + m[0].length - String(m[1]).length - (m[2] ? m[2].length + 1 : 0);\n    out.push({ minutes: Number(m[1]) * 60 + Number(m[2] ?? 0), explicit: Number(m[1]) > 12, index: at });\n  }\n  for (const m of t.matchAll(/\\b([01]?\\d|2[0-3]):([0-5]\\d)\\b(?!\\s*(am|pm))/g)) {\n    if (inRange(m.index ?? 0) || out.some((x) => x.index === m.index)) continue;\n    out.push({ minutes: Number(m[1]) * 60 + Number(m[2]), explicit: Number(m[1]) > 12, index: m.index ?? 0 });\n  }\n  for (const m of t.matchAll(/\\b(midday|noon)\\b/g))\n    out.push({ minutes: 12 * 60, explicit: true, index: m.index ?? 0 });\n  return out.sort((a, b) => a.index - b.index);\n}\n\n/** Does a written time match a slot's start? A bare hour (\"at 2\", \"9\") may mean either half of the day. */\nfunction timeMatches(m, slotMinutes) {\n  if (m.minutes === slotMinutes) return true;\n  return !m.explicit && m.minutes < 12 * 60 && m.minutes + 12 * 60 === slotMinutes;\n}\n\n/** Words that turn a clause into a refusal of what it names (\"Monday doesn't work\", \"neither\", \"no thanks\"). */\nconst REFUSAL =\n  /\\b(not|no|nope|nah|neither|none|never|can'?t|cannot|won'?t|wont|unable|doesn'?t|does not|don'?t|do not|isn'?t|is not|wouldn'?t|busy|no good|not good|bad for me)\\b/;\n\nconst CLAUSE_REFUSES =\n  /^(no|nope|nah|neither|none( of (them|those|these))?|no thanks?|not really|not those|nothing suits|can'?t do (any|either|those|them))\\b|\\b(doesn'?t|does not|won'?t|wont|wouldn'?t|don'?t|do not|isn'?t|is not)( really)? (work|suit|do|fit)\\b|\\bcan'?t (do|make|manage) (it|that|then|those|them|either)\\b|\\b(no good|not good|bad for me|busy then)\\b/;\n\n/** Words a later clause uses to take back an earlier one (\"actually\", \"wait\", \"make it\"). */\nconst CORRECTION =\n  /\\b(?:actually|no wait|wait|scratch that|on second thoughts?|make (?:it|that)|rather|instead)\\b/;\n\nconst HEDGE =\n  /\\b(maybe|might|not sure|unsure|let me check|i'?ll (check|see|get back|let you know)|depends)\\b/;\n\n/**\n * Split a reply into clauses: sentences, then \"but\", correction words and commas. Comma-separated pieces are\n * joined back unless one of them is a refusal (\"Monday doesn't work, Tuesday 9am is fine\"), so \"Mon 30 Nov,\n * 9am\" stays one clause. A clause remembers whether its sentence asked a question.\n */\nfunction clauses(text) {\n  const out = [];\n  for (const m of text.matchAll(/[^.!?\\n;]+[.!?\\n;]*/g)) {\n    const sentence = m[0];\n    const question = sentence.includes('?');\n    const parts = sentence\n      .replace(/[.!?\\n;]+$/, '')\n      .split(new RegExp(`\\\\s*\\\\b(?:but|though|although)\\\\b|(?=${CORRECTION.source})`))\n      .map((x) => x.trim().replace(/^,\\s*|,\\s*$/g, ''))\n      .filter(Boolean);\n    const pieces = [];\n    for (const part of parts) {\n      let run = '';\n      for (const piece of part.split(/\\s*,\\s*/).filter(Boolean)) {\n        if (isRefusal(piece)) {\n          if (run) pieces.push(run);\n          pieces.push(piece);\n          run = '';\n        } else run = run ? `${run}, ${piece}` : piece;\n      }\n      if (run) pieces.push(run);\n    }\n    pieces.forEach((p, i) => {\n      out.push({ text: p, question: question && i === pieces.length - 1 });\n    });\n  }\n  return out;\n}\n\n/** Words just before a mention that rule it out (\"not Monday\", \"can't do 9am\", \"other than Tuesday\"). */\nfunction negatedBefore(c, index) {\n  const before = c.slice(Math.max(0, index - 28), index);\n  return /\\b(not|no|never|can'?t|cannot|won'?t|isn'?t|except|other than|apart from)\\b[^,]*$/.test(before);\n}\n\nfunction isRefusal(c) {\n  if (CLAUSE_REFUSES.test(c)) return true;\n  // Everything the piece names is ruled out (\"I can't do Monday\", \"not the first one\").\n  const mentions = [\n    ...WEEKDAY_WORDS.flatMap(([re]) => [...c.matchAll(new RegExp(re.source, 'g'))].map((m) => m.index ?? 0)),\n    ...timeMentions(c).map((m) => m.index),\n    ...ORDINALS.flatMap(([re]) => [...c.matchAll(new RegExp(re.source, 'g'))].map((m) => m.index ?? 0)),\n  ];\n  return mentions.length > 0 && mentions.every((i) => negatedBefore(c, i));\n}\n\n/** A question that asks for something else rather than about the visit (\"can you do later?\"). */\nconst ASKS_FOR_OTHER =\n  /\\b(later|earlier|instead|other|another|different|else|any (time|day|chance)|what about|how about|anything|free|available|still)\\b/;\n\n/**\n * Which offered slot the customer's message chooses, or why it chooses none. A booking is only ever made for\n * a slot this returns as `chosen`: the model's say-so is not enough.\n *\n * `offers` is the offer set exactly as the SMS showed it (in that order), so \"the first one\" means the first\n * time the customer read. The message may name the time (\"9am works\", \"the 9-11 one\"; am or pm is honoured\n * when written), the day (\"Monday\", \"30 Nov\", \"tomorrow\"), the position, or simply agree when exactly one slot\n * was offered. It is read clause by clause:\n *   refused     a clause turns down what it names or everything (\"Monday at 9am does not work\", \"neither\")\n *   question    the deciding clause asks instead of choosing (\"can you do later?\", \"is 9am still free?\")\n *   ambiguous   it fits more than one offered slot (\"9 please\" with 9am and 9pm offered, \"1pm or Tuesday\")\n *   not_chosen  it names nothing offered, hedges (\"maybe, I'll check\"), or says nothing about a time\n * A later clause that corrects an earlier one (\"Monday 9am, actually make it 1pm\") wins, and a refusal\n * followed by a choice is that choice; otherwise clauses that pick different slots are ambiguous.\n */\nfunction slotChoice(\n  text,\n  offers,\n  timeZone,\n  nowMs,\n)\n\n  {\n  const shown = [...offers];\n  if (shown.length === 0) return { slot: null, reason: 'no_offers' };\n  const t = String(text ?? '')\n    .toLowerCase()\n    .replace(/[‘’]/g, \"'\")\n    .replace(/\\s+/g, ' ')\n    .trim();\n  const parts = shown.map((s) => ({ s, p: slotLocalParts(s.start, timeZone) }));\n  const today = slotLocalParts(new Date(nowMs).toISOString(), timeZone).dow;\n  let carriedDays = [];\n\n  // The slots one alternative names (the days, dates, times and position it states, negations ignored).\n  const resolve = (c, correction) => {\n    let days = WEEKDAY_WORDS.flatMap(([re, d]) =>\n      [...c.matchAll(new RegExp(re.source, 'g'))].filter((m) => !negatedBefore(c, m.index ?? 0)).map(() => d),\n    );\n    if (/\\btoday\\b/.test(c)) days.push(today);\n    if (/\\btomorrow\\b/.test(c)) days.push((today + 1) % 7);\n    const dates = [];\n    for (const m of c.matchAll(\n      /\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\b/g,\n    ))\n      if (!negatedBefore(c, m.index ?? 0))\n        dates.push({ day: Number(m[1]), month: MONTH_WORDS.indexOf(String(m[2])) + 1 });\n    for (const m of c.matchAll(/\\b(\\d{1,2})\\/(\\d{1,2})\\b/g))\n      if (!negatedBefore(c, m.index ?? 0)) dates.push({ day: Number(m[1]), month: Number(m[2]) });\n    for (const m of c.matchAll(/\\bthe (\\d{1,2})(?:st|nd|rd|th)\\b/g))\n      if (!negatedBefore(c, m.index ?? 0)) dates.push({ day: Number(m[1]), month: null });\n    const times = timeMentions(c).filter((m) => !negatedBefore(c, m.index));\n    let ordinal = null;\n    for (const [re, n] of ORDINALS)\n      for (const m of c.matchAll(new RegExp(re.source, 'g')))\n        if (!negatedBefore(c, m.index ?? 0)) ordinal = n;\n    if (ordinal === null && /\\b(last|latest|later one)\\b/.test(c)) ordinal = -1;\n    const named = days.length > 0 || dates.length > 0 || times.length > 0 || ordinal !== null;\n    if (!named) return null;\n    // A time-only correction keeps the day the customer named before (\"Monday 9am, actually make it 1pm\").\n    if (days.length === 0 && dates.length === 0 && correction) days = carriedDays;\n    let pool = parts;\n    if (days.length) pool = pool.filter((x) => days.includes(x.p.dow));\n    if (dates.length)\n      pool = pool.filter((x) =>\n        dates.some((d) => d.day === x.p.day && (d.month === null || d.month === x.p.month)),\n      );\n    if (times.length) pool = pool.filter((x) => times.some((m) => timeMatches(m, x.p.minutes)));\n    if (ordinal !== null) {\n      const pick = ordinal === -1 ? pool.at(-1) : pool[ordinal];\n      pool = pick ? [pick] : [];\n    }\n    if (days.length) carriedDays = days;\n    return pool.map((x) => x.s);\n  };\n\n  const verdicts = [];\n  for (const clause of clauses(t)) {\n    const c = clause.text;\n    const correction = CORRECTION.test(c);\n    if (isRefusal(c)) {\n      verdicts.push({ reason: 'refused', slot: null, correction });\n      continue;\n    }\n    // Alternatives (\"1pm or Tuesday\", \"either is fine\") each name their own slots.\n    const alternatives = c.split(/\\s*\\bor\\b\\s*/).filter(Boolean);\n    const resolved = alternatives\n      .map((a) => resolve(a, correction))\n      .filter((x) => x !== null);\n    if (resolved.length === 0) {\n      if (clause.question) {\n        if (ASKS_FOR_OTHER.test(c)) verdicts.push({ reason: 'question', slot: null, correction });\n      } else if (HEDGE.test(c)) verdicts.push({ reason: 'not_chosen', slot: null, correction });\n      else if (AFFIRMATIVE.test(c) && !REFUSAL.test(c.replace(AFFIRMATIVE, ''))) {\n        const one = shown.length === 1 ? (shown[0]) : null;\n        verdicts.push({ reason: one ? 'chosen' : 'ambiguous', slot: one, correction, bare: !one });\n      }\n      continue;\n    }\n    if (clause.question || HEDGE.test(c)) {\n      // \"Is Monday 9am still free?\" or \"maybe Monday 9am\": not a commitment.\n      verdicts.push({ reason: clause.question ? 'question' : 'not_chosen', slot: null, correction });\n      continue;\n    }\n    const pool = [...new Set(resolved.flat())];\n    const eitherWay = resolved.length > 1 || /\\beither\\b/.test(c);\n    if (pool.length === 1 && !(eitherWay && resolved.some((r) => r.length !== 1 || r[0] !== pool[0])))\n      verdicts.push({ reason: 'chosen', slot: pool[0], correction });\n    else verdicts.push({ reason: pool.length === 0 ? 'not_chosen' : 'ambiguous', slot: null, correction });\n  }\n\n  if (verdicts.length === 0) return { slot: null, reason: shown.length === 1 ? 'not_chosen' : 'ambiguous' };\n  // The last correction decides; before that, a refusal followed by a choice is that choice.\n  const lastCorrection = verdicts.map((v) => v.correction).lastIndexOf(true);\n  let deciding = lastCorrection >= 0 ? verdicts.slice(lastCorrection) : verdicts;\n  const lastRefusal = deciding.map((v) => v.reason).lastIndexOf('refused');\n  if (lastRefusal >= 0 && lastRefusal < deciding.length - 1) deciding = deciding.slice(lastRefusal + 1);\n  const last = deciding.at(-1);\n  if (last.reason === 'question' || last.reason === 'refused' || last.reason === 'not_chosen')\n    return { slot: null, reason: last.reason };\n  const picks = deciding.filter((v) => !v.bare);\n  if (picks.length === 0) return { slot: null, reason: 'ambiguous' };\n  if (picks.some((v) => v.reason !== 'chosen')) {\n    return { slot: null, reason: picks.some((v) => v.reason === 'ambiguous') ? 'ambiguous' : 'not_chosen' };\n  }\n  const distinct = new Set(picks.map((v) => v.slot?.start));\n  return distinct.size === 1\n    ? { slot: picks[0]?.slot ?? null, reason: 'chosen' }\n    : { slot: null, reason: 'ambiguous' };\n}\n\n// </library>\n\nconst input = $('When called by another workflow').first().json;\nconst loaded = $('Load client config').first().json;\nconst cfg = loaded.config;\nconst ctx = $('Load booking context').first().json ?? {};\nconst startMs = Date.parse(input.slot_start);\nconst endMs = Date.parse(input.slot_end);\nconst result = (reason, extra = {}) => [{ json: { proceed: false, booked: false, booking_id: null, slot_start: input.slot_start, reason, ...extra } }];\nif (!loaded.found || !cfg) return result('unknown_client');\nif (!ctx.conversation_id) return result('unknown_conversation');\nif (!cfg.ghl_calendar_id) return result('no_calendar_connected');\nif (ctx.turn_owner === false) return result('turn_lost', { detail: 'another turn owns this conversation now' });\nif (Number.isNaN(startMs)) return result('not_offered', { detail: 'slot_start is not a date' });\n// Never book on the model's say-so: the slot must be in the last offer set the customer received, and the\n// customer's own message must choose it, unambiguously and affirmatively. The length comes from the stored\n// offer, not from the request.\nconst offers = (ctx.offers ?? []).map((o) => ({ start: o.start, end: o.end }));\nconst offer = offers.find((o) => Date.parse(o.start) === startMs);\nif (!offer) return result('not_offered', { detail: 'this slot was not offered to the customer' });\nconst now = Date.parse($('Load tenant config').first().json.now ?? new Date().toISOString());\nconst choice = slotChoice(String(input.customer_text ?? ''), offers, cfg.timezone, now);\nif (!choice.slot || Date.parse(choice.slot.start) !== startMs) {\n  const detail = choice.slot ? 'the customer picked a different slot'\n    : { refused: 'the customer turned the offered times down', question: 'the customer asked a question: answer it first', ambiguous: 'the customer\\'s reply fits more than one offered time: ask which one' }[choice.reason] ?? 'the customer has not picked a slot yet: ask which one';\n  return result('not_offered', { detail, choice: choice.reason });\n}\nconst end = Date.parse(offer.end);\nconst existing = ctx.existing;\nif (existing && Date.parse(existing.slot_start) === startMs) {\n  return [{ json: { proceed: false, duplicate: true, booked: true, booking_id: existing.booking_id, slot_start: isoInZone(startMs, cfg.timezone), slot_end: isoInZone(Date.parse(existing.slot_end), cfg.timezone), reason: 'duplicate' } }];\n}\nif (existing) return result('already_booked', { existing_slot_start: existing.slot_start });\nconst day = localDate(startMs, cfg.timezone);\nconst base = cfg.settings?.vendor_base_urls?.ghl ?? 'https://services.leadconnectorhq.com';\nreturn [{ json: {\n  proceed: true,\n  slot_start: isoInZone(startMs, cfg.timezone),\n  slot_end: isoInZone(end, cfg.timezone),\n  idempotency_key: `${ctx.conversation_id}:${new Date(startMs).toISOString()}`,\n  day_start_ms: localMidnightMs(day, cfg.timezone),\n  day_end_ms: localMidnightMs(addDays(day, 1), cfg.timezone),\n  free_slots_url: `${base}/calendars/${encodeURIComponent(cfg.ghl_calendar_id)}/free-slots`,\n  appointments_url: `${base}/calendars/events/appointments`,\n  ghl_contact_id: ctx.ghl_contact_id ?? null,\n} }];\n"
+      },
+      "position": [
+        1440,
+        300
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "5d228e9d-ad74-5f5a-a1c4-a3ed8473713d",
+      "name": "Bookable?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "2318f3e0-bbf4-5cdd-8458-60e7794ff805",
+              "leftValue": "={{ $json.proceed }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": true
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "position": [
+        1680,
+        300
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "cred-ghl",
+          "name": "GoHighLevel private integration"
+        }
+      },
+      "id": "45f366c3-fcef-5bbc-8240-7abe2a3bddcb",
+      "maxTries": 3,
+      "name": "Re-check the slot",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "={{ $('Load client config').first().json.config.settings.ghl_calendar_api_version || $('Load client config').first().json.config.settings.ghl_api_version }}"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "x-backburner-tenant",
+              "value": "={{ $('When called by another workflow').first().json.tenant_id }}"
+            }
+          ]
+        },
+        "method": "GET",
+        "options": {
+          "timeout": 10000
+        },
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "startDate",
+              "value": "={{ $('Validate request').first().json.day_start_ms }}"
+            },
+            {
+              "name": "endDate",
+              "value": "={{ $('Validate request').first().json.day_end_ms }}"
+            },
+            {
+              "name": "timezone",
+              "value": "={{ $('Load client config').first().json.config.timezone }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "sendQuery": true,
+        "url": "={{ $('Validate request').first().json.free_slots_url }}"
+      },
+      "position": [
+        1920,
+        200
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "waitBetweenTries": 1000
+    },
+    {
+      "id": "76bce5ad-a222-56de-862c-1f4f4061fda1",
+      "name": "Slot still free?",
+      "parameters": {
+        "jsCode": "// <library calendar> isFreeStart, generated from src/code-nodes/calendar.ts (tested in tests/code-nodes/calendar.test.ts). Edit there, then run npm run code-nodes:sync.\n\n/** Offset of `timeZone` from UTC at the given instant, in ms (e.g. +11 h for Melbourne in summer). */\nfunction tzOffsetMs(utcMs, timeZone) {\n  const parts = new Intl.DateTimeFormat('en-US', {\n    timeZone,\n    hourCycle: 'h23',\n    year: 'numeric',\n    month: '2-digit',\n    day: '2-digit',\n    hour: '2-digit',\n    minute: '2-digit',\n    second: '2-digit',\n  }).formatToParts(new Date(utcMs));\n  const p = Object.fromEntries(parts.map((x) => [x.type, Number(x.value)]));\n  const asUtc = Date.UTC(\n    p.year ?? 0,\n    (p.month ?? 1) - 1,\n    p.day ?? 1,\n    p.hour ?? 0,\n    p.minute ?? 0,\n    p.second ?? 0,\n  );\n  return asUtc - Math.floor(utcMs / 1000) * 1000;\n}\n\n/** ISO 8601 with the zone's offset, e.g. 2026-11-30T09:00:00+11:00 (the form GHL returns). */\nfunction isoInZone(ms, timeZone) {\n  const offset = tzOffsetMs(ms, timeZone);\n  const local = new Date(ms + offset).toISOString().slice(0, 19);\n  const sign = offset >= 0 ? '+' : '-';\n  const abs = Math.abs(offset) / 60000;\n  return `${local}${sign}${String(Math.floor(abs / 60)).padStart(2, '0')}:${String(abs % 60).padStart(2, '0')}`;\n}\n\nconst DATE = /^\\d{4}-\\d{2}-\\d{2}$/;\n\n/** GHL free-slots response -> [{start, end}] in the business timezone, sorted, deduped, capped. Non-date\n *  keys (e.g. traceId) are ignored. Slot starts may be strings or { start } objects. */\nfunction shapeFreeSlots(response, slotMinutes, timeZone, limit = 8) {\n  const body = (response && typeof response === 'object' ? response : {});\n  const starts = new Set ();\n  for (const [key, value] of Object.entries(body)) {\n    if (!DATE.test(key)) continue;\n    const slots = (value)?.slots ?? [];\n    for (const s of slots) {\n      const iso = typeof s === 'string' ? s : (s)?.start;\n      const ms = iso ? Date.parse(iso) : Number.NaN;\n      if (!Number.isNaN(ms)) starts.add(ms);\n    }\n  }\n  return [...starts]\n    .sort((a, b) => a - b)\n    .slice(0, limit)\n    .map((ms) => ({ start: isoInZone(ms, timeZone), end: isoInZone(ms + slotMinutes * 60000, timeZone) }));\n}\n\n/** True if `slotStart` is one of the free starts in a free-slots response. */\nfunction isFreeStart(response, slotStart) {\n  const want = Date.parse(slotStart);\n  if (Number.isNaN(want)) return false;\n  return shapeFreeSlots(response, 0, 'UTC', 10_000).some((s) => Date.parse(s.start) === want);\n}\n\n// </library>\n\nconst v = $('Validate request').first().json;\nconst res = $input.first().json;\nif (res?.error) return [{ json: { free: false, reason: 'calendar_error' } }];\nreturn [{ json: { free: isFreeStart(res, v.slot_start), reason: 'slot_taken' } }];\n"
+      },
+      "position": [
+        2160,
+        200
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c425df98-b820-51bd-bafe-8b69f3e013c4",
+      "name": "Free?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "7109ab9c-cc6f-5c2e-905b-dda4668755d1",
+              "leftValue": "={{ $json.free }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": true
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "position": [
+        2400,
+        200
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "6ce7853f-56bd-59d2-ab92-fa35bb0a5fdf",
+      "name": "Reserve the slot",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('When called by another workflow').first().json.tenant_id, $('When called by another workflow').first().json.client_id, $('When called by another workflow').first().json.conversation_id, $('Load client config').first().json.config.ghl_calendar_id, $('Validate request').first().json.slot_start, $('Validate request').first().json.slot_end, $('Validate request').first().json.idempotency_key] }}"
+        },
+        "query": "WITH ins AS (\n  INSERT INTO bookings (tenant_id, client_id, contact_id, conversation_id, calendar_id, slot_start, slot_end,\n                        idempotency_key, status)\n  SELECT $1, $2, c.contact_id, c.conversation_id, $4, $5::timestamptz, $6::timestamptz, $7, 'pending'\n  FROM conversations c WHERE c.tenant_id = $1 AND c.conversation_id = $3::uuid\n  ON CONFLICT DO NOTHING\n  RETURNING booking_id\n)\nSELECT (SELECT booking_id FROM ins) AS booking_id, EXISTS (SELECT 1 FROM ins) AS reserved,\n       (SELECT b.booking_id FROM bookings b WHERE b.tenant_id = $1 AND b.idempotency_key = $7) AS same_request_booking_id"
+      },
+      "position": [
+        2640,
+        120
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "60153f2f-ed5d-58b5-9009-f5ee03108809",
+      "name": "Reserved?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "5755fefd-508b-5629-b263-2e05f8786133",
+              "leftValue": "={{ $json.reserved }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": true
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "position": [
+        2880,
+        120
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "id": "dc2383a6-1be2-5d06-a6c0-9ac78019f824",
+      "name": "GHL contact known?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "91bdfda0-c370-5cd5-b2e5-6db5d22ac397",
+              "leftValue": "={{ Boolean($('Validate request').first().json.ghl_contact_id) }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": true
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "position": [
+        3120,
+        40
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "id": "7497f0e8-cf83-5471-b942-c526e6363a1a",
+      "name": "Upsert GHL contact",
+      "parameters": {
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "sub-crm-upsert-lead"
+        },
+        "workflowInputs": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "tenant_id",
+              "id": "tenant_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "client_id",
+              "id": "client_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "contact",
+              "id": "contact",
+              "removed": false,
+              "required": false,
+              "type": "object"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "opportunity",
+              "id": "opportunity",
+              "removed": false,
+              "required": false,
+              "type": "object"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "task",
+              "id": "task",
+              "removed": false,
+              "required": false,
+              "type": "object"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "note",
+              "id": "note",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "source",
+              "id": "source",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "client_id": "={{ $('When called by another workflow').first().json.client_id }}",
+            "contact": "={{ { contact_id: $('Load booking context').first().json.contact_id, phone_e164: $('Load booking context').first().json.phone_e164 ?? undefined, first_name: $('Load booking context').first().json.first_name ?? undefined, last_name: $('Load booking context').first().json.last_name ?? undefined, suburb: $('Load booking context').first().json.fields?.suburb ?? $('Load booking context').first().json.suburb ?? undefined } }}",
+            "note": "",
+            "opportunity": "={{ {} }}",
+            "source": "sms_agent",
+            "task": "={{ {} }}",
+            "tenant_id": "={{ $('When called by another workflow').first().json.tenant_id }}"
+          }
+        }
+      },
+      "position": [
+        3360,
+        -40
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2
+    },
+    {
+      "id": "56164573-9b77-52f9-8f3e-539ed54b2b51",
+      "name": "Pick GHL contact",
+      "parameters": {
+        "jsCode": "const v = $('Validate request').first().json;\nconst upserted = $('Upsert GHL contact').isExecuted ? $('Upsert GHL contact').first().json : null;\nreturn [{ json: { ghl_contact_id: v.ghl_contact_id || upserted?.contact_external_id || null } }];\n"
+      },
+      "position": [
+        3600,
+        40
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "cred-ghl",
+          "name": "GoHighLevel private integration"
+        }
+      },
+      "id": "b1065cd6-386c-5295-b7b0-1f665d99a275",
+      "maxTries": 3,
+      "name": "Create GHL appointment",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "={{ $('Load client config').first().json.config.settings.ghl_calendar_api_version || $('Load client config').first().json.config.settings.ghl_api_version }}"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "x-backburner-tenant",
+              "value": "={{ $('When called by another workflow').first().json.tenant_id }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "jsonBody": "={{ JSON.stringify({\n  calendarId: $('Load client config').first().json.config.ghl_calendar_id,\n  locationId: $('Load client config').first().json.config.ghl_location_id,\n  contactId: $json.ghl_contact_id,\n  startTime: $('Validate request').first().json.slot_start,\n  endTime: $('Validate request').first().json.slot_end,\n  title: `${($('Load booking context').first().json.fields ?? {}).job_type || 'Job'} - ${$('Load booking context').first().json.first_name || $('Load booking context').first().json.phone_e164}`,\n  appointmentStatus: 'confirmed',\n  description: `Booked by SMS. ${Object.entries(($('Load booking context').first().json.fields ?? {})).map(([k, v]) => k + ': ' + v).join(', ')}`,\n  address: ($('Load booking context').first().json.fields ?? {}).suburb || undefined,\n  toNotify: false\n}) }}",
+        "method": "POST",
+        "options": {
+          "timeout": 10000
+        },
+        "sendBody": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "url": "={{ $('Validate request').first().json.appointments_url }}"
+      },
+      "position": [
+        3840,
+        40
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "waitBetweenTries": 1000
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "2e9d3f48-83e6-5e63-8878-6a9d543633cd",
+      "name": "Release the reservation",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('Reserve the slot').first().json.booking_id] }}"
+        },
+        "query": "UPDATE bookings SET status = 'cancelled' WHERE booking_id = $1::uuid RETURNING booking_id"
+      },
+      "position": [
+        4080,
+        220
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "355e3655-949b-5042-b0f4-eeecf7a82b88",
+      "name": "Confirm booking",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('Reserve the slot').first().json.booking_id, $json.id ?? $json.appointment?.id ?? '', `Booked ${new Intl.DateTimeFormat('en-AU', { timeZone: $('Load client config').first().json.config.timezone, weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }).format(new Date($('Validate request').first().json.slot_start))} in the GHL calendar`, $workflow.id, $execution.id, $('Validate request').first().json.slot_start, $('Validate request').first().json.slot_end] }}"
+        },
+        "query": "WITH b AS (\n  UPDATE bookings SET status = 'confirmed', provider_appointment_id = $2\n  WHERE booking_id = $1::uuid\n  RETURNING booking_id, tenant_id, client_id, contact_id, conversation_id, slot_start, slot_end\n),\nmap AS (\n  INSERT INTO crm_mappings (tenant_id, client_id, system, object, local_id, external_id)\n  SELECT tenant_id, client_id, 'ghl', 'appointment', booking_id::text, $2 FROM b\n  ON CONFLICT DO NOTHING\n  RETURNING 1\n),\nconv AS (\n  UPDATE conversations SET stage = 'booked', updated_at = now()\n  WHERE conversation_id = (SELECT conversation_id FROM b)\n  RETURNING 1\n),\nev AS (\n  INSERT INTO events (tenant_id, client_id, type, summary, workflow_id, execution_id, node, conversation_id, contact_id, payload)\n  SELECT tenant_id, client_id, 'booking.created', $3, $4, $5, 'Create GHL appointment', conversation_id, contact_id,\n         jsonb_build_object('booking_id', booking_id, 'slot_start', $6::text, 'slot_end', $7::text, 'provider_appointment_id', $2::text)\n  FROM b\n  RETURNING 1\n)\nSELECT booking_id FROM b"
+      },
+      "position": [
+        4080,
+        40
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "aa465544-7235-55e9-acb8-4c5f100049c4",
+      "name": "Add booking to CRM",
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "sub-crm-upsert-lead"
+        },
+        "workflowInputs": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "tenant_id",
+              "id": "tenant_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "client_id",
+              "id": "client_id",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "contact",
+              "id": "contact",
+              "removed": false,
+              "required": false,
+              "type": "object"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "opportunity",
+              "id": "opportunity",
+              "removed": false,
+              "required": false,
+              "type": "object"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "task",
+              "id": "task",
+              "removed": false,
+              "required": false,
+              "type": "object"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "note",
+              "id": "note",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "source",
+              "id": "source",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "client_id": "={{ $('When called by another workflow').first().json.client_id }}",
+            "contact": "={{ { contact_id: $('Load booking context').first().json.contact_id, phone_e164: $('Load booking context').first().json.phone_e164 ?? undefined, first_name: $('Load booking context').first().json.first_name ?? undefined, last_name: $('Load booking context').first().json.last_name ?? undefined, suburb: ($('Load booking context').first().json.fields ?? {}).suburb ?? $('Load booking context').first().json.suburb ?? undefined } }}",
+            "note": "={{ `Booked by the SMS agent for ${$('Validate request').first().json.slot_start}. ${Object.entries(($('Load booking context').first().json.fields ?? {})).map(([k, v]) => k + ': ' + v).join(', ')}` }}",
+            "opportunity": "={{ { local_id: $('When called by another workflow').first().json.conversation_id, name: `${($('Load booking context').first().json.fields ?? {}).job_type || 'Job'}${($('Load booking context').first().json.fields ?? {}).suburb ? ' - ' + ($('Load booking context').first().json.fields ?? {}).suburb : ''}`, stage: 'booked', owner: ($('Load client config').first().json.config.settings?.lead_owner || $('Load client config').first().json.config.on_call?.name || 'Office') } }}",
+            "source": "sms_agent",
+            "task": "={{ { title: `Confirm job: ${($('Load booking context').first().json.fields ?? {}).job_type || 'booking'}, ${new Intl.DateTimeFormat('en-AU', { timeZone: $('Load client config').first().json.config.timezone, weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }).format(new Date($('Validate request').first().json.slot_start))}`, due_at: new Date(Date.now() + 3600000).toISOString(), assignee: ($('Load client config').first().json.config.settings?.lead_owner || $('Load client config').first().json.config.on_call?.name || 'Office') } }}",
+            "tenant_id": "={{ $('When called by another workflow').first().json.tenant_id }}"
+          }
+        }
+      },
+      "position": [
+        4320,
+        40
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2
+    },
+    {
+      "id": "bf650834-d76e-5e75-aabf-c9ec7c8380f2",
+      "name": "Return booking",
+      "parameters": {
+        "jsCode": "const v = $('Validate request').first().json;\nreturn [{ json: { booked: true, booking_id: $('Confirm booking').first().json.booking_id, slot_start: v.slot_start, slot_end: v.slot_end, reason: null } }];\n"
+      },
+      "position": [
+        4560,
+        40
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "b03d854c-3c9f-559e-879a-207a01b4e8d6",
+      "name": "Return not booked",
+      "parameters": {
+        "jsCode": "const v = $('Validate request').first().json;\nconst free = $('Slot still free?').isExecuted ? $('Slot still free?').first().json : null;\nconst reserve = $('Reserve the slot').isExecuted ? $('Reserve the slot').first().json : null;\nconst released = $('Release the reservation').isExecuted;\nlet reason = v.reason ?? 'slot_taken';\nif (free && !free.free) reason = free.reason;\nif (reserve && !reserve.reserved) reason = reserve.same_request_booking_id ? 'duplicate' : 'slot_taken';\nif (released) reason = 'calendar_error';\nconst duplicate = v.duplicate || reason === 'duplicate';\nreturn [{ json: {\n  booked: Boolean(duplicate),\n  booking_id: duplicate ? (v.booking_id ?? reserve?.same_request_booking_id ?? null) : null,\n  slot_start: v.slot_start,\n  ...(v.slot_end ? { slot_end: v.slot_end } : {}),\n  reason,\n} }];\n"
+      },
+      "position": [
+        4320,
+        460
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "cred-app-postgres",
+          "name": "Backburner app DB"
+        }
+      },
+      "id": "d1d67368-7aef-5d18-b5d1-8803fe9d1fe2",
+      "name": "Log not booked",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [$('When called by another workflow').first().json.tenant_id, $('When called by another workflow').first().json.client_id || '', $workflow.id, $execution.id, 'Validate request', $('When called by another workflow').first().json.conversation_id || '', '' || '', JSON.stringify([{ type: $('Return not booked').first().json.reason === 'duplicate' ? 'booking.duplicate_prevented' : 'tool.book_slot', summary: $('Return not booked').first().json.reason === 'duplicate' ? 'Same slot requested again: existing booking kept' : `Booking not made: ${$('Return not booked').first().json.reason}`, payload: { slot_start: $('Return not booked').first().json.slot_start, reason: $('Return not booked').first().json.reason, booking_id: $('Return not booked').first().json.booking_id } }])] }}"
+        },
+        "query": "INSERT INTO events (tenant_id, client_id, type, summary, workflow_id, execution_id, node, conversation_id, contact_id, payload)\nSELECT $1, NULLIF($2, ''), e.type, left(e.summary, 200), $3, $4, $5, NULLIF($6, '')::uuid, NULLIF($7, '')::uuid, coalesce(e.payload, '{}'::jsonb)\nFROM jsonb_to_recordset($8::jsonb) AS e(type text, summary text, payload jsonb)\nRETURNING event_id"
+      },
+      "position": [
+        4560,
+        460
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6
+    },
+    {
+      "id": "7960f8b3-870b-532e-a96a-4c1f3301ad7d",
+      "name": "Return result",
+      "parameters": {
+        "jsCode": "return [{ json: $('Return not booked').first().json }];\n"
+      },
+      "position": [
+        4800,
+        460
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "057cc57a-0299-4457-9b0a-3283b7bfbbc5",
+      "name": "Note: 1. Load and validate",
+      "parameters": {
+        "content": "## 1. Load and validate\nThe conversation, its booking, the turn's ownership and **the last offer set the customer received**. The customer's own words must choose one of those slots, affirmatively and unambiguously (`slotChoice`).",
+        "height": 490,
+        "width": 1900
+      },
+      "position": [
+        -10,
+        120
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "946164b7-6dc7-4f66-bd88-286d79b0b70c",
+      "name": "Note: 2. Re-check and reserve",
+      "parameters": {
+        "content": "## 2. Re-check and reserve\nThe slot is re-checked against GHL free slots, then reserved locally (unique per conversation + slot and per calendar slot).",
+        "height": 370,
+        "width": 1180
+      },
+      "position": [
+        1910,
+        -40
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "a8a9b2c9-380f-4855-8efd-d2e467e294df",
+      "name": "Note: 3. Create in GHL and the CRM",
+      "parameters": {
+        "content": "## 3. Create in GHL and the CRM\nThe appointment, the booking row confirmed, the opportunity moved to booked.",
+        "height": 470,
+        "width": 1660
+      },
+      "position": [
+        3110,
+        -120
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "48ec0698-5abe-40a9-a75b-a95577cb56a2",
+      "name": "Note: Not booked",
+      "parameters": {
+        "content": "## Not booked\nThe reason goes back to the agent as the tool result.",
+        "height": 230,
+        "width": 700
+      },
+      "position": [
+        4310,
+        360
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    }
+  ],
+  "settings": {
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": "ops-error-handler",
+    "executionOrder": "v1",
+    "saveManualExecutions": true
+  },
+  "tags": []
+}
