@@ -71,7 +71,8 @@ describe('console views', () => {
   it('shows the demo clock and a replay-mode note instead of a dead composer when free chat is off', () => {
     const out = workspace(view()).value;
     expect(out).toContain('demo time');
-    expect(out).toMatch(/Sat 28 Nov/);
+    // The comma after the weekday depends on the runtime's locale data, so it is not pinned.
+    expect(out).toMatch(/Sat,? 28 Nov/);
     expect(out).toContain('10:00');
     expect(out).toContain('Replay mode');
     expect(out).not.toContain('id="chat-text"');
